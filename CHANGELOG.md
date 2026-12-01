@@ -2,6 +2,9 @@
 
 ## [28.0.0.0] - Unreleased
 
+- Added `Subcontracting.SubcontractorPrice.Apply` (#9): enum extension 10036910 and implementation codeunit 10036911; full-role execution only, atomic price application, strict request validation and bilingual runtime help. Tests: codeunits 97330 and 97331.
+- Retains the Business Central 28.5 minimum approved by Gunnar for Microsoft Subcontracting (issue #28); Microsoft does not ship this app in BC 28.0.
+
 - Added a guarded Microsoft Subcontracting CI startup-install fragment and regression checks (issue #21). CI activates it through a pinned Alpaca startup bundle (`alpaca.startupScriptUrl`). No AL object IDs changed.
 - Repository scaffolded from Bifrost Subscription Billing setup.
 - Added Foundation application registration (codeunit 10036887), base/full/read permission sets and Foundation role extensions (10036888–10036892).

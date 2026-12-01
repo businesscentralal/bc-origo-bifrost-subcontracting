@@ -3,6 +3,252 @@
   <file datatype="xml" source-language="en-US" target-language="is-IS" original="Bifrost Subcontracting">
     <body>
       <group id="body">
+        <trans-unit id="Codeunit 4158643659 - NamedType 1377788994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expected %1 subcontracting routing lines, but found %2. Nothing changed.</source>
+          <target>Búist var við %1 leiðarlínum undirverktaka en %2 fundust. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = expected count, %2 = actual count||is-IS=Búist var við %1 leiðarlínum undirverktaka en %2 fundust. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType CountErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Re-applies Microsoft subcontractor prices to one production order and returns the costs used.</source>
+          <target>Beitir aftur undirverktakaverðum Microsoft á eina framleiðslupöntun og skilar kostnaði sem var notaður.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Beitir aftur undirverktakaverðum Microsoft á eina framleiðslupöntun og skilar kostnaði sem var notaður.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 3777985252" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No subcontracting routing lines match the request.</source>
+          <target>Engar leiðarlínur undirverktaka passa við beiðnina.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Engar leiðarlínur undirverktaka passa við beiðnina.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType EmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1175996321" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only planned, firm planned and released orders can be priced.</source>
+          <target>Aðeins er hægt að verðleggja áætlaðar, fastáætlaðar og útgefnar pantanir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðeins er hægt að verðleggja áætlaðar, fastáætlaðar og útgefnar pantanir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType FinishedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1246899406" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The subject is not used.</source>
+          <target>Efni er ekki notað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Efni er ekki notað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help01Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1425206123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>production order</source>
+          <target>framleiðslupöntun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðslupöntun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help02Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 230265804" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One production order, qualified by prodOrderStatus.</source>
+          <target>Ein framleiðslupöntun, auðkennd með prodOrderStatus.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ein framleiðslupöntun, auðkennd með prodOrderStatus.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help03Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 566511913" size-unit="char" translate="yes" xml:space="preserve">
+          <source>planned, firmPlanned or released. Finished and simulated orders are refused.</source>
+          <target>planned, firmPlanned eða released. Loknum og hermdum pöntunum er hafnað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=planned, firmPlanned eða released. Loknum og hermdum pöntunum er hafnað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help04Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 3687712266" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact production order number, at most 20 characters.</source>
+          <target>Nákvæmt númer framleiðslupöntunar, mest 20 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt númer framleiðslupöntunar, mest 20 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help05Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 333785639" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact number of selected subcontracting routing lines, including lines without a price.</source>
+          <target>Nákvæmur fjöldi valinna leiðarlína undirverktaka, þar með taldar línur án verðs.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmur fjöldi valinna leiðarlína undirverktaka, þar með taldar línur án verðs.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help06Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 3392235912" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact routing number, at most 20 characters.</source>
+          <target>Nákvæmt leiðarnúmer, mest 20 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt leiðarnúmer, mest 20 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help07Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 3048901477" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact operation number, at most 10 characters.</source>
+          <target>Nákvæmt aðgerðarnúmer, mest 10 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt aðgerðarnúmer, mest 10 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help08Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2917405062" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order line number; narrowed through its routing reference.</source>
+          <target>Línunúmer framleiðslupöntunar; valið er þrengt með leiðartilvísun línunnar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Línunúmer framleiðslupöntunar; valið er þrengt með leiðartilvísun línunnar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help09Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1078021654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>status, updatedCount and lines. Each line has lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure and currency. unitCost is the routing Unit Cost per; currency is blank because Microsoft converts routing costs to local currency. Non-subcontracting lines are returned with skipped=true.</source>
+          <target>status, updatedCount og lines. Hver lína inniheldur lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure og currency. unitCost er einingarkostnaður leiðarlínu; currency er tómt því Microsoft breytir leiðarkostnaði í staðbundinn gjaldmiðil. Aðrar línur skila skipped=true.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=status, updatedCount og lines. Hver lína inniheldur lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure og currency. unitCost er einingarkostnaður leiðarlínu; currency er tómt því Microsoft breytir leiðarkostnaði í staðbundinn gjaldmiðil. Aðrar línur skila skipped=true.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help10Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 3346607541" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A required request key is absent.</source>
+          <target>Nauðsynlegan beiðnilykil vantar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nauðsynlegan beiðnilykil vantar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help11Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2246033172" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide prodOrderStatus, prodOrderNo and expectedCount.</source>
+          <target>Tilgreindu prodOrderStatus, prodOrderNo og expectedCount.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreindu prodOrderStatus, prodOrderNo og expectedCount.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help12Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1656372339" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key.</source>
+          <target>Óþekktur beiðnilykill.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Óþekktur beiðnilykill.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help13Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 666181714" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove the key.</source>
+          <target>Fjarlægðu lykilinn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fjarlægðu lykilinn.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help14Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2213610353" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Malformed string, status or nonnegative integer.</source>
+          <target>Ógildur texti, staða eða heiltala sem á að vera ekki neikvæð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ógildur texti, staða eða heiltala sem á að vera ekki neikvæð.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help15Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1113035984" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the documented keys and types.</source>
+          <target>Notaðu skráða lykla og gagnategundir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu skráða lykla og gagnategundir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help16Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1244532399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order or line does not exist.</source>
+          <target>Framleiðslupöntun eða lína er ekki til.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntun eða lína er ekki til.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help17Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1544605470" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the exact status, number and line.</source>
+          <target>Athugaðu nákvæma stöðu, númer og línu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu nákvæma stöðu, númer og línu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help18Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1997215165" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finished order, no subcontracting lines or count mismatch.</source>
+          <target>Lokið pöntun, engar undirverktakalínur eða fjöldi stemmir ekki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lokið pöntun, engar undirverktakalínur eða fjöldi stemmir ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help19Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 4031654171" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose a supported order and check the selection count.</source>
+          <target>Veldu studda pöntun og athugaðu fjölda valinna lína.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu studda pöntun og athugaðu fjölda valinna lína.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help20Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2836713852" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Routing write permission is missing.</source>
+          <target>Skrifheimild á leiðarlínur vantar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild á leiðarlínur vantar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help21Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1448095453" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the Foundation full role and manufacturing data permissions.</source>
+          <target>Notaðu fullt Foundation hlutverk og heimildir á framleiðslugögn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu fullt Foundation hlutverk og heimildir á framleiðslugögn.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help22Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 253155134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Microsoft pricing failed. All line changes roll back.</source>
+          <target>Verðútreikningur Microsoft mistókst. Allar línubreytingar eru bakfærðar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Verðútreikningur Microsoft mistókst. Allar línubreytingar eru bakfærðar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help23Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2898656983" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the reported condition.</source>
+          <target>Leiðréttu tilgreint vandamál.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu tilgreint vandamál.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help24Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 982559416" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prod. Order Routing Line: Microsoft GetSubcPriceList calculates costs; only matching subcontractor prices are persisted. No matching price preserves the line. Count and permissions are checked before writes. Any failure rolls back every line.</source>
+          <target>Leiðarlína framleiðslupöntunar: GetSubcPriceList frá Microsoft reiknar kostnað; aðeins samsvarandi undirverktakaverð eru vistuð. Ef ekkert verð finnst helst línan óbreytt. Fjöldi og heimildir eru athuguð fyrir skrif. Sérhver villa bakfærir allar línur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðarlína framleiðslupöntunar: GetSubcPriceList frá Microsoft reiknar kostnað; aðeins samsvarandi undirverktakaverð eru vistuð. Ef ekkert verð finnst helst línan óbreytt. Fjöldi og heimildir eru athuguð fyrir skrif. Sérhver villa bakfærir allar línur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help25Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1036255513" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For unchanged price lists, work centers, exchange rates, production quantities and work date.</source>
+          <target>Ef verðlistar, vinnustöðvar, gengi, framleiðslumagn og vinnudagsetning eru óbreytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ef verðlistar, vinnustöðvar, gengi, framleiðslumagn og vinnudagsetning eru óbreytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help26Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 4136282490" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Microsoft Subcontracting pricing enabled; planned, firm planned or released order; at least one subcontractor work-center routing line; exact expectedCount; routing line modify permission.</source>
+          <target>Verðútreikningur Microsoft Subcontracting virkur; áætluð, fastáætluð eða útgefin pöntun; að minnsta kosti ein leiðarlína undirverktakavinnustöðvar; nákvæmt expectedCount; breytingarheimild á leiðarlínum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Verðútreikningur Microsoft Subcontracting virkur; áætluð, fastáætluð eða útgefin pöntun; að minnsta kosti ein leiðarlína undirverktakavinnustöðvar; nákvæmt expectedCount; breytingarheimild á leiðarlínum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help27Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1086079251" size-unit="char" translate="yes" xml:space="preserve">
+          <source>After a price-list change, apply prices without refreshing the whole production order.</source>
+          <target>Eftir verðlistabreytingu er hægt að beita verðum án þess að endurnýja alla framleiðslupöntunina.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Eftir verðlistabreytingu er hægt að beita verðum án þess að endurnýja alla framleiðslupöntunina.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help28Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 3177803720" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid value for %1.</source>
+          <target>Ógilt gildi fyrir %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Ógilt gildi fyrir %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType InvalidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1830439019" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide %1.</source>
+          <target>Tilgreindu %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType MissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2439123581" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 was not found.</source>
+          <target>Framleiðslupöntun %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number||is-IS=Framleiðslupöntun %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType OrderErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 315309378" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Permission to modify production order routing lines is required.</source>
+          <target>Heimild til að breyta leiðarlínum framleiðslupöntunar er nauðsynleg.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Heimild til að breyta leiðarlínum framleiðslupöntunar er nauðsynleg.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType PermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2144921590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the request and call again.</source>
+          <target>Leiðréttu beiðnina og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu beiðnina og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType RetryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 2685700126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enable the Microsoft Subcontracting app in Manufacturing Setup before applying prices.</source>
+          <target>Virkjaðu Microsoft Subcontracting í framleiðslugrunni áður en verðum er beitt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Virkjaðu Microsoft Subcontracting í framleiðslugrunni áður en verðum er beitt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType SetupErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - NamedType 1668614503" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key %1.</source>
+          <target>Óþekktur beiðnilykill %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType UnknownErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontractor, price, cost, production order, routing</source>
+          <target>undirverktaki, verð, kostnaður, framleiðslupöntun, leið</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktaki, verð, kostnaður, framleiðslupöntun, leið</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - Method 3650283039 - NamedType 2344026547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Write: updates production routing costs through Microsoft pricing. Idempotent for unchanged prices, quantities, exchange rates and work date. No match preserves existing costs. Every line is rolled back if pricing fails. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/en-us/manufacturing/) also applies prices during a full refresh. Requires Microsoft Subcontracting on BC 28.5 or later.</source>
+          <target>Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting í BC 28.5 eða nýrra.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting í BC 28.5 eða nýrra.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - Method GetNotes - NamedType NotesLbl</note>
+        </trans-unit>
         <trans-unit id="PermissionSet 2062066724 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Subcontracting Full</source>
           <target>Bifröst undirverktakar fullt</target>

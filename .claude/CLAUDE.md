@@ -21,6 +21,10 @@ Tests: 97300-97399
 | 10036890 | BIFROST SubcRead ori (permission set extension) | Foundation read role |
 | 10036891 | BIFROST SC Full ori (permission set) | Full scaffold role |
 | 10036892 | BIFROST SC Read ori (permission set) | Read scaffold role |
+| 10036910 | Sub Price Msg ori (enumextension) | Subcontractor price message |
+| 10036911 | Sub Price Apply Impl ori (codeunit) | Price application |
+| 97330 | Sub Price Apply Tests ori (test codeunit) | Issue #9 AC coverage |
+| 97331 | Sub Price Apply Run ori (codeunit) | Public dispatcher transaction runner |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
