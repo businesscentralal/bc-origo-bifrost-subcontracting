@@ -1,7 +1,7 @@
 # Run in a child scope so the original Alpaca startup variables remain intact.
 & {
-    # Append this to the CI owner's existing Alpaca startup bundle's AdditionalSetup.ps1.
-    # Run after that bundle's original setup. The image already publishes this app.
+    # Shipped in the Alpaca startup bundle as C:\Run\my\SubcontractingInstall.ps1 and run by
+    # StartupWrapper.ps1 before COSMO's own AdditionalSetup. The image already publishes this app.
     # ServerInstance is supplied by the Business Central image's startup environment.
     $ErrorActionPreference = 'Stop'
     if ([string]::IsNullOrWhiteSpace($ServerInstance)) {
