@@ -25,6 +25,9 @@ Tests: 97300-97399
 | 10036961 | Sub WIP Reopen Impl ori (codeunit) | Native reopen and contract |
 | 10036962 | Sub WIP Reopen Events ori (codeunit) | Scoped document suppression |
 | 10036963 | Sub WIP Write Gate ori (table) | Feature write permission token |
+| 97361 | Sub WIP Test Data ori (codeunit) | Shared own-data test fixture |
+| 97362 | Sub WIP MCP Fixture ori (table) | Bounded MCP fixture creation and cleanup |
+| 97363 | Sub WIP Test ori (permission set) | Test-only fixture object coverage |
 | 97360 | Sub WIP Reopen Tests ori (test codeunit) | Issue #16 dispatcher tests |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
 
