@@ -10,11 +10,13 @@ permissionset 10036888 "BIFROST Subc ori"
     Access = Public;
 
     Permissions =
+        tabledata "Subc. Carry Gate ori" = RIMD,
         codeunit "Sub Registration ori" = X,
         codeunit "Sub WIP Adj Impl ori" = X,
         codeunit "Sub Wksh Calc Impl ori" = X,
         codeunit "Sub WIP Reopen Impl ori" = X,
         codeunit "Sub WIP Reopen Events ori" = X,
         table "Sub WIP Write Gate ori" = X,
-        tabledata "Sub WIP Write Gate ori" = R;
+        tabledata "Sub WIP Write Gate ori" = R,
+        codeunit "Sub Wksh Carry Impl ori" = X;
 }
