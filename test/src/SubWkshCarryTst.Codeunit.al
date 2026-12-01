@@ -227,6 +227,9 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         RequisitionLine.Init();
         RequisitionLine."Worksheet Template Name" := TemplateName;
         RequisitionLine."Journal Batch Name" := BatchName;
+        // The report's work-center dataitem otherwise walks every subcontract work center in the company.
+        WorkCenter.SetRecFilter();
+        CalculateSubcontracts.SetTableView(WorkCenter);
         CalculateSubcontracts.SetWkShLine(RequisitionLine);
         CalculateSubcontracts.UseRequestPage(false);
         CalculateSubcontracts.Run();
