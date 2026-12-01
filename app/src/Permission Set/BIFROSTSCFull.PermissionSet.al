@@ -10,4 +10,5 @@ permissionset 10036891 "BIFROST SC Full ori"
     Access = Public;
 
     IncludedPermissionSets = "BIFROST Subc ori";
+    Permissions = tabledata "Sub WIP Write Gate ori" = IMD;
 }

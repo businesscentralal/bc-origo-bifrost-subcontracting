@@ -1,23 +1,89 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="is-IS" original="Bifrost Subcontracting">
     <body>
       <group id="body">
+        <trans-unit id="Table 3970685184 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subcontracting WIP write permission</source>
+          <target state="translated">Skrifheimild verks í vinnslu hjá undirverktaka</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild verks í vinnslu hjá undirverktaka</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sub WIP Write Gate ori - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3970685184 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Aðallykill</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðallykill</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sub WIP Write Gate ori - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - NamedType 3146068278" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send no as nonblank text of at most 20 characters.</source>
+          <target state="translated">Sendu no sem texta sem er ekki auður og er í mesta lagi 20 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu no sem texta sem er ekki auður og er í mesta lagi 20 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType InvalidNoLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A finished production order number is required.</source>
+          <target state="translated">Númer lokinnar framleiðslupöntunar er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Númer lokinnar framleiðslupöntunar er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType MissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a finished production order that has not been reopened before.</source>
+          <target state="translated">Veldu lokna framleiðslupöntun sem hefur ekki verið opnuð aftur áður.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu lokna framleiðslupöntun sem hefur ekki verið opnuð aftur áður.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType NextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finished production order %1 was not found.</source>
+          <target state="translated">Lokin framleiðslupöntun %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Lokin framleiðslupöntun %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType NotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subcontracting WIP write permission and manufacturing table permissions are required.</source>
+          <target state="translated">Skrifheimild verks í vinnslu hjá undirverktaka og heimildir á framleiðslutöflum eru áskildar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild verks í vinnslu hjá undirverktaka og heimildir á framleiðslutöflum eru áskildar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType PermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator for BIFROST SC Full ori and the standard manufacturing permissions.</source>
+          <target state="translated">Biddu stjórnanda um BIFROST SC Full ori og staðlaðar framleiðsluheimildir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um BIFROST SC Full ori og staðlaðar framleiðsluheimildir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType PermissionNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - NamedType 3257635853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The standard Subcontracting subscriber did not reopen every WIP entry. Check that Microsoft Subcontracting is enabled. Nothing was changed.</source>
+          <target state="translated">Staðlaða áskriftin fyrir undirverktaka opnaði ekki allar færslur verks í vinnslu aftur. Athugaðu hvort Microsoft Subcontracting sé virkt. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðlaða áskriftin fyrir undirverktaka opnaði ekki allar færslur verks í vinnslu aftur. Athugaðu hvort Microsoft Subcontracting sé virkt. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType WIPNotReopenedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reopens the WIP entries of one finished production order by moving the order back to Released through standard Business Central. No ledger entries are posted.</source>
+          <target state="translated">Opnar aftur verk í vinnslu á einni lokinni framleiðslupöntun með því að færa pöntunina aftur í útgefna stöðu með staðlaðri virkni Business Central. Engar fjárhagsfærslur eru bókaðar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnar aftur verk í vinnslu á einni lokinni framleiðslupöntun með því að færa pöntunina aftur í útgefna stöðu með staðlaðri virkni Business Central. Engar fjárhagsfærslur eru bókaðar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - Method GetDescription - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontracting, WIP, reopen, finished production order, released</source>
+          <target state="translated">undirverktakar, verk í vinnslu, opna aftur, lokin framleiðslupöntun, útgefin</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktakar, verk í vinnslu, opna aftur, lokin framleiðslupöntun, útgefin</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
         <trans-unit id="PermissionSet 2062066724 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Subcontracting Full</source>
-          <target>Bifröst undirverktakar fullt</target>
+          <target state="translated">Bifröst undirverktakar fullt</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst undirverktakar fullt</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST SC Full ori - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2740335331 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Subcontracting Read</source>
-          <target>Bifröst undirverktakar lestur</target>
+          <target state="translated">Bifröst undirverktakar lestur</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst undirverktakar lestur</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST SC Read ori - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1271598736 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Subcontracting</source>
-          <target>Bifröst - undirverktakar</target>
+          <target state="translated">Bifröst - undirverktakar</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - undirverktakar</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST Subc ori - Property Caption</note>
         </trans-unit>

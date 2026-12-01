@@ -9,5 +9,9 @@ permissionset 10036888 "BIFROST Subc ori"
     Assignable = true;
     Access = Public;
 
-    Permissions = codeunit "Sub Registration ori" = X;
+    Permissions = codeunit "Sub Registration ori" = X,
+                  codeunit "Sub WIP Reopen Impl ori" = X,
+                  codeunit "Sub WIP Reopen Events ori" = X,
+                  table "Sub WIP Write Gate ori" = X,
+                  tabledata "Sub WIP Write Gate ori" = R;
 }

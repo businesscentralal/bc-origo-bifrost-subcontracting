@@ -21,6 +21,11 @@ Tests: 97300-97399
 | 10036890 | BIFROST SubcRead ori (permission set extension) | Foundation read role |
 | 10036891 | BIFROST SC Full ori (permission set) | Full scaffold role |
 | 10036892 | BIFROST SC Read ori (permission set) | Read scaffold role |
+| 10036960 | Sub WIP Msg Type ori (enum extension and value) | WIPLedger.Reopen |
+| 10036961 | Sub WIP Reopen Impl ori (codeunit) | Native reopen and contract |
+| 10036962 | Sub WIP Reopen Events ori (codeunit) | Scoped document suppression |
+| 10036963 | Sub WIP Write Gate ori (table) | Feature write permission token |
+| 97360 | Sub WIP Reopen Tests ori (test codeunit) | Issue #16 dispatcher tests |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
