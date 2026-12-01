@@ -24,6 +24,13 @@ Requires BIFROST SC Full ori and standard manufacturing permissions. Read-only r
 Complete request, error, effect and workflow chapters are available through `Help.Implementation.Get`.
 Public EN/IS help pages are published with the first AppSource release.
 
+## Minimum Business Central version
+
+Bifrost Subcontracting requires **Business Central 28.5 or later** (application `28.5.0.0`). It depends on
+Microsoft's **Subcontracting** app, which first ships in Business Central 28.5, so it cannot be installed on 28.0–28.4.
+This is a deliberate exception to the 28.0 application floor used by the other Bifröst apps (Gunnar's decision of
+26.11.2026, issue #28).
+
 ---
 
 ## Object ranges
