@@ -44,7 +44,10 @@ codeunit 97330 "Sub Setup Tst ori"
         // [THEN] Manufacturing Setup stores those defaults and the wizard is complete.
         Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
         Assert.AreEqual('Success', StatusOf(Response), 'The request should succeed: ' + ResponseText);
-        Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":true'), 'Assisted setup should be completed: ' + ResponseText);
+        if WizardRegistered() then
+            Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":true'), 'Assisted setup should be completed: ' + ResponseText)
+        else
+            Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":false'), 'Without the wizard the flag should be false: ' + ResponseText);
         ManufacturingSetup.Get();
         Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Template Name", 'The worksheet template should be saved.');
         Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Batch Name", 'The worksheet batch should be saved.');
