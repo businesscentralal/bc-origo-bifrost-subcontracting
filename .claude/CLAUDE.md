@@ -26,6 +26,10 @@ Tests: 97300-97399
 | 10036906 | Sub Disp List Impl ori (codeunit) | Report Subc. Dispatching List to Foundation staging |
 | 10036907 | Sub Disp List Guard ori (codeunit, manual subscribers) | Keeps the report read-only (no printed counter, archive, interaction log or commit) |
 | 97320 | Sub Disp List Tst ori (test codeunit) | Dispatch list acceptance tests |
+| 10036899 | Sub WIP Adj Msg ori (enum extension) | Subcontracting.WIPLedger.Adjust |
+| 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
+| 97316 | Sub WIP Adj Tst ori (test codeunit) | WIP adjustment tests incl. TestPage 20561 parity |
+| 97317 | Sub WIP Adj Run ori (test codeunit) | Dispatcher runner for the permission refusal |
 | 10036893 | Sub Wksh Msg ori (enum extension) | Subcontracting.Worksheet.Calculate |
 | 10036894 | Sub Wksh Calc Impl ori (codeunit) | Report Subc. Calculate Subcontracts |
 | 97310 | Sub Wksh Calc Tst ori (test codeunit) | Worksheet calculation acceptance tests |
