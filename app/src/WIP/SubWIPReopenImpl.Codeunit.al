@@ -199,7 +199,7 @@ codeunit 10036961 "Sub WIP Reopen Impl ori" implements "Msg Interface ori", "Msg
     /// <summary>Returns the related contract chapter.</summary>
     procedure GetRelated(var Related: JsonArray): Boolean
     begin
-        Related.ReadFrom('[{"name":"Manufacturing.ProductionOrder.Reopen","useInsteadWhen":"The Manufacturing app is installed; its standard reopen also reopens subcontracting WIP."},{"name":"Data.Records.Get","useInsteadWhen":"Inspect the production order or WIP entries without changing them."}]');
+        Related.ReadFrom('[{"name":"Data.Records.Get","useInsteadWhen":"Inspect the production order or WIP entries without changing them."}]');
         exit(true);
     end;
 
@@ -227,7 +227,7 @@ codeunit 10036961 "Sub WIP Reopen Impl ori" implements "Msg Interface ori", "Msg
     /// <summary>Returns the notes contract chapter.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'A successful call also moves the production order and related records. It is not a WIP-only repair operation. Native once-only and output checks apply. An order without WIP can be reopened with wipEntryCount 0. Repeating the call finds no Finished order and changes nothing. Omit Commit preserves the caller transaction; ordinary calls commit atomically. No app-specific metering. Public documentation is published with the first AppSource release.';
+        Notes := 'A successful call also moves the production order and related records. It is not a WIP-only repair operation. When the separate Manufacturing app is installed, Manufacturing.ProductionOrder.Reopen also reopens subcontracting WIP. Native once-only and output checks apply. An order without WIP can be reopened with wipEntryCount 0. Repeating the call finds no Finished order and changes nothing. Omit Commit preserves the caller transaction; ordinary calls commit atomically. No app-specific metering. Public documentation is published with the first AppSource release.';
         exit(true);
     end;
 
