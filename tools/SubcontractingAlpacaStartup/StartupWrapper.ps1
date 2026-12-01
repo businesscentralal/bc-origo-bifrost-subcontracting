@@ -1,5 +1,5 @@
 # Bifrost Subcontracting CI startup wrapper (issue #21, option B).
-# The bundle is extracted into C:\Run\my, so this file is C:\Run\my\AdditionalSetup.ps1. navstart.ps1
+# The bundle is extracted into C:\Run; this file is C:\Run\my\AdditionalSetup.ps1. navstart.ps1
 # prefers that path over C:\Run\AdditionalSetup.ps1 (COSMO Alpaca's own setup), so this
 # wrapper runs first. It installs the Microsoft Subcontracting package the image already
 # publishes, then runs COSMO's AdditionalSetup.ps1 unchanged. COSMO writes its health-check
@@ -17,5 +17,8 @@ try {
 }
 catch {
     Write-Host "[ERROR] Bifrost: Microsoft Subcontracting startup install failed: $($_.Exception.Message)"
+    Get-NAVAppInfo -ServerInstance $ServerInstance -Tenant default -TenantSpecificProperties -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like '*Subcontract*' -or $_.AppId -eq [guid] '1f32a50d-0057-4b95-b5df-cc04d7e89470' } |
+        Format-Table Name, Publisher, Version, Scope, IsPublished, IsInstalled, SyncState -AutoSize | Out-String | Write-Host
 }
 . 'C:\Run\AdditionalSetup.ps1'
