@@ -22,6 +22,10 @@ Tests: 97300-97399
 | 10036891 | BIFROST SC Full ori (permission set) | Full scaffold role |
 | 10036892 | BIFROST SC Read ori (permission set) | Read scaffold role |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
+| 10036899 | Sub WIP Adj Msg ori (enum extension) | Subcontracting.WIPLedger.Adjust |
+| 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
+| 97316 | Sub WIP Adj Tst ori (test codeunit) | WIP adjustment tests incl. TestPage 20561 parity |
+| 97317 | Sub WIP Adj Run ori (test codeunit) | Dispatcher runner for the permission refusal |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
 No message type is added by scaffold issue #1.
