@@ -2,6 +2,7 @@
 
 ## [28.0.0.0] - Unreleased
 
+- Minimum Business Central version is 28.5 (application 28.5.0.0), because Microsoft's Subcontracting app first ships in 28.5; documented in the README (issue #29). No AL object IDs changed.
 - Added message type `Subcontracting.DispatchList.Get` (issue #10): renders report Subc. Dispatching List for one subcontracting purchase order as a PDF into Foundation staging (enum extension 10036905, value 10036906; codeunits 10036906-10036907; test codeunit 97320). Effect read: archiving, interaction logging and the No. Printed counter are forced off.
 - Added a guarded Microsoft Subcontracting CI startup-install fragment and regression checks (issue #21). CI activates it through a pinned Alpaca startup bundle (`alpaca.startupScriptUrl`). No AL object IDs changed.
 - Repository scaffolded from Bifrost Subscription Billing setup.
