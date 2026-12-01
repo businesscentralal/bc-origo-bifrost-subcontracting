@@ -30,6 +30,10 @@ Tests: 97300-97399
 | 97363 | Sub WIP Test ori (permission set) | Test-only fixture object coverage |
 | 97360 | Sub WIP Reopen Tests ori (test codeunit) | Issue #16 dispatcher tests |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
+| 10036899 | Sub WIP Adj Msg ori (enum extension) | Subcontracting.WIPLedger.Adjust |
+| 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
+| 97316 | Sub WIP Adj Tst ori (test codeunit) | WIP adjustment tests incl. TestPage 20561 parity |
+| 97317 | Sub WIP Adj Run ori (test codeunit) | Dispatcher runner for the permission refusal |
 | 10036893 | Sub Wksh Msg ori (enum extension) | Subcontracting.Worksheet.Calculate |
 | 10036894 | Sub Wksh Calc Impl ori (codeunit) | Report Subc. Calculate Subcontracts |
 | 97310 | Sub Wksh Calc Tst ori (test codeunit) | Worksheet calculation acceptance tests |
