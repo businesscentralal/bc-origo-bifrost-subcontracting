@@ -206,14 +206,14 @@ codeunit 10036961 "Sub WIP Reopen Impl ori" implements "Msg Interface ori", "Msg
     /// <summary>Returns the workflow contract chapter.</summary>
     procedure GetWorkflow(var Workflow: JsonObject): Boolean
     begin
-        Workflow.ReadFrom('{"steps":["Inspect the finished order and its WIP.","Call once with the finished order no.","Read the Released order by the returned systemId and verify its WIP."]}');
+        Workflow.ReadFrom('{"steps":[{"messageType":"Data.Records.Get","purpose":"Inspect the finished order and its WIP."},{"messageType":"Subcontracting.WIPLedger.Reopen","purpose":"Call once with the finished order no."},{"messageType":"Data.Records.Get","purpose":"Read the Released order by the returned systemId and verify its WIP."}]}');
         exit(true);
     end;
 
     /// <summary>Returns the examples contract chapter.</summary>
     procedure GetExamples(var Examples: JsonArray): Boolean
     begin
-        Examples.ReadFrom('[{"description":"Reopen the WIP and its finished production order.","request":{"type":"Subcontracting.WIPLedger.Reopen","data":{"no":"XWIP001"}},"response":{"status":"Success","no":"XWIP001","productionOrderStatus":"Released","reopened":true,"wipEntryCount":2}}]');
+        Examples.ReadFrom('[{"title":"Reopen the WIP and its finished production order.","request":{"type":"Subcontracting.WIPLedger.Reopen","data":{"no":"XWIP001"}},"response":{"status":"Success","no":"XWIP001","productionOrderStatus":"Released","reopened":true,"wipEntryCount":2}}]');
         exit(true);
     end;
 
