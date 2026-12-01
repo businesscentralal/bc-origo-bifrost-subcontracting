@@ -27,6 +27,10 @@ Tests: 97300-97399
 | 97330 | Sub Setup Tst ori (test codeunit) | Setup configuration acceptance tests |
 | 97331 | Sub Setup Run ori (test codeunit) | Dispatcher runner for refusals |
 | 97332 | Subc Tst Run ori (test permission set) | Execute the dispatcher runner under a lowered permission set |
+| 10036899 | Sub WIP Adj Msg ori (enum extension) | Subcontracting.WIPLedger.Adjust |
+| 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
+| 97316 | Sub WIP Adj Tst ori (test codeunit) | WIP adjustment tests incl. TestPage 20561 parity |
+| 97317 | Sub WIP Adj Run ori (test codeunit) | Dispatcher runner for the permission refusal |
 | 10036893 | Sub Wksh Msg ori (enum extension) | Subcontracting.Worksheet.Calculate |
 | 10036894 | Sub Wksh Calc Impl ori (codeunit) | Report Subc. Calculate Subcontracts |
 | 97310 | Sub Wksh Calc Tst ori (test codeunit) | Worksheet calculation acceptance tests |
