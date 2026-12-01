@@ -13,6 +13,13 @@ Bifröst message types, so an agent can operate it end to end. It is built on th
 
 **Scope:** scaffold registration and permission roles; no message types yet.
 
+## Minimum Business Central version
+
+Bifrost Subcontracting requires **Business Central 28.5 or later** (application `28.5.0.0`). It depends on
+Microsoft's **Subcontracting** app, which first ships in Business Central 28.5, so it cannot be installed on 28.0–28.4.
+This is a deliberate exception to the 28.0 application floor used by the other Bifröst apps (Gunnar's decision of
+26.11.2026, issue #28).
+
 ---
 
 ## Object ranges
