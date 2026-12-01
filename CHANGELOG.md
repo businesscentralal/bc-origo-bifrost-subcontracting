@@ -3,6 +3,7 @@
 ## [28.0.0.0] - Unreleased
 
 - Added message type Subcontracting.Setup.Configure (enum extension 10036920, codeunit 10036921) with acceptance tests 97330 and 97331 and test permission set 97332. It saves the subcontracting worksheet template and batch on Manufacturing Setup and completes the Subcontracting Setup Wizard (issue #17).
+- Minimum Business Central version is 28.5 (application 28.5.0.0), because Microsoft's Subcontracting app first ships in 28.5; documented in the README (issue #29). No AL object IDs changed.
 - Added a guarded Microsoft Subcontracting CI startup-install fragment and regression checks (issue #21). CI activates it through a pinned Alpaca startup bundle (`alpaca.startupScriptUrl`). No AL object IDs changed.
 - Repository scaffolded from Bifrost Subscription Billing setup.
 - Added Foundation application registration (codeunit 10036887), base/full/read permission sets and Foundation role extensions (10036888–10036892).
