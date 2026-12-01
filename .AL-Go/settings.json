@@ -3,7 +3,7 @@
   "country": "w1",
   "artifact": "/sandbox/28.5.54151.55751/w1/latest",
   "alpaca": {
-    "startupScriptUrl": "c:\\run=https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/364ffb5140e0cacf8d072e2bfe583b99702607b3/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v3.zip"
+    "startupScriptUrl": "c:\\run=https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/a50c628634317479b172e3b446ca61755930ef10/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v4.zip"
   },
   "appSourceCopMandatoryAffixes": [
     "ori"
