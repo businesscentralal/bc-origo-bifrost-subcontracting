@@ -16,33 +16,33 @@ licensing, consent, credentials or HTTP changes are performed.
 
 ## How it reaches the container
 
-`alpaca.startupScriptUrl` in `.AL-Go/settings.json` replaces the startup package
-COSMO Alpaca downloads into `C:\Run` (the image's `folders` setting; COSMO's
-default for build containers is
-`https://cosmo-alpaca-enterprise.westeurope.cloudapp.azure.com/automation/0.11/startupfile/package/build`).
-So the bundle must carry all of COSMO's scripts, not just ours.
+COSMO Alpaca builds the container's `folders` setting (microsoft/nav-docker
+`start.ps1`: comma-separated `<target folder>=<zip url>` entries). Its own
+startup package comes first:
+`c:\run=https://cosmo-alpaca-enterprise.westeurope.cloudapp.azure.com/automation/0.11/startupfile/package/build`.
+`alpaca.startupScriptUrl` is sent to the backend as an *additional* folder entry,
+so it must use the same `<target>=<url>` form. Ours is
 
-`Build-StartupBundle.ps1` builds `bundle/alpaca-startup-v1.zip`:
+`c:\run\my=https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/<commit>/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v2.zip`
 
-- COSMO's current build package, unchanged (every file, same paths);
-- `my/AdditionalSetup.ps1` = `StartupWrapper.ps1`;
-- `my/SubcontractingInstall.ps1` = `AdditionalSetup.ps1` (this fragment).
+`Build-StartupBundle.ps1` builds that zip from two files, extracted into `C:\Run\my`:
 
-COSMO's package has no `my/AdditionalSetup.ps1`, and the build refuses to
-overwrite one. The image's `navstart.ps1` runs `C:\Run\my\AdditionalSetup.ps1`
-in place of `C:\Run\AdditionalSetup.ps1`. The wrapper installs Subcontracting
-first and then runs COSMO's `C:\Run\AdditionalSetup.ps1` unchanged, so COSMO's
-health-check marker is written only after the dependency is installed.
+- `AdditionalSetup.ps1` = `StartupWrapper.ps1`;
+- `SubcontractingInstall.ps1` = `AdditionalSetup.ps1` (this fragment).
 
-`startupScriptUrl` is pinned to a raw.githubusercontent.com URL at the exact
-commit that added the zip, so the content cannot change under the setting. A
-change means a new zip name (`-v2`), a new commit and a new pinned URL. The
-bundle holds no credentials or licence data; COSMO's scripts read those from
-the container environment at runtime.
+COSMO's package ships no `my\AdditionalSetup.ps1`, so nothing of COSMO's is
+replaced and COSMO's current scripts keep flowing in unchanged. The image's
+`navstart.ps1` runs `C:\Run\my\AdditionalSetup.ps1` in place of
+`C:\Run\AdditionalSetup.ps1`. The wrapper installs Subcontracting first and then
+runs COSMO's `C:\Run\AdditionalSetup.ps1` unchanged, so COSMO's health-check
+marker and "Ready for connections!" come only after the dependency is installed.
+If the install fails, the wrapper logs an `[ERROR] Bifrost: ...` line and lets
+COSMO's setup finish; COSMO's container wait fails the build on that line. A
+rethrow would instead stop the container silently and leave CI waiting.
 
-Trade-off: the bundle freezes COSMO's startup scripts as of the build date.
-When COSMO ships startup fixes we need (for example for BC 29), rebuild the
-bundle with `Build-StartupBundle.ps1` and pin the new commit.
+The URL is pinned to the commit that added the zip, so the content cannot change
+under the setting. A change means a new zip name (`-v3`), a new commit and a new
+pinned URL. The bundle holds no credentials or licence data.
 
 `tools/Test-SubcontractingAlpacaStartup.ps1` executes the fragment with mocked
 platform cmdlets. It runs through `Test-SharedAlpacaContainer.ps1`, already called
