@@ -26,9 +26,13 @@ Tests: 97300-97399
 | 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
 | 97316 | Sub WIP Adj Tst ori (test codeunit) | WIP adjustment tests incl. TestPage 20561 parity |
 | 97317 | Sub WIP Adj Run ori (test codeunit) | Dispatcher runner for the permission refusal |
+| 10036893 | Sub Wksh Msg ori (enum extension) | Subcontracting.Worksheet.Calculate |
+| 10036894 | Sub Wksh Calc Impl ori (codeunit) | Report Subc. Calculate Subcontracts |
+| 97310 | Sub Wksh Calc Tst ori (test codeunit) | Worksheet calculation acceptance tests |
+| 97311 | Sub Wksh Calc Run ori (test codeunit) | Dispatcher runner for refusals |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
-No message type is added by scaffold issue #1.
+Issue #3 adds Subcontracting.Worksheet.Calculate on top of the scaffold. It does not take those reserved IDs.
 
 ## Microsoft source
 Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 28.5.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting
