@@ -2,6 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v9.2/.Modules/settings.schema.json",
   "country": "w1",
   "artifact": "/sandbox/28.5.54151.55751/w1/latest",
+  "alpaca": {
+    "startupScriptUrl": "https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/64ed4062a67acc3310b79e4d1cea5452a8d64c73/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v1.zip"
+  },
   "appSourceCopMandatoryAffixes": [
     "ori"
   ],
