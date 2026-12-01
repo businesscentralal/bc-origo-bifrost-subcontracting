@@ -26,10 +26,9 @@ Tests: 97300-97399
 | 10036906 | Sub Disp List Impl ori (codeunit) | Report Subc. Dispatching List to Foundation staging |
 | 10036907 | Sub Disp List Guard ori (codeunit, manual subscribers) | Keeps the report read-only (no printed counter, archive, interaction log or commit) |
 | 97320 | Sub Disp List Tst ori (test codeunit) | Dispatch list acceptance tests |
-| 97321 | Sub Disp List Run ori (test codeunit) | Isolated dispatcher run for the permission test |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
-No message type is added by scaffold issue #1. Open PRs #23 (10036893-10036894, 97310-97311) and #25 (10036897-10036898, 97314-97315) hold their own ids; #10 uses 10036905-10036907 and 97320-97321.
+No message type is added by scaffold issue #1. Open PRs #23 (10036893-10036894, 97310-97311) and #25 (10036897-10036898, 97314-97315) hold their own ids; #10 uses 10036905-10036907 and 97320.
 
 ## Microsoft source
 Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 28.5.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting

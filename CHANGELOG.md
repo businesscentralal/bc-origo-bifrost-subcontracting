@@ -2,7 +2,7 @@
 
 ## [28.0.0.0] - Unreleased
 
-- Added message type `Subcontracting.DispatchList.Get` (issue #10): renders report Subc. Dispatching List for one subcontracting purchase order as a PDF into Foundation staging (enum extension 10036905, value 10036906; codeunits 10036906-10036907; tests 97320-97321). Effect read: archiving, interaction logging and the No. Printed counter are forced off.
+- Added message type `Subcontracting.DispatchList.Get` (issue #10): renders report Subc. Dispatching List for one subcontracting purchase order as a PDF into Foundation staging (enum extension 10036905, value 10036906; codeunits 10036906-10036907; test codeunit 97320). Effect read: archiving, interaction logging and the No. Printed counter are forced off.
 - Added a guarded Microsoft Subcontracting CI startup-install fragment and regression checks (issue #21). CI activates it through a pinned Alpaca startup bundle (`alpaca.startupScriptUrl`). No AL object IDs changed.
 - Repository scaffolded from Bifrost Subscription Billing setup.
 - Added Foundation application registration (codeunit 10036887), base/full/read permission sets and Foundation role extensions (10036888–10036892).

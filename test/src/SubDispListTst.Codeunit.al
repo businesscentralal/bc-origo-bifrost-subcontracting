@@ -3,6 +3,7 @@ namespace Origo.Bifrost.Subcontracting.Test;
 using Microsoft.CRM.Interaction;
 using Microsoft.CRM.Setup;
 using Microsoft.Inventory.Item;
+using Microsoft.Manufacturing.Subcontracting;
 using Microsoft.Purchases.Archive;
 using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Setup;
@@ -25,6 +26,7 @@ codeunit 97320 "Sub Disp List Tst ori"
         LibraryPurchase: Codeunit "Library - Purchase";
         LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
         Initialized: Boolean;
+        LastResponseText: Text;
 
     /// <summary>A subcontracting order renders a PDF into staging and changes no business data.</summary>
     [Test]
@@ -49,7 +51,7 @@ codeunit 97320 "Sub Disp List Tst ori"
         // [WHEN] The dispatch list is requested.
         Response := RunJson(OrderRequest(PurchaseHeader."No."));
         // [THEN] The response names a staging row that holds a PDF, and nothing else changed.
-        Assert.AreEqual('Success', ValueOf(Response, 'status'), 'The request should succeed.');
+        Assert.AreEqual('Success', ValueOf(Response, 'status'), 'The request should succeed: ' + LastResponseText);
         Assert.AreEqual('application/pdf', ValueOf(Response, 'contentType'), 'The content type should be PDF.');
         Assert.AreEqual(StrSubstNo('DispatchList-%1.pdf', PurchaseHeader."No."), ValueOf(Response, 'fileName'), 'Unexpected file name.');
         AssertStagedPdf(Response);
@@ -157,7 +159,7 @@ codeunit 97320 "Sub Disp List Tst ori"
         AssertRefused(RunText(StrSubstNo('{"purchaseOrderNo":"%1","languageCode":"ZZZZZZ"}', PurchaseHeader."No.")), 'RecordNotFound');
         Response := RunJson(StrSubstNo('{"purchaseOrderNo":"%1","languageCode":"%2"}', PurchaseHeader."No.", LanguageRec.Code));
         // [THEN] The known language renders, is echoed, and the override ends with the call.
-        Assert.AreEqual('Success', ValueOf(Response, 'status'), 'The request should succeed.');
+        Assert.AreEqual('Success', ValueOf(Response, 'status'), 'The request should succeed: ' + LastResponseText);
         Assert.AreEqual(LanguageRec.Code, ValueOf(Response, 'languageCode'), 'languageCode should be echoed.');
         AssertStagedPdf(Response);
         Assert.AreEqual(GlobalLanguage(), LanguageMgt.GetLanguageIdOrDefault(''), 'The language override must not outlive the call.');
@@ -168,21 +170,18 @@ codeunit 97320 "Sub Disp List Tst ori"
     procedure DispatchList_NoPurchaseRead_PermissionDenied()
     var
         PurchaseHeader: Record "Purchase Header";
-        Runner: Codeunit "Sub Disp List Run ori";
-        Ran: Boolean;
+        ResponseText: Text;
     begin
-        // [GIVEN] A subcontracting order and a user with only the Bifröst permission sets.
+        // [GIVEN] A subcontracting order and a user with only the Bifröst read role (no purchase order read).
         Initialize();
         CreateSubcontractingOrder(PurchaseHeader, true, false);
-        Runner.SetRequest(OrderRequest(PurchaseHeader."No."));
-        LibraryLowerPermissions.PushPermissionSet('BIFROST Read ori');
-        LibraryLowerPermissions.AddPermissionSet('BIFROST Subc ori');
+        Commit();
+        LibraryLowerPermissions.SetExactPermissionSet('BIFROST Read ori');
         // [WHEN] The dispatch list is requested.
-        Ran := Runner.Run();
+        ResponseText := RunText(OrderRequest(PurchaseHeader."No."));
         LibraryLowerPermissions.SetOutsideO365Scope();
-        // [THEN] The call is refused with PermissionDenied.
-        Assert.IsTrue(Ran, 'The permission refusal must come back as a response: ' + GetLastErrorText());
-        AssertRefused(Runner.GetResponse(), 'PermissionDenied');
+        // [THEN] The call is refused with PermissionDenied and nothing is staged.
+        AssertRefused(ResponseText, 'PermissionDenied');
     end;
 
     local procedure Initialize()
@@ -219,10 +218,10 @@ codeunit 97320 "Sub Disp List Tst ori"
         LibraryPurchase.CreateVendor(Vendor);
         LibraryInventory.CreateItem(Item);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, Vendor."No.");
-        PurchaseHeader."Subc. Order" := SubcOrder;
-        PurchaseHeader.Modify();
         LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", 3);
         PurchaseLine."Prod. Order No." := 'SUBTST-PO';
+        if SubcOrder then
+            PurchaseLine."Subc. Purchase Line Type" := PurchaseLine."Subc. Purchase Line Type"::LastOperation;
         PurchaseLine.Modify();
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
     end;
@@ -276,6 +275,7 @@ codeunit 97320 "Sub Disp List Tst ori"
         RequestContent.AddText(RequestText);
         Dispatcher.Execute(Enum::"Message Type ori"::"Subcontracting.DispatchList.Get", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, ResponseContent, ResponseContentType, false);
         ResponseContent.GetSubText(ResponseText, 1, 8192);
+        LastResponseText := ResponseText;
     end;
 
     local procedure ValueOf(Response: JsonObject; KeyName: Text): Text

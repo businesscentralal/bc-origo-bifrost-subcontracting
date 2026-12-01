@@ -313,6 +313,7 @@ codeunit 10036906 "Sub Disp List Impl ori" implements "Msg Interface ori", "Msg 
             Argument.RespondWithError("Bifrost Error Code ori"::RecordNotFound, StrSubstNo(OrderMissingErr, OrderNo), 'purchaseOrderNo', OrderNo, ExpectOrderNoTxt, NextStepOrderTxt);
             exit;
         end;
+        PurchaseHeader.CalcFields("Subc. Order");
         if not PurchaseHeader."Subc. Order" then begin
             Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(NotSubcontractingErr, OrderNo), 'purchaseOrderNo', OrderNo, ExpectSubcOrderTxt, NextStepOrderTxt);
             exit;
