@@ -114,6 +114,6 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 | BIFROST SC Read ori | Metadata discovery only; included by Foundation Read |
 
 Foundation's Bifröst Setup page lists the installed app through its application registry.
-The app has no setup page and grants no Microsoft table rights; the full role grants execution of price application. Licence administrators can discover it without an additional feature role.
+The app has no setup page and grants no Microsoft table rights; the full role grants execution of price application. `Subcontracting.Worksheet.Calculate` executes through permission set BIFROST Subc ori, which Foundation Full includes. Licence administrators can discover it without an additional feature role.
 
 Help: [English](https://docs.bifrost.origo.is/en-us/subcontracting/) · [Íslenska](https://docs.bifrost.origo.is/is-is/subcontracting/).
