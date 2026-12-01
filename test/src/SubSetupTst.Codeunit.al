@@ -1,0 +1,390 @@
+namespace Origo.Bifrost.Subcontracting.Test;
+
+using Microsoft.Foundation.Company;
+using Microsoft.Inventory.Requisition;
+using Microsoft.Manufacturing.Setup;
+using Microsoft.Manufacturing.Subcontracting;
+using Origo.Bifrost;
+using System.Environment.Configuration;
+using System.TestLibraries.Utilities;
+
+/// <summary>
+/// Tests Subcontracting.Setup.Configure through the Foundation dispatcher on self-created data.
+/// </summary>
+codeunit 97330 "Sub Setup Tst ori"
+{
+    Subtype = Test;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
+        OriginalLeadTime: DateFormula;
+        OriginalAssistedCompleted: Boolean;
+        OriginalInfoLine: Boolean;
+        OriginalsCaptured: Boolean;
+        OriginalBatch: Code[10];
+        OriginalLocationCode: Code[10];
+        OriginalTemplate: Code[10];
+        OriginalComponentLocation: Enum "Components at Location";
+        OriginalDirectCost: Integer;
+
+    /// <summary>Company defaults are saved and the assisted setup is completed. A second call keeps those values.</summary>
+    [Test]
+    procedure Configure_HappyPath_SavesDefaultsAndCompletesSetup()
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+        LeadTime: DateFormula;
+        Response: JsonObject;
+        ResponseText: Text;
+    begin
+        // [GIVEN] A subcontracting worksheet template and batch, and the company's current setup.
+        Initialize();
+        // [WHEN] The assisted setup is configured with the wizard's company defaults.
+        ResponseText := RunText(FullRequest());
+        // [THEN] Manufacturing Setup stores those defaults and the wizard is complete.
+        Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
+        Assert.AreEqual('Success', StatusOf(Response), 'The request should succeed: ' + ResponseText);
+        Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":true'), 'Assisted setup should be completed: ' + ResponseText);
+        ManufacturingSetup.Get();
+        Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Template Name", 'The worksheet template should be saved.');
+        Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Batch Name", 'The worksheet batch should be saved.');
+        Assert.IsTrue(ManufacturingSetup."Create Prod. Order Info Line", 'The information-line flag should be saved.');
+        Assert.AreEqual(ManufacturingSetup."Component Direct Unit Cost"::"Prod. Order Component", ManufacturingSetup."Component Direct Unit Cost", 'The component cost source should be saved.');
+        Assert.IsTrue(Evaluate(LeadTime, '2D', 9), '2D should be a date formula.');
+        Assert.AreEqual(LeadTime, ManufacturingSetup."Subc. Comp. Transfer Lead Time", 'The transfer lead time should be saved.');
+        Assert.AreEqual(ManufacturingSetup."Subc. Default Comp. Location"::Purchase, ManufacturingSetup."Subc. Default Comp. Location", 'The component location source should be saved.');
+        // [WHEN] The same request is sent again.
+        ResponseText := RunText(FullRequest());
+        // [THEN] The call is idempotent.
+        Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
+        Assert.AreEqual('Success', StatusOf(Response), 'The repeated request should succeed: ' + ResponseText);
+        ManufacturingSetup.Get();
+        Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Template Name", 'The repeated call should keep the template.');
+        Assert.IsTrue(AssistedSetupCompleted(), 'Assisted setup should stay completed.');
+        RestoreCompany();
+    end;
+
+    /// <summary>A missing template key is refused and Manufacturing Setup is unchanged.</summary>
+    [Test]
+    procedure Configure_MissingTemplate_Refused()
+    var
+        TemplateBefore: Code[10];
+        ResponseText: Text;
+    begin
+        // [GIVEN] The company's current worksheet template.
+        Initialize();
+        TemplateBefore := CurrentTemplate();
+        // [WHEN] The template key is omitted.
+        ResponseText := RunText('{"journalBatchName":"S17CFG"}');
+        // [THEN] The call is a missing-parameter refusal and setup is unchanged.
+        Assert.IsTrue(ResponseText.Contains('MissingParameter'), 'The refusal should be a MissingParameter code: ' + ResponseText);
+        Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'A missing key must not change Manufacturing Setup.');
+        RestoreCompany();
+    end;
+
+    /// <summary>An unknown key is refused and Manufacturing Setup is unchanged.</summary>
+    [Test]
+    procedure Configure_UnknownKey_Refused()
+    var
+        TemplateBefore: Code[10];
+        ResponseText: Text;
+    begin
+        // [GIVEN] The company's current worksheet template.
+        Initialize();
+        TemplateBefore := CurrentTemplate();
+        // [WHEN] The request contains a key this type does not accept.
+        ResponseText := RunText('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","skip":true}');
+        // [THEN] The unknown key is refused and setup is unchanged.
+        Assert.IsTrue(ResponseText.Contains('UnknownParameter'), 'The refusal should be an UnknownParameter code: ' + ResponseText);
+        Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'An unknown key must not change Manufacturing Setup.');
+        RestoreCompany();
+    end;
+
+    /// <summary>A planning worksheet template is refused and Manufacturing Setup is unchanged.</summary>
+    [Test]
+    procedure Configure_PlanningTemplate_Refused()
+    var
+        TemplateBefore: Code[10];
+        ResponseText: Text;
+    begin
+        // [GIVEN] A planning worksheet template, which is not subcontracting.
+        Initialize();
+        CreatePlanningTemplate();
+        TemplateBefore := CurrentTemplate();
+        // [WHEN] Setup is asked to use that template.
+        ResponseText := RunText('{"worksheetTemplateName":"S17PLAN","journalBatchName":"S17CFG"}');
+        // [THEN] Business Central's template type is refused and setup is unchanged.
+        Assert.IsTrue(ResponseText.Contains('PreconditionFailed'), 'The refusal should be a PreconditionFailed code: ' + ResponseText);
+        Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'A planning template must not be saved.');
+        DeletePlanningTemplate();
+        RestoreCompany();
+    end;
+
+    /// <summary>A lead time that is not a date formula is refused and Manufacturing Setup is unchanged.</summary>
+    [Test]
+    procedure Configure_BadLeadTime_Refused()
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+        LeadTimeBefore: DateFormula;
+        ResponseText: Text;
+    begin
+        // [GIVEN] The company's current transfer lead time.
+        Initialize();
+        ManufacturingSetup.Get();
+        LeadTimeBefore := ManufacturingSetup."Subc. Comp. Transfer Lead Time";
+        // [WHEN] The lead time is not a date formula.
+        ResponseText := RunText('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","componentTransferLeadTime":"tomorrow"}');
+        // [THEN] The value is refused and the stored lead time is unchanged.
+        Assert.IsTrue(ResponseText.Contains('InvalidParameterFormat'), 'The refusal should be an InvalidParameterFormat code: ' + ResponseText);
+        ManufacturingSetup.Get();
+        Assert.AreEqual(LeadTimeBefore, ManufacturingSetup."Subc. Comp. Transfer Lead Time", 'An invalid lead time must not change Manufacturing Setup.');
+        RestoreCompany();
+    end;
+
+    /// <summary>An omitted optional flag keeps the value already stored.</summary>
+    [Test]
+    procedure Configure_OmittedInfoLine_KeepsStoredValue()
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+        ResponseText: Text;
+    begin
+        // [GIVEN] Create Prod. Order Info Line is already true.
+        Initialize();
+        ManufacturingSetup.Get();
+        ManufacturingSetup."Create Prod. Order Info Line" := true;
+        ManufacturingSetup.Modify();
+        Commit();
+        // [WHEN] Setup is configured without that key.
+        ResponseText := RunText('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG"}');
+        // [THEN] The template is saved and the omitted flag stays true.
+        Assert.IsTrue(ResponseText.Contains('"status":"Success"'), ResponseText);
+        ManufacturingSetup.Get();
+        Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Template Name", 'The template should be saved.');
+        Assert.IsTrue(ManufacturingSetup."Create Prod. Order Info Line", 'An omitted optional key must keep the stored value.');
+        RestoreCompany();
+    end;
+
+    /// <summary>Choosing Company when the company has no location code is a Business Central refusal and leaves setup unchanged.</summary>
+    [Test]
+    procedure Configure_CompanyWithoutLocation_BusinessCentralRefusal()
+    var
+        CompanyInformation: Record "Company Information";
+        Runner: Codeunit "Sub Setup Run ori";
+        TemplateBefore: Code[10];
+    begin
+        // [GIVEN] The company location code is blank, so the Company component source fails its check.
+        Initialize();
+        TemplateBefore := CurrentTemplate();
+        CompanyInformation.Get();
+        CompanyInformation."Location Code" := '';
+        CompanyInformation.Modify();
+        Commit();
+        Runner.SetRequest('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","defaultComponentLocation":"Company"}');
+        // [WHEN] Setup is asked to use Company as the component location source.
+        Assert.IsTrue(Runner.Run(), 'A Business Central error must come back as a refusal.');
+        // [THEN] The refusal names Business Central and Manufacturing Setup is unchanged.
+        RestoreCompanyLocation();
+        Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected an error response: ' + Runner.GetResponse());
+        Assert.IsTrue(Runner.GetResponse().Contains('BusinessCentralError'), 'The refusal code should be BusinessCentralError: ' + Runner.GetResponse());
+        Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'A Business Central refusal must not change Manufacturing Setup.');
+        RestoreCompany();
+    end;
+
+    /// <summary>A user who cannot change Manufacturing Setup is refused with PermissionDenied.</summary>
+    [Test]
+    procedure Configure_NoSetupWrite_PermissionDenied()
+    var
+        Runner: Codeunit "Sub Setup Run ori";
+        TemplateBefore: Code[10];
+        Ran: Boolean;
+    begin
+        // [GIVEN] Business permissions without write access to Manufacturing Setup.
+        Initialize();
+        TemplateBefore := CurrentTemplate();
+        Runner.SetRequest(FullRequest());
+        LibraryLowerPermissions.SetO365BusFull();
+        // [WHEN] The user configures subcontracting.
+        Ran := Runner.Run();
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        // [THEN] The call is refused with PermissionDenied and setup is unchanged.
+        Assert.IsTrue(Ran, 'The permission refusal must come back as a response: ' + GetLastErrorText());
+        Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected an error response: ' + Runner.GetResponse());
+        Assert.IsTrue(Runner.GetResponse().Contains('PermissionDenied'), 'The refusal code should be PermissionDenied: ' + Runner.GetResponse());
+        Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'A permission refusal must not change Manufacturing Setup.');
+        RestoreCompany();
+    end;
+
+    local procedure FullRequest(): Text
+    begin
+        exit('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","createProdOrderInfoLine":true,"componentDirectUnitCost":"Prod. Order Component","componentTransferLeadTime":"2D","defaultComponentLocation":"Purchase"}');
+    end;
+
+    local procedure Initialize()
+    begin
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        CaptureOriginals();
+        RestoreCompany();
+        EnsureFixture();
+    end;
+
+    local procedure CaptureOriginals()
+    var
+        CompanyInformation: Record "Company Information";
+        ManufacturingSetup: Record "Manufacturing Setup";
+    begin
+        if OriginalsCaptured then
+            exit;
+        ManufacturingSetup.Get();
+        OriginalTemplate := ManufacturingSetup."Subcontracting Template Name";
+        OriginalBatch := ManufacturingSetup."Subcontracting Batch Name";
+        OriginalInfoLine := ManufacturingSetup."Create Prod. Order Info Line";
+        OriginalDirectCost := ManufacturingSetup."Component Direct Unit Cost";
+        OriginalLeadTime := ManufacturingSetup."Subc. Comp. Transfer Lead Time";
+        OriginalComponentLocation := ManufacturingSetup."Subc. Default Comp. Location";
+        OriginalAssistedCompleted := AssistedSetupCompleted();
+        CompanyInformation.SetLoadFields("Location Code");
+        CompanyInformation.Get();
+        OriginalLocationCode := CompanyInformation."Location Code";
+        OriginalsCaptured := true;
+    end;
+
+    local procedure RestoreAssistedSetup()
+    var
+        GuidedExperienceMgt: Codeunit "Guided Experience";
+    begin
+        if OriginalAssistedCompleted then
+            GuidedExperienceMgt.CompleteAssistedSetup(ObjectType::Page, Page::"Subcontracting Setup Wizard")
+        else
+            GuidedExperienceMgt.ResetAssistedSetup(ObjectType::Page, Page::"Subcontracting Setup Wizard");
+    end;
+
+    local procedure RestoreCompany()
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+    begin
+        if not OriginalsCaptured then
+            exit;
+        RestoreCompanyLocation();
+        ManufacturingSetup.Get();
+        ManufacturingSetup."Subcontracting Template Name" := OriginalTemplate;
+        ManufacturingSetup."Subcontracting Batch Name" := OriginalBatch;
+        ManufacturingSetup."Create Prod. Order Info Line" := OriginalInfoLine;
+        ManufacturingSetup."Component Direct Unit Cost" := OriginalDirectCost;
+        ManufacturingSetup."Subc. Comp. Transfer Lead Time" := OriginalLeadTime;
+        ManufacturingSetup."Subc. Default Comp. Location" := OriginalComponentLocation;
+        ManufacturingSetup.Modify();
+        RestoreAssistedSetup();
+        Commit();
+        DeleteFixture();
+    end;
+
+    local procedure DeleteFixture()
+    var
+        ReqWkshTemplate: Record "Req. Wksh. Template";
+        RequisitionLine: Record "Requisition Line";
+        RequisitionWkshName: Record "Requisition Wksh. Name";
+    begin
+        RequisitionLine.SetRange("Worksheet Template Name", 'S17CFG');
+        RequisitionLine.SetRange("Journal Batch Name", 'S17CFG');
+        if not RequisitionLine.IsEmpty() then
+            RequisitionLine.DeleteAll();
+        if RequisitionWkshName.Get('S17CFG', 'S17CFG') then
+            RequisitionWkshName.Delete();
+        if ReqWkshTemplate.Get('S17CFG') then
+            ReqWkshTemplate.Delete();
+        Commit();
+    end;
+
+    local procedure RestoreCompanyLocation()
+    var
+        CompanyInformation: Record "Company Information";
+    begin
+        if not OriginalsCaptured then
+            exit;
+        CompanyInformation.Get();
+        if CompanyInformation."Location Code" = OriginalLocationCode then
+            exit;
+        CompanyInformation."Location Code" := OriginalLocationCode;
+        CompanyInformation.Modify();
+        Commit();
+    end;
+
+    local procedure EnsureFixture()
+    var
+        ReqWkshTemplate: Record "Req. Wksh. Template";
+        RequisitionWkshName: Record "Requisition Wksh. Name";
+    begin
+        if not ReqWkshTemplate.Get('S17CFG') then begin
+            ReqWkshTemplate.Init();
+            ReqWkshTemplate.Name := 'S17CFG';
+            ReqWkshTemplate.Type := Enum::"Req. Worksheet Template Type"::Subcontracting;
+            ReqWkshTemplate."Page ID" := Page::"Req. Worksheet";
+            ReqWkshTemplate.Insert();
+        end;
+        if not RequisitionWkshName.Get('S17CFG', 'S17CFG') then begin
+            RequisitionWkshName.Init();
+            RequisitionWkshName."Worksheet Template Name" := 'S17CFG';
+            RequisitionWkshName.Name := 'S17CFG';
+            RequisitionWkshName.Insert();
+        end;
+        Commit();
+    end;
+
+    local procedure CreatePlanningTemplate()
+    var
+        ReqWkshTemplate: Record "Req. Wksh. Template";
+    begin
+        if ReqWkshTemplate.Get('S17PLAN') then
+            exit;
+        ReqWkshTemplate.Init();
+        ReqWkshTemplate.Name := 'S17PLAN';
+        ReqWkshTemplate.Type := Enum::"Req. Worksheet Template Type"::Planning;
+        ReqWkshTemplate."Page ID" := Page::"Req. Worksheet";
+        ReqWkshTemplate.Insert();
+        Commit();
+    end;
+
+    local procedure DeletePlanningTemplate()
+    var
+        ReqWkshTemplate: Record "Req. Wksh. Template";
+    begin
+        if ReqWkshTemplate.Get('S17PLAN') then
+            ReqWkshTemplate.Delete();
+    end;
+
+    local procedure CurrentTemplate(): Code[10]
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+    begin
+        ManufacturingSetup.SetLoadFields("Subcontracting Template Name");
+        ManufacturingSetup.Get();
+        exit(ManufacturingSetup."Subcontracting Template Name");
+    end;
+
+    local procedure AssistedSetupCompleted(): Boolean
+    var
+        GuidedExperienceMgt: Codeunit "Guided Experience";
+    begin
+        exit(GuidedExperienceMgt.IsAssistedSetupComplete(ObjectType::Page, Page::"Subcontracting Setup Wizard"));
+    end;
+
+    local procedure RunText(RequestText: Text) ResponseText: Text
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseContentType: Text[100];
+    begin
+        RequestContent.AddText(RequestText);
+        Dispatcher.Execute(Enum::"Message Type ori"::"Subcontracting.Setup.Configure", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, ResponseContent, ResponseContentType, false);
+        ResponseContent.GetSubText(ResponseText, 1, 8192);
+    end;
+
+    local procedure StatusOf(Response: JsonObject): Text
+    var
+        Token: JsonToken;
+    begin
+        if Response.Get('status', Token) then
+            exit(Token.AsValue().AsText());
+    end;
+}

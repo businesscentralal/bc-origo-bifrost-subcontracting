@@ -22,9 +22,16 @@ Tests: 97300-97399
 | 10036891 | BIFROST SC Full ori (permission set) | Full scaffold role |
 | 10036892 | BIFROST SC Read ori (permission set) | Read scaffold role |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
+| 10036920 | Sub Setup Msg ori (enum extension) | Subcontracting.Setup.Configure |
+| 10036921 | Sub Setup Impl ori (codeunit) | Wizard finish: Manufacturing Setup and assisted setup |
+| 97330 | Sub Setup Tst ori (test codeunit) | Setup configuration acceptance tests |
+| 97331 | Sub Setup Run ori (test codeunit) | Dispatcher runner for refusals |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
-No message type is added by scaffold issue #1.
+10036893-10036894 and 97310-97311 remain reserved by the worksheet calculate candidate.
+10036895-10036896 and 97312-97313 remain reserved by the transfer-order candidate.
+10036897-10036898 and 97314-97315 remain reserved by the worksheet carry-out candidate.
+Issue #17 adds Subcontracting.Setup.Configure. It does not take those reserved IDs.
 
 ## Microsoft source
 Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 28.5.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting
