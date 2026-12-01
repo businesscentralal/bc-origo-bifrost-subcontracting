@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $startup = Join-Path $PSScriptRoot 'SubcontractingAlpacaStartup/AdditionalSetup.ps1'
 function Assert($Condition, [string] $Message) { if (!$Condition) { throw $Message } }
 function Run-Scenario([string] $Name, [scriptblock] $Configure, [bool] $ShouldThrow, [int] $ExpectedWrites) {
-    $global:SubcontractingStartupTest_published = @([pscustomobject]@{ Id=[guid]'1f32a50d-0057-4b95-b5df-cc04d7e89470'; Name='Subcontracting'; Publisher='Microsoft'; Version='28.5.54151.55751'; Scope='Global' })
+    $global:SubcontractingStartupTest_published = @([pscustomobject]@{ AppId=[guid]'1f32a50d-0057-4b95-b5df-cc04d7e89470'; Name='Subcontracting'; Publisher='Microsoft'; Version='28.5.54151.55751'; Scope='Global' })
     $global:SubcontractingStartupTest_installed = @()
     $global:SubcontractingStartupTest_writes = [Collections.Generic.List[string]]::new()
     $global:SubcontractingStartupTest_syncFails = $false; $global:SubcontractingStartupTest_installFails = $false; $global:SubcontractingStartupTest_noReadback = $false
@@ -34,12 +34,12 @@ function Install-NAVApp {
     Assert ($ServerInstance -eq 'CI-Test' -and $Tenant -eq 'default' -and $Name -eq 'Subcontracting' -and $Publisher -eq 'Microsoft' -and $Version -eq '28.5.54151.55751') 'Unexpected install parameters'
     $global:SubcontractingStartupTest_writes.Add('Install')
     if ($global:SubcontractingStartupTest_installFails) { throw 'Install refused' }
-    if (!$global:SubcontractingStartupTest_noReadback) { $global:SubcontractingStartupTest_installed = @([pscustomobject]@{Id=[guid]'1f32a50d-0057-4b95-b5df-cc04d7e89470';Version=$Version;IsInstalled=$true}) }
+    if (!$global:SubcontractingStartupTest_noReadback) { $global:SubcontractingStartupTest_installed = @([pscustomobject]@{ AppId=[guid]'1f32a50d-0057-4b95-b5df-cc04d7e89470';Version=$Version;IsInstalled=$true}) }
 }
 Run-Scenario 'Published but uninstalled: sync, install, verify' {} $false 2
-Run-Scenario 'Restart: same installed version performs no writes' { $global:SubcontractingStartupTest_installed=@([pscustomobject]@{Id=$global:SubcontractingStartupTest_published[0].Id;Version='28.5.54151.55751';IsInstalled=$true}) } $false 0
+Run-Scenario 'Restart: same installed version performs no writes' { $global:SubcontractingStartupTest_installed=@([pscustomobject]@{ AppId=$global:SubcontractingStartupTest_published[0].AppId;Version='28.5.54151.55751';IsInstalled=$true}) } $false 0
 Run-Scenario 'Missing instance refuses before reads/writes' { $ServerInstance = '' } $true 0
-Run-Scenario 'Wrong app ID refuses' { $global:SubcontractingStartupTest_published[0].Id=[guid]::Empty } $true 0
+Run-Scenario 'Wrong app ID refuses' { $global:SubcontractingStartupTest_published[0].AppId=[guid]::Empty } $true 0
 Run-Scenario 'Wrong app name refuses' { $global:SubcontractingStartupTest_published[0].Name='Other' } $true 0
 Run-Scenario 'Missing package refuses' { $global:SubcontractingStartupTest_published=@() } $true 0
 Run-Scenario 'Ambiguous package versions refuse' { $global:SubcontractingStartupTest_published += $global:SubcontractingStartupTest_published[0] } $true 0

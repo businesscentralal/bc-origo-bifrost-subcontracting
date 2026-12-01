@@ -11,7 +11,7 @@
     $appId = [guid] '1f32a50d-0057-4b95-b5df-cc04d7e89470'
     $tenant = 'default' # The paired CI container uses its default tenant, not a worker's local BC tenant.
     $published = @(Get-NAVAppInfo -ServerInstance $ServerInstance -Id $appId -ErrorAction Stop |
-        Where-Object { $_.Id -eq $appId -and $_.Publisher -eq 'Microsoft' -and $_.Name -eq 'Subcontracting' -and $_.Scope -eq 'Global' })
+        Where-Object { [guid] "$($_.AppId)" -eq $appId -and $_.Publisher -eq 'Microsoft' -and $_.Name -eq 'Subcontracting' -and $_.Scope -eq 'Global' })
     if ($published.Count -ne 1) {
         throw "Expected exactly one Global Microsoft Subcontracting package in the image; found $($published.Count)."
     }
@@ -39,7 +39,7 @@
         Sync-NAVApp @identity -Mode Add
         Install-NAVApp @identity
     }
-    $verified = @(Get-NAVAppInfo @identity -TenantSpecificProperties | Where-Object { $_.Id -eq $appId -and $_.IsInstalled })
+    $verified = @(Get-NAVAppInfo @identity -TenantSpecificProperties | Where-Object { [guid] "$($_.AppId)" -eq $appId -and $_.IsInstalled })
     if ($verified.Count -ne 1) {
         throw 'Microsoft Subcontracting installation was not confirmed by tenant readback.'
     }

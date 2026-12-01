@@ -24,7 +24,7 @@ COSMO's startup package:
 with a small additive zip only our zip was downloaded, and none of COSMO's
 startup scripts ran. So our setting is
 
-`c:\run=https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/<commit>/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v3.zip`
+`c:\run=https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/<commit>/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v4.zip`
 
 and `Build-StartupBundle.ps1` builds the zip from COSMO's current build package,
 unchanged (every file, same paths), plus two files:

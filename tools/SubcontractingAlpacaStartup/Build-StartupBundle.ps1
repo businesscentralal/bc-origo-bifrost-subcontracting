@@ -15,7 +15,7 @@ Output: the zip and its SHA-256. Commit the zip, then pin startupScriptUrl to th
 #>
 param(
     [string] $CosmoPackageUrl = 'https://cosmo-alpaca-enterprise.westeurope.cloudapp.azure.com/automation/0.11/startupfile/package/build',
-    [string] $OutFile = (Join-Path $PSScriptRoot 'bundle/alpaca-startup-v3.zip')
+    [string] $OutFile = (Join-Path $PSScriptRoot 'bundle/alpaca-startup-v4.zip')
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
