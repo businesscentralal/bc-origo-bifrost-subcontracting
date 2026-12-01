@@ -35,11 +35,14 @@ Tests: 97300-97399
 | 10036894 | Sub Wksh Calc Impl ori (codeunit) | Report Subc. Calculate Subcontracts |
 | 97310 | Sub Wksh Calc Tst ori (test codeunit) | Worksheet calculation acceptance tests |
 | 97311 | Sub Wksh Calc Run ori (test codeunit) | Dispatcher runner for refusals |
+| 10036897 | Sub Wksh Carry Impl ori (codeunit) | Subcontracting.Worksheet.CarryOut |
+| 10036898 | Sub Wksh Carry Msg ori (enum extension) | Message type registration for CarryOut |
+| 97314 | Sub Wksh Carry Tst ori (test codeunit) | Carry-out acceptance tests |
+| 97315 | Sub Wksh Carry Run ori (codeunit) | Isolated carry-out dispatcher run |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
 10036895-10036896 and 97312-97313 remain reserved by the transfer-order candidate.
-10036897-10036898 and 97314-97315 remain reserved by the worksheet carry-out candidate.
-Issue #3 adds Subcontracting.Worksheet.Calculate and issue #17 adds Subcontracting.Setup.Configure on top of the scaffold. They do not take those reserved IDs.
+Issue #3 adds Subcontracting.Worksheet.Calculate, issue #4 adds Subcontracting.Worksheet.CarryOut and issue #17 adds Subcontracting.Setup.Configure on top of the scaffold. They do not take those reserved IDs.
 
 ## Microsoft source
 Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 28.5.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting
