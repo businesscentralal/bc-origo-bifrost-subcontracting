@@ -123,6 +123,156 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - undirverktakar</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST Subc ori - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 4148992451" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The request matches more than one WIP quantity. Narrow it with prodOrderLineNo, operationNo, locationCode or inTransit.</source>
+          <target>Beiðnin passar við fleiri en eina WIP-magntölu. Þrengdu hana með prodOrderLineNo, operationNo, locationCode eða inTransit.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Beiðnin passar við fleiri en eina WIP-magntölu. Þrengdu hana með prodOrderLineNo, operationNo, locationCode eða inTransit.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType AmbiguousErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+          <source>At most %1 characters</source>
+          <target>Mest %1 stafir</target>
+          <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType AtMostTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sets a new WIP quantity for a released production order or one routing operation and creates the adjustment WIP ledger entry.</source>
+          <target>Setur nýtt WIP-magn fyrir útgefna framleiðslupöntun eða eina leiðaraðgerð og býr til leiðréttingarfærslu í WIP-bókinni.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Setur nýtt WIP-magn fyrir útgefna framleiðslupöntun eða eina leiðaraðgerð og býr til leiðréttingarfærslu í WIP-bókinni.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 2088130664" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Quantity (Base) must not exceed the production order line quantity of %1.</source>
+          <target>Nýtt magn (grunneining) má ekki vera meira en magn framleiðslupöntunarlínu, %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = production order line quantity (base)||is-IS=Nýtt magn (grunneining) má ekki vera meira en magn framleiðslupöntunarlínu, %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType ExceedsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 3769622284" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be true or false.</source>
+          <target>%1 verður að vera true eða false.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera true eða false.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType InvalidBooleanErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1432801292" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a date in yyyy-mm-dd form.</source>
+          <target>%1 verður að vera dagsetning á forminu yyyy-mm-dd.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera dagsetning á forminu yyyy-mm-dd.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType InvalidDateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 567882729" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a number.</source>
+          <target>%1 verður að vera tala.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera tala.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType InvalidNumberErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide %1.</source>
+          <target>Tilgreindu %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType MissingKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1222039610" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Quantity (Base) must not be negative.</source>
+          <target>Nýtt magn (grunneining) má ekki vera neikvætt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nýtt magn (grunneining) má ekki vera neikvætt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NegativeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 3827638787" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send true or false.</source>
+          <target>Sendu true eða false.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu true eða false.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepBooleanTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1304413923" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the date as yyyy-mm-dd.</source>
+          <target>Sendu dagsetninguna sem yyyy-mm-dd.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu dagsetninguna sem yyyy-mm-dd.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepDateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 2893791838" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add prodOrderLineNo, operationNo, locationCode or inTransit so that exactly one WIP quantity matches.</source>
+          <target>Bættu við prodOrderLineNo, operationNo, locationCode eða inTransit þannig að nákvæmlega ein WIP-magntala passi.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bættu við prodOrderLineNo, operationNo, locationCode eða inTransit þannig að nákvæmlega ein WIP-magntala passi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepNarrowTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 3124618162" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send a number, for example 3 or 2.5.</source>
+          <target>Sendu tölu, til dæmis 3 eða 2.5.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu tölu, til dæmis 3 eða 2.5.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepNumberTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign a permission set that reads production orders and inserts Subcontractor WIP Ledger Entries (for example Subcontract. - Edit) in addition to BIFROST Subc ori.</source>
+          <target>Biddu stjórnanda um að úthluta heimildasamstæðu sem les framleiðslupantanir og bætir við WIP-færslum undirverktaka (til dæmis Subcontract. - Edit) til viðbótar við BIFROST Subc ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem les framleiðslupantanir og bætir við WIP-færslum undirverktaka (til dæmis Subcontract. - Edit) til viðbótar við BIFROST Subc ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepPermissionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1094354382" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the number of a released production order that has WIP ledger entries.</source>
+          <target>Sendu númer útgefinnar framleiðslupöntunar sem hefur WIP-færslur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu númer útgefinnar framleiðslupöntunar sem hefur WIP-færslur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepProdOrderTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the key in data and call again.</source>
+          <target>Sendu lykilinn í data og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepProvideTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 3315026298" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send a quantity between 0 and the production order line quantity.</source>
+          <target>Sendu magn á bilinu 0 til magns framleiðslupöntunarlínunnar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu magn á bilinu 0 til magns framleiðslupöntunarlínunnar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepQuantityTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User %1 does not have permission to read production orders and lines and to read and insert Subcontractor WIP Ledger Entries, so the WIP quantity cannot be adjusted.</source>
+          <target>Notandinn %1 hefur ekki heimild til að lesa framleiðslupantanir og línur og lesa og bæta við WIP-færslum undirverktaka, því er ekki hægt að leiðrétta WIP-magnið.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að lesa framleiðslupantanir og línur og lesa og bæta við WIP-færslum undirverktaka, því er ekki hægt að leiðrétta WIP-magnið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NoPermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 3689338890" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are no WIP quantities to adjust, because there are no existing ledger entries for the specified source.</source>
+          <target>Engar WIP-magntölur eru til að leiðrétta, því engar færslur eru til fyrir tilgreindan uppruna.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Engar WIP-magntölur eru til að leiðrétta, því engar færslur eru til fyrir tilgreindan uppruna.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NothingToAdjustErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
+          <source>read permission on production orders and lines and read and insert permission on Subcontractor WIP Ledger Entries</source>
+          <target>lesheimild á framleiðslupantanir og línur og les- og innsetningarheimild á WIP-færslur undirverktaka</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=lesheimild á framleiðslupantanir og línur og les- og innsetningarheimild á WIP-færslur undirverktaka</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType PermissionExpectedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 1837324706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Released production order %1 was not found.</source>
+          <target>Útgefin framleiðslupöntun %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = production order number||is-IS=Útgefin framleiðslupöntun %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType ProdOrderMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is longer than the %2 characters Business Central allows.</source>
+          <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType TooLongErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key %1.</source>
+          <target>Óþekktur beiðnilykill %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType UnknownKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontracting, WIP, work in progress, adjustment, ledger entry, production order, operation</source>
+          <target>undirverktaka, WIP, vinna í gangi, leiðrétting, færsla, framleiðslupöntun, aðgerð</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, WIP, vinna í gangi, leiðrétting, færsla, framleiðslupöntun, aðgerð</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sets the WIP quantity of one production order operation to a target quantity. One adjustment entry is inserted when the target differs from the current quantity.</source>
+          <target>Setur WIP-magn einnar aðgerðar framleiðslupöntunar á markmagn. Ein leiðréttingarfærsla er búin til þegar markmagnið er annað en núverandi magn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Setur WIP-magn einnar aðgerðar framleiðslupöntunar á markmagn. Ein leiðréttingarfærsla er búin til þegar markmagnið er annað en núverandi magn.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
+        </trans-unit>
       </group>
     </body>
   </file>
