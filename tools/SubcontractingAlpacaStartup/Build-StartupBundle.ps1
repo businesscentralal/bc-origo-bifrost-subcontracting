@@ -6,7 +6,7 @@ Builds the Alpaca startup bundle that alpaca.startupScriptUrl points to (issue #
 alpaca.startupScriptUrl replaces COSMO Alpaca's entry in the image's 'folders' setting
 (nav-docker start.ps1, format <target folder>=<zip url>). CI run 46643329609 proved it: with
 the setting, only our zip was downloaded and none of COSMO's startup scripts ran. So the
-setting reads c:un=<raw URL of this zip>, and the zip starts from COSMO's current
+setting reads c:\run=<raw URL of this zip>, and the zip starts from COSMO's current
 build-container package, byte for byte, and only adds two files:
   my/AdditionalSetup.ps1       = StartupWrapper.ps1
   my/SubcontractingInstall.ps1 = AdditionalSetup.ps1 (the guarded install fragment)
