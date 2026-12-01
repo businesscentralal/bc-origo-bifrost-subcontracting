@@ -3,6 +3,174 @@
   <file datatype="xml" source-language="en-US" target-language="is-IS" original="Bifrost Subcontracting">
     <body>
       <group id="body">
+        <trans-unit id="Codeunit 2041970528 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+          <source>At most %1 characters</source>
+          <target>Mest %1 stafir</target>
+          <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType AtMostTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Returns the subcontractor dispatch list of one subcontracting purchase order as a PDF in Bifröst staging.</source>
+          <target>Skilar afhendingarlista undirverktaka fyrir eina undirverktakapöntun sem PDF-skrá í Bifröst-geymslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skilar afhendingarlista undirverktaka fyrir eina undirverktakapöntun sem PDF-skrá í Bifröst-geymslu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1896031460" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One of the keys purchaseOrderNo or languageCode</source>
+          <target>Einn af lyklunum purchaseOrderNo eða languageCode</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Einn af lyklunum purchaseOrderNo eða languageCode</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectKnownKeysTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1383277511" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A language code</source>
+          <target>Tungumálakóði</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tungumálakóði</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectLanguageTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1157116839" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A non-empty string</source>
+          <target>Strengur sem er ekki tómur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur sem er ekki tómur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectNonEmptyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 2195619580" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A purchase order number</source>
+          <target>Númer innkaupapöntunar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Númer innkaupapöntunar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectOrderNoTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1858271312" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A rendered dispatch list</source>
+          <target>Útbúinn afhendingarlisti</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Útbúinn afhendingarlisti</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectRenderedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 3169085590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A string</source>
+          <target>Strengur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectStringTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 518053039" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A purchase order with subcontracting lines</source>
+          <target>Innkaupapöntun með undirverktakalínum</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Innkaupapöntun með undirverktakalínum</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectSubcLinesTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 3866703290" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A subcontracting purchase order</source>
+          <target>Undirverktakapöntun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Undirverktakapöntun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectSubcOrderTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 105323677" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Language %1 was not found.</source>
+          <target>Tungumálið %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = language code||is-IS=Tungumálið %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType LanguageMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide %1.</source>
+          <target>Tilgreindu %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType MissingKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 112145729" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send a language code from the Languages page, or leave languageCode out to use the vendor language.</source>
+          <target>Sendu tungumálakóða af síðunni Tungumál, eða slepptu languageCode til að nota tungumál lánardrottins.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu tungumálakóða af síðunni Tungumál, eða slepptu languageCode til að nota tungumál lánardrottins.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepLanguageTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 3460430053" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the number of a subcontracting purchase order that has subcontracting lines.</source>
+          <target>Sendu númer undirverktakapöntunar sem hefur undirverktakalínur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu númer undirverktakapöntunar sem hefur undirverktakalínur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepOrderTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign a permission set that reads purchase orders in addition to BIFROST Subc ori.</source>
+          <target>Biddu stjórnanda um að úthluta heimildasamstæðu sem les innkaupapantanir til viðbótar við BIFROST Subc ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem les innkaupapantanir til viðbótar við BIFROST Subc ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepPermissionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the key in data and call again.</source>
+          <target>Sendu lykilinn í data og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepProvideTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 2821723990" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Turn off Legacy Subcontracting in Manufacturing Setup, then call again.</source>
+          <target>Slökktu á eldri undirverktöku í framleiðslugrunni og kallaðu svo aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slökktu á eldri undirverktöku í framleiðslugrunni og kallaðu svo aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepSetupTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User %1 does not have permission to read purchase orders, so the dispatch list cannot be produced.</source>
+          <target>Notandinn %1 hefur ekki heimild til að lesa innkaupapantanir, því er ekki hægt að útbúa afhendingarlistann.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að lesa innkaupapantanir, því er ekki hægt að útbúa afhendingarlistann.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NoPermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1890167850" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase order %1 has no subcontracting lines linked to a production order.</source>
+          <target>Innkaupapöntun %1 hefur engar undirverktakalínur tengdar framleiðslupöntun.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Innkaupapöntun %1 hefur engar undirverktakalínur tengdar framleiðslupöntun.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NoSubcLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1577525045" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The dispatch list for purchase order %1 was empty. Check that the Subcontracting app is active in Manufacturing Setup.</source>
+          <target>Afhendingarlisti innkaupapöntunar %1 var tómur. Athugaðu að undirverktakaforritið sé virkt í framleiðslugrunni.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Afhendingarlisti innkaupapöntunar %1 var tómur. Athugaðu að undirverktakaforritið sé virkt í framleiðslugrunni.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NothingRenderedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase order %1 is not a subcontracting order.</source>
+          <target>Innkaupapöntun %1 er ekki undirverktakapöntun.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Innkaupapöntun %1 er ekki undirverktakapöntun.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NotSubcontractingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a text value.</source>
+          <target>%1 verður að vera textagildi.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera textagildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NotTextErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 1108143201" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase order %1 was not found.</source>
+          <target>Innkaupapöntun %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Innkaupapöntun %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType OrderMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
+          <source>read permission on purchase headers and purchase lines</source>
+          <target>lesheimild á innkaupahausa og innkaupalínur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=lesheimild á innkaupahausa og innkaupalínur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType PermissionExpectedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is longer than the %2 characters Business Central allows.</source>
+          <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType TooLongErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key %1.</source>
+          <target>Óþekktur beiðnilykill %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType UnknownKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontracting, dispatch list, subcontractor, purchase order, pdf, print, report</source>
+          <target>undirverktaka, afhendingarlisti, undirverktaki, innkaupapöntun, pdf, prenta, skýrsla</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, afhendingarlisti, undirverktaki, innkaupapöntun, pdf, prenta, skýrsla</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renders the standard subcontractor dispatch list of one purchase order as a PDF and returns a staging id. Nothing is archived, logged or printed.</source>
+          <target>Útbýr staðlaðan afhendingarlista undirverktaka fyrir eina innkaupapöntun sem PDF-skrá og skilar geymsluauðkenni. Ekkert er sett í skjalasafn, skráð eða prentað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Útbýr staðlaðan afhendingarlista undirverktaka fyrir eina innkaupapöntun sem PDF-skrá og skilar geymsluauðkenni. Ekkert er sett í skjalasafn, skráð eða prentað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
+        </trans-unit>
         <trans-unit id="PermissionSet 2062066724 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Subcontracting Full</source>
           <target>Bifröst undirverktakar fullt</target>

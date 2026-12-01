@@ -11,7 +11,11 @@ Bifröst message types, so an agent can operate it end to end. It is built on th
 
 **Microsoft source:** <https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting>
 
-**Scope:** scaffold registration and permission roles; no message types yet.
+**Scope:** scaffold registration, permission roles and the message types below.
+
+| Message type | Effect | What it does |
+| --- | --- | --- |
+| `Subcontracting.DispatchList.Get` | read (one staging row) | Returns the subcontractor dispatch list of one subcontracting purchase order as a PDF in Bifröst staging. Nothing is archived, logged or printed. |
 
 ---
 
