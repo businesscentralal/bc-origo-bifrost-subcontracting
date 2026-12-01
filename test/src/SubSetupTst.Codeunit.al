@@ -198,17 +198,20 @@ codeunit 97330 "Sub Setup Tst ori"
         TemplateBefore: Code[10];
         Ran: Boolean;
     begin
-        // [GIVEN] Business permissions without write access to Manufacturing Setup.
+        // [GIVEN] Read access, including BIFROST Subc ori, and no permission to modify Manufacturing Setup.
+        // SetExactPermissionSet avoids the All Objects grant that SetRead adds, which would still allow the write.
         Initialize();
         TemplateBefore := CurrentTemplate();
         Runner.SetRequest(FullRequest());
-        LibraryLowerPermissions.SetO365BusFull();
-        // [WHEN] The user configures subcontracting.
+        LibraryLowerPermissions.SetExactPermissionSet('D365 Read');
+        LibraryLowerPermissions.AddPermissionSet('BIFROST Subc ori');
+        LibraryLowerPermissions.AddPermissionSet('Subc Tst Run ori');
+        // [WHEN] The user configures subcontracting. Codeunit.Run is required because the dispatcher inserts a message.
         Ran := Runner.Run();
         LibraryLowerPermissions.SetOutsideO365Scope();
         // [THEN] The call is refused with PermissionDenied and setup is unchanged.
         Assert.IsTrue(Ran, 'The permission refusal must come back as a response: ' + GetLastErrorText());
-        Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected an error response: ' + Runner.GetResponse());
+        Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected a read-only error response: ' + Runner.GetResponse());
         Assert.IsTrue(Runner.GetResponse().Contains('PermissionDenied'), 'The refusal code should be PermissionDenied: ' + Runner.GetResponse());
         Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'A permission refusal must not change Manufacturing Setup.');
         RestoreCompany();

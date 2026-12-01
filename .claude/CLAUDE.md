@@ -26,6 +26,7 @@ Tests: 97300-97399
 | 10036921 | Sub Setup Impl ori (codeunit) | Wizard finish: Manufacturing Setup and assisted setup |
 | 97330 | Sub Setup Tst ori (test codeunit) | Setup configuration acceptance tests |
 | 97331 | Sub Setup Run ori (test codeunit) | Dispatcher runner for refusals |
+| 97332 | Subc Tst Run ori (test permission set) | Execute the dispatcher runner under a lowered permission set |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
 10036893-10036894 and 97310-97311 remain reserved by the worksheet calculate candidate.
