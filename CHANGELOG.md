@@ -2,6 +2,7 @@
 
 ## [28.0.0.0] - Unreleased
 
+- Minimum Business Central version is 28.5 (application 28.5.0.0), because Microsoft's Subcontracting app first ships in 28.5; documented in the README (issue #29). No AL object IDs changed.
 - Added `Subcontracting.SubcontractorPrice.Apply` (#9): enum extension 10036910 and implementation codeunit 10036911; full-role execution only, atomic price application, strict request validation and bilingual runtime help. Tests: codeunits 97330 and 97331.
 - Retains the Business Central 28.5 minimum approved by Gunnar for Microsoft Subcontracting (issue #28); Microsoft does not ship this app in BC 28.0.
 
