@@ -60,7 +60,8 @@ codeunit 97330 "Sub Setup Tst ori"
         Assert.AreEqual('Success', StatusOf(Response), 'The repeated request should succeed: ' + ResponseText);
         ManufacturingSetup.Get();
         Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Template Name", 'The repeated call should keep the template.');
-        Assert.IsTrue(AssistedSetupCompleted(), 'Assisted setup should stay completed.');
+        if WizardRegistered() then
+            Assert.IsTrue(AssistedSetupCompleted(), 'Assisted setup should stay completed.');
         RestoreCompany();
     end;
 
@@ -255,10 +256,12 @@ codeunit 97330 "Sub Setup Tst ori"
     var
         GuidedExperienceMgt: Codeunit "Guided Experience";
     begin
+        if not WizardRegistered() then
+            exit;
         if OriginalAssistedCompleted then
-            GuidedExperienceMgt.CompleteAssistedSetup(ObjectType::Page, Page::"Subcontracting Setup Wizard")
+            GuidedExperienceMgt.CompleteAssistedSetup(ObjectType::Page, WizardPageId())
         else
-            GuidedExperienceMgt.ResetAssistedSetup(ObjectType::Page, Page::"Subcontracting Setup Wizard");
+            GuidedExperienceMgt.ResetAssistedSetup(ObjectType::Page, WizardPageId());
     end;
 
     local procedure RestoreCompany()
@@ -368,7 +371,21 @@ codeunit 97330 "Sub Setup Tst ori"
     var
         GuidedExperienceMgt: Codeunit "Guided Experience";
     begin
-        exit(GuidedExperienceMgt.IsAssistedSetupComplete(ObjectType::Page, Page::"Subcontracting Setup Wizard"));
+        if not WizardRegistered() then
+            exit(false);
+        exit(GuidedExperienceMgt.IsAssistedSetupComplete(ObjectType::Page, WizardPageId()));
+    end;
+
+    local procedure WizardRegistered(): Boolean
+    var
+        GuidedExperienceMgt: Codeunit "Guided Experience";
+    begin
+        exit(GuidedExperienceMgt.Exists(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, WizardPageId()));
+    end;
+
+    local procedure WizardPageId(): Integer
+    begin
+        exit(20505);
     end;
 
     local procedure RunText(RequestText: Text) ResponseText: Text

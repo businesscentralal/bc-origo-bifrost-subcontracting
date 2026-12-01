@@ -392,7 +392,8 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         GuidedExperienceMgt: Codeunit "Guided Experience";
         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
     begin
-        GuidedExperienceMgt.CompleteAssistedSetup(ObjectType::Page, Page::"Subcontracting Setup Wizard");
+        if WizardRegistered(GuidedExperienceMgt) then
+            GuidedExperienceMgt.CompleteAssistedSetup(ObjectType::Page, WizardPageId());
         ApplicationAreaMgmtFacade.RefreshExperienceTierCurrentCompany();
     end;
 
@@ -418,7 +419,20 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     var
         GuidedExperienceMgt: Codeunit "Guided Experience";
     begin
-        exit(GuidedExperienceMgt.IsAssistedSetupComplete(ObjectType::Page, Page::"Subcontracting Setup Wizard"));
+        if not WizardRegistered(GuidedExperienceMgt) then
+            exit(false);
+        exit(GuidedExperienceMgt.IsAssistedSetupComplete(ObjectType::Page, WizardPageId()));
+    end;
+
+    local procedure WizardRegistered(var GuidedExperienceMgt: Codeunit "Guided Experience"): Boolean
+    begin
+        // Page 20505 "Subcontracting Setup Wizard" exists from Subcontracting 29.0; the 28.5 dependency has no such page, so it is addressed by number.
+        exit(GuidedExperienceMgt.Exists(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, WizardPageId()));
+    end;
+
+    local procedure WizardPageId(): Integer
+    begin
+        exit(20505);
     end;
 
     local procedure RejectUnknownKeys(var Argument: Record "Message Argument ori"; RequestJson: JsonObject): Boolean
