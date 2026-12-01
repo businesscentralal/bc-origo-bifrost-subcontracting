@@ -148,12 +148,21 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
 
     /// <summary>Describes the worksheet replacement effect.</summary>
     procedure GetEffect(var Effect: JsonObject): Boolean
+    var
+        Preconditions: JsonArray;
     begin
+        // Facts checked against report 20505 Subc. Calculate Subcontracts (BCApps): no Commit(),
+        // batch DeleteAll on the work-center data item, then DeleteRepeatedReqLines before each insert.
+        Preconditions.Add('The requisition worksheet template exists and its type is Subcontracting.');
+        Preconditions.Add('The journal batch exists on that template.');
+        Preconditions.Add('The caller can write requisition lines and read production order routing lines, and holds permission set BIFROST Subc ori.');
+        Preconditions.Add('The report option Only Operations Ready to Start is not a request key and stays off.');
         Effect.Add('effect', 'write');
-        Effect.Add('changes', 'Calls report Subc. Calculate Subcontracts for one subcontracting requisition batch. The report deletes every requisition line in that batch, then inserts proposed lines for released work-center routing lines that still have a quantity to purchase. It writes no other tables directly and contains no Commit().');
+        Effect.Add('changes', 'Calls report Subc. Calculate Subcontracts for one subcontracting requisition batch and contains no Commit(). The report deletes every requisition line in that batch, then inserts proposed lines for released work-center routing lines that are not finished and still have a quantity to purchase. Before each insert it also deletes requisition lines for the same item, production order line and operation, including lines outside this batch.');
         Effect.Add('idempotent', true);
-        Effect.Add('idempotentNote', 'A second call with the same filters deletes the batch and rebuilds the same proposals. It does not stack lines. Lines that were already in the batch, including lines this call did not create, are removed on every call.');
+        Effect.Add('idempotentNote', 'A second call with the same filters deletes the batch and rebuilds the same proposals. It does not stack lines. Lines that were already in the batch, including lines this call did not create, are removed on every call. Matching lines outside the batch for a recalculated operation are removed as well.');
         Effect.Add('permissionSet', 'BIFROST Subc ori');
+        Effect.Add('preconditions', Preconditions);
         exit(true);
     end;
 
@@ -215,7 +224,7 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
     /// <summary>Documents the effect and idempotency of worksheet calculation.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'The standard report Subc. Calculate Subcontracts deletes every line in the named batch and inserts new proposals. A repeated call rebuilds those proposals and does not stack lines, so the call is idempotent for the same source data. The report has no Commit(). A Business Central error rolls the batch back. An unknown key changes nothing.';
+        Notes := 'The standard report Subc. Calculate Subcontracts deletes every line in the named batch and inserts new proposals. Before an insert it deletes other requisition lines for the same item, production order line and operation, including lines outside the batch. A repeated call rebuilds those proposals and does not stack lines, so the call is idempotent for the same source data. The report has no Commit(). A Business Central error on the committing path rolls the batch back. The report option Only Operations Ready to Start stays off. An unknown key changes nothing.';
         exit(true);
     end;
 

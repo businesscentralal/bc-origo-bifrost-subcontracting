@@ -8,6 +8,7 @@ using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.WorkCenter;
 using Microsoft.Purchases.Vendor;
 using Origo.Bifrost;
+using Origo.Bifrost.Subcontracting;
 using System.TestLibraries.Utilities;
 
 /// <summary>
@@ -126,6 +127,35 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Item.Blocked := false;
         Item.Modify();
         Commit();
+    end;
+
+    /// <summary>The catalogue effect matches report Subc. Calculate Subcontracts, including no Commit.</summary>
+    [Test]
+    procedure Calculate_Contract_MatchesReport()
+    var
+        CalcImpl: Codeunit "Sub Wksh Calc Impl ori";
+        Effect: JsonObject;
+        Preconditions: JsonArray;
+        Token: JsonToken;
+        Changes: Text;
+    begin
+        // [WHEN] The message contract is read.
+        Assert.IsTrue(CalcImpl.GetEffect(Effect), 'The effect chapter should be declared.');
+        // [THEN] Effect, changes, idempotency, permission set and preconditions match the report.
+        Assert.IsTrue(Effect.Get('effect', Token), 'effect is required.');
+        Assert.AreEqual('write', Token.AsValue().AsText(), 'Worksheet calculation writes requisition lines.');
+        Assert.IsTrue(Effect.Get('changes', Token), 'changes is required.');
+        Changes := Token.AsValue().AsText();
+        Assert.IsTrue(StrPos(Changes, 'no Commit()') > 0, 'The report contains no Commit(): ' + Changes);
+        Assert.IsTrue(StrPos(Changes, 'Subc. Calculate Subcontracts') > 0, 'changes should name the standard report.');
+        Assert.IsTrue(Effect.Get('idempotent', Token), 'idempotent is required.');
+        Assert.IsTrue(Token.AsValue().AsBoolean(), 'The same filters rebuild the batch instead of stacking lines.');
+        Assert.IsTrue(Effect.Get('permissionSet', Token), 'permissionSet is required.');
+        Assert.AreEqual('BIFROST Subc ori', Token.AsValue().AsText(), 'Execution is granted by BIFROST Subc ori.');
+        Assert.IsTrue(Effect.Get('preconditions', Token), 'preconditions is required.');
+        Assert.IsTrue(Token.IsArray(), 'preconditions must be a list.');
+        Preconditions := Token.AsArray();
+        Assert.IsTrue(Preconditions.Count() >= 3, 'The contract should list the template, batch and permission preconditions.');
     end;
 
     /// <summary>A user who cannot write requisition lines is refused with PermissionDenied.</summary>
