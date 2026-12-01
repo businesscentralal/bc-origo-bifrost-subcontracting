@@ -10,7 +10,9 @@ permissionset 10036888 "BIFROST Subc ori"
     Access = Public;
 
     Permissions =
+        tabledata "Subc. Carry Gate ori" = RIMD,
         codeunit "Sub Registration ori" = X,
         codeunit "Sub WIP Adj Impl ori" = X,
-        codeunit "Sub Wksh Calc Impl ori" = X;
+        codeunit "Sub Wksh Calc Impl ori" = X,
+        codeunit "Sub Wksh Carry Impl ori" = X;
 }
