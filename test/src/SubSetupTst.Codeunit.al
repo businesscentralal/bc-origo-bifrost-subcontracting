@@ -44,10 +44,15 @@ codeunit 97334 "Sub Setup Tst ori"
         // [THEN] Manufacturing Setup stores those defaults and the wizard is complete.
         Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
         Assert.AreEqual('Success', StatusOf(Response), 'The request should succeed: ' + ResponseText);
-        if WizardRegistered() then
-            Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":true'), 'Assisted setup should be completed: ' + ResponseText)
-        else
+        if WizardRegistered() then begin
+            Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":true'), 'Assisted setup should be completed: ' + ResponseText);
+            Assert.IsFalse(ResponseText.Contains('AssistedSetupNotAvailable'), 'No warning is expected when the wizard exists: ' + ResponseText);
+        end else begin
+            // 28.5 path: no wizard, so the flag is false and a low-severity warning is returned; template and batch are still saved below.
             Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":false'), 'Without the wizard the flag should be false: ' + ResponseText);
+            Assert.IsTrue(ResponseText.Contains('"code":"AssistedSetupNotAvailable"'), 'Without the wizard a warning is expected: ' + ResponseText);
+            Assert.IsTrue(ResponseText.Contains('"severity":"low"'), 'The warning should be low severity: ' + ResponseText);
+        end;
         ManufacturingSetup.Get();
         Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Template Name", 'The worksheet template should be saved.');
         Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Batch Name", 'The worksheet batch should be saved.');

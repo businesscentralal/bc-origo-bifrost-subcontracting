@@ -27,6 +27,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         NotSubcontractingErr: Label 'Worksheet template %1 is not a subcontracting worksheet.', Comment = '%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.';
         SetupMissingErr: Label 'Manufacturing Setup was not found for this company.', Comment = 'is-IS=Framleiðsluuppsetning fannst ekki fyrir þetta fyrirtæki.';
         NoPermissionErr: Label 'User %1 does not have permission to change Manufacturing Setup, so subcontracting cannot be configured.', Comment = '%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að breyta framleiðsluuppsetningu, því er ekki hægt að stilla undirverktaka.';
+        AssistedSetupNotAvailableTxt: Label 'The Subcontracting setup wizard ships with Business Central 29; on 28.5 only the template and batch are saved.', Comment = 'is-IS=Undirverktakauppsetningarhjálpin fylgir Business Central 29; í 28.5 eru aðeins sniðmátið og hópurinn vistuð.';
         NextStepPermissionTxt: Label 'Ask an administrator to assign a permission set that can modify Manufacturing Setup, in addition to BIFROST Subc ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem getur breytt framleiðsluuppsetningu, til viðbótar við BIFROST Subc ori.';
         PermissionExpectedTxt: Label 'write permission on Manufacturing Setup', Comment = 'is-IS=skrifheimild á framleiðsluuppsetningu';
         AtMostTxt: Label 'At most %1 characters', Comment = '%1 = max length||is-IS=Mest %1 stafir';
@@ -118,7 +119,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     begin
         ResponseField.Add('name', 'status');
         ResponseField.Add('type', 'string');
-        ResponseField.Add('description', 'Success when Manufacturing Setup was saved and assisted setup was completed.');
+        ResponseField.Add('description', 'Success when Manufacturing Setup was saved. On 28.5 the assisted setup step is skipped with a warning.');
         Fields.Add(ResponseField);
         Clear(ResponseField);
         ResponseField.Add('name', 'worksheetTemplateName');
@@ -133,7 +134,12 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         Clear(ResponseField);
         ResponseField.Add('name', 'assistedSetupCompleted');
         ResponseField.Add('type', 'boolean');
-        ResponseField.Add('description', 'True when the Subcontracting Setup Wizard assisted setup is completed.');
+        ResponseField.Add('description', 'True when the Subcontracting Setup Wizard assisted setup is completed. Always false on 28.5, where the wizard does not exist.');
+        Fields.Add(ResponseField);
+        Clear(ResponseField);
+        ResponseField.Add('name', 'warnings');
+        ResponseField.Add('type', 'array');
+        ResponseField.Add('description', 'Present only on Business Central 28.5, where the Subcontracting Setup Wizard (page 20505, shipped with Subcontracting 29.0) does not exist: one entry with code AssistedSetupNotAvailable and severity low. The template and batch are still saved.');
         Fields.Add(ResponseField);
         Clear(ResponseField);
         ResponseField.Add('name', 'createProdOrderInfoLine');
@@ -256,7 +262,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     /// <summary>Documents the effect and idempotency of subcontracting setup.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'The effect is the Finish action of page Subcontracting Setup Wizard: Manufacturing Setup is validated and saved, Guided Experience.CompleteAssistedSetup marks the wizard complete, and the public experience-tier refresh runs. The same request again is idempotent and does not stack changes. Omitted optional keys keep the stored values. There is no Commit() in this type. A Business Central error, such as choosing Company when the company has no location code, rolls the save back. An unknown or missing key changes nothing.';
+        Notes := 'The effect is the Finish action of page Subcontracting Setup Wizard: Manufacturing Setup is validated and saved, Guided Experience.CompleteAssistedSetup marks the wizard complete, and the public experience-tier refresh runs. The same request again is idempotent and does not stack changes. Omitted optional keys keep the stored values. There is no Commit() in this type. A Business Central error, such as choosing Company when the company has no location code, rolls the save back. An unknown or missing key changes nothing. Version behaviour: on Business Central 29 (Subcontracting 29.0) the wizard page 20505 exists and is completed. On 28.5 the page does not exist, so the template and batch are still saved on Manufacturing Setup, assistedSetupCompleted is false and warnings carries AssistedSetupNotAvailable (severity low).';
         exit(true);
     end;
 
@@ -400,6 +406,9 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     local procedure WriteResponse(var Argument: Record "Message Argument ori"; ManufacturingSetup: Record "Manufacturing Setup")
     var
         ResponseJson: JsonObject;
+        Warnings: JsonArray;
+        Warning: JsonObject;
+        GuidedExperienceMgt: Codeunit "Guided Experience";
     begin
         ManufacturingSetup.SetLoadFields("Subcontracting Template Name", "Subcontracting Batch Name", "Create Prod. Order Info Line", "Component Direct Unit Cost", "Subc. Comp. Transfer Lead Time", "Subc. Default Comp. Location");
         ManufacturingSetup.Get();
@@ -411,6 +420,13 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         ResponseJson.Add('componentDirectUnitCost', DirectUnitCostName(ManufacturingSetup));
         ResponseJson.Add('componentTransferLeadTime', Format(ManufacturingSetup."Subc. Comp. Transfer Lead Time", 0, 9));
         ResponseJson.Add('defaultComponentLocation', LocationName(ManufacturingSetup."Subc. Default Comp. Location"));
+        if not WizardRegistered(GuidedExperienceMgt) then begin
+            Warning.Add('code', 'AssistedSetupNotAvailable');
+            Warning.Add('severity', 'low');
+            Warning.Add('message', AssistedSetupNotAvailableTxt);
+            Warnings.Add(Warning);
+            ResponseJson.Add('warnings', Warnings);
+        end;
         Argument.SetResponseJson(ResponseJson);
         Argument."Content Type" := Argument.GetContentTypeJson();
     end;
