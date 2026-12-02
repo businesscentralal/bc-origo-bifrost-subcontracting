@@ -5,7 +5,7 @@ using Origo.Bifrost;
 /// <summary>
 /// Runs subcontracting setup through the dispatcher so a platform error can be observed.
 /// </summary>
-codeunit 97331 "Sub Setup Run ori"
+codeunit 97335 "Sub Setup Run ori"
 {
     var
         RequestText: Text;

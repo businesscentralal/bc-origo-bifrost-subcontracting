@@ -11,7 +11,7 @@ using System.TestLibraries.Utilities;
 /// <summary>
 /// Tests Subcontracting.Setup.Configure through the Foundation dispatcher on self-created data.
 /// </summary>
-codeunit 97330 "Sub Setup Tst ori"
+codeunit 97334 "Sub Setup Tst ori"
 {
     Subtype = Test;
 

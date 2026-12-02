@@ -32,8 +32,8 @@ Tests: 97300-97399
 | 97320 | Sub Disp List Tst ori (test codeunit) | Dispatch list acceptance tests |
 | 10036920 | Sub Setup Msg ori (enum extension) | Subcontracting.Setup.Configure |
 | 10036921 | Sub Setup Impl ori (codeunit) | Wizard finish: Manufacturing Setup and assisted setup |
-| 97330 | Sub Setup Tst ori (test codeunit) | Setup configuration acceptance tests |
-| 97331 | Sub Setup Run ori (test codeunit) | Dispatcher runner for refusals |
+| 97334 | Sub Setup Tst ori (test codeunit) | Setup configuration acceptance tests |
+| 97335 | Sub Setup Run ori (test codeunit) | Dispatcher runner for refusals |
 | 97332 | Subc Tst Run ori (test permission set) | Execute the dispatcher runner under a lowered permission set |
 | 10036899 | Sub WIP Adj Msg ori (enum extension) | Subcontracting.WIPLedger.Adjust |
 | 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
