@@ -11,11 +11,22 @@ Bifröst message types, so an agent can operate it end to end. It is built on th
 
 **Microsoft source:** <https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting>
 
-**Scope:** scaffold registration, permission roles, `Subcontracting.SubcontractorPrice.Apply`, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.Setup.Configure` and `Subcontracting.DispatchList.Get` (the message types below).
+**Scope:** Foundation registration, permission roles, `Subcontracting.SubcontractorPrice.Apply`, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.Setup.Configure`, `Subcontracting.WIPLedger.Reopen` and `Subcontracting.DispatchList.Get`.
 
 | Message type | Effect | What it does |
 | --- | --- | --- |
 | `Subcontracting.DispatchList.Get` | read (one staging row) | Returns the subcontractor dispatch list of one subcontracting purchase order as a PDF in Bifröst staging. Nothing is archived, logged or printed. |
+
+### Reopen WIP
+
+Send `{"type":"Subcontracting.WIPLedger.Reopen","data":{"no":"XWIP001"}}` for one finished production order.
+The operation moves the order and its related records to Released through standard Business Central;
+Microsoft's subscriber changes its existing subcontracting WIP entries to Released. It does not post ledger entries.
+The response includes `no`, the new `systemId`, `productionOrderStatus`, `reopened` and `wipEntryCount`.
+The native once-only and output checks apply. An order with no WIP returns count 0. Repeat calls fail without changes.
+Requires BIFROST SC Full ori and standard manufacturing permissions. Read-only roles cannot execute it.
+Complete request, error, effect and workflow chapters are available through `Help.Implementation.Get`.
+Public EN/IS help pages are published with the first AppSource release.
 
 Microsoft first shipped Subcontracting in BC 28.5. Gunnar approved this app retaining the **28.5 minimum** on 26 November 2026 (issue #28).
 

@@ -21,6 +21,14 @@ Tests: 97300-97399
 | 10036890 | BIFROST SubcRead ori (permission set extension) | Foundation read role |
 | 10036891 | BIFROST SC Full ori (permission set) | Full scaffold role |
 | 10036892 | BIFROST SC Read ori (permission set) | Read scaffold role |
+| 10036960 | Sub WIP Msg Type ori (enum extension and value) | WIPLedger.Reopen |
+| 10036961 | Sub WIP Reopen Impl ori (codeunit) | Native reopen and contract |
+| 10036962 | Sub WIP Reopen Events ori (codeunit) | Scoped document suppression |
+| 10036963 | Sub WIP Write Gate ori (table) | Feature write permission token |
+| 97361 | Sub WIP Test Data ori (codeunit) | Shared own-data test fixture |
+| 97362 | Sub WIP MCP Fixture ori (table) | Bounded MCP fixture creation and cleanup |
+| 97363 | Sub WIP Test ori (permission set) | Test-only fixture object coverage |
+| 97360 | Sub WIP Reopen Tests ori (test codeunit) | Issue #16 dispatcher tests |
 | 10036910 | Sub Price Msg ori (enumextension) | Subcontractor price message |
 | 10036911 | Sub Price Apply Impl ori (codeunit) | Price application |
 | 97330 | Sub Price Apply Tests ori (test codeunit) | Issue #9 AC coverage |

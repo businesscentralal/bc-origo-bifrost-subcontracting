@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="is-IS" original="Bifrost Subcontracting">
     <body>
       <group id="body">
@@ -147,871 +147,937 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Vistar sjálfgildi undirverktaka fyrir fyrirtækið og merkir uppsetningarhjálp undirverktaka lokna. Endurtekið kall með sömu gildum breytir engu frekar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1377788994" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Expected %1 subcontracting routing lines, but found %2. Nothing changed.</source>
-          <target>Búist var við %1 leiðarlínum undirverktaka en %2 fundust. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = expected count, %2 = actual count||is-IS=Búist var við %1 leiðarlínum undirverktaka en %2 fundust. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType CountErr</note>
+<trans-unit id="Table 3970685184 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subcontracting WIP write permission</source>
+          <target state="translated">Skrifheimild verks í vinnslu hjá undirverktaka</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild verks í vinnslu hjá undirverktaka</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sub WIP Write Gate ori - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Re-applies Microsoft subcontractor prices to one production order and returns the costs used.</source>
-          <target>Beitir aftur undirverktakaverðum Microsoft á eina framleiðslupöntun og skilar kostnaði sem var notaður.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Beitir aftur undirverktakaverðum Microsoft á eina framleiðslupöntun og skilar kostnaði sem var notaður.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType DescriptionLbl</note>
+<trans-unit id="Table 3970685184 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Aðallykill</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðallykill</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Sub WIP Write Gate ori - Field Primary Key - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 3777985252" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No subcontracting routing lines match the request.</source>
-          <target>Engar leiðarlínur undirverktaka passa við beiðnina.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Engar leiðarlínur undirverktaka passa við beiðnina.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType EmptyErr</note>
+<trans-unit id="Codeunit 410476159 - NamedType 3146068278" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send no as nonblank text of at most 20 characters.</source>
+          <target state="translated">Sendu no sem texta sem er ekki auður og er í mesta lagi 20 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu no sem texta sem er ekki auður og er í mesta lagi 20 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType InvalidNoLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1175996321" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Only planned, firm planned and released orders can be priced.</source>
-          <target>Aðeins er hægt að verðleggja áætlaðar, fastáætlaðar og útgefnar pantanir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Aðeins er hægt að verðleggja áætlaðar, fastáætlaðar og útgefnar pantanir.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType FinishedErr</note>
+<trans-unit id="Codeunit 410476159 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A finished production order number is required.</source>
+          <target state="translated">Númer lokinnar framleiðslupöntunar er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Númer lokinnar framleiðslupöntunar er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType MissingLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1246899406" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The subject is not used.</source>
-          <target>Efni er ekki notað.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Efni er ekki notað.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help01Lbl</note>
+<trans-unit id="Codeunit 410476159 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a finished production order that has not been reopened before.</source>
+          <target state="translated">Veldu lokna framleiðslupöntun sem hefur ekki verið opnuð aftur áður.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu lokna framleiðslupöntun sem hefur ekki verið opnuð aftur áður.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType NextLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1425206123" size-unit="char" translate="yes" xml:space="preserve">
-          <source>production order</source>
-          <target>framleiðslupöntun</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=framleiðslupöntun</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help02Lbl</note>
+<trans-unit id="Codeunit 410476159 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finished production order %1 was not found.</source>
+          <target state="translated">Lokin framleiðslupöntun %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Lokin framleiðslupöntun %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType NotFoundLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 230265804" size-unit="char" translate="yes" xml:space="preserve">
-          <source>One production order, qualified by prodOrderStatus.</source>
-          <target>Ein framleiðslupöntun, auðkennd með prodOrderStatus.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Ein framleiðslupöntun, auðkennd með prodOrderStatus.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help03Lbl</note>
+<trans-unit id="Codeunit 410476159 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subcontracting WIP write permission and manufacturing table permissions are required.</source>
+          <target state="translated">Skrifheimild verks í vinnslu hjá undirverktaka og heimildir á framleiðslutöflum eru áskildar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild verks í vinnslu hjá undirverktaka og heimildir á framleiðslutöflum eru áskildar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType PermissionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 566511913" size-unit="char" translate="yes" xml:space="preserve">
-          <source>planned, firmPlanned or released. Finished and simulated orders are refused.</source>
-          <target>planned, firmPlanned eða released. Loknum og hermdum pöntunum er hafnað.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=planned, firmPlanned eða released. Loknum og hermdum pöntunum er hafnað.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help04Lbl</note>
+<trans-unit id="Codeunit 410476159 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator for BIFROST SC Full ori and the standard manufacturing permissions.</source>
+          <target state="translated">Biddu stjórnanda um BIFROST SC Full ori og staðlaðar framleiðsluheimildir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um BIFROST SC Full ori og staðlaðar framleiðsluheimildir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType PermissionNextLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 3687712266" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Exact production order number, at most 20 characters.</source>
-          <target>Nákvæmt númer framleiðslupöntunar, mest 20 stafir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt númer framleiðslupöntunar, mest 20 stafir.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help05Lbl</note>
+<trans-unit id="Codeunit 410476159 - NamedType 3257635853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The standard Subcontracting subscriber did not reopen every WIP entry. Check that Microsoft Subcontracting is enabled. Nothing was changed.</source>
+          <target state="translated">Staðlaða áskriftin fyrir undirverktaka opnaði ekki allar færslur verks í vinnslu aftur. Athugaðu hvort Microsoft Subcontracting sé virkt. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðlaða áskriftin fyrir undirverktaka opnaði ekki allar færslur verks í vinnslu aftur. Athugaðu hvort Microsoft Subcontracting sé virkt. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType WIPNotReopenedLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 333785639" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Exact number of selected subcontracting routing lines, including lines without a price.</source>
-          <target>Nákvæmur fjöldi valinna leiðarlína undirverktaka, þar með taldar línur án verðs.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmur fjöldi valinna leiðarlína undirverktaka, þar með taldar línur án verðs.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help06Lbl</note>
+<trans-unit id="Codeunit 410476159 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reopens the WIP entries of one finished production order by moving the order back to Released through standard Business Central. No ledger entries are posted.</source>
+          <target state="translated">Opnar aftur verk í vinnslu á einni lokinni framleiðslupöntun með því að færa pöntunina aftur í útgefna stöðu með staðlaðri virkni Business Central. Engar fjárhagsfærslur eru bókaðar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnar aftur verk í vinnslu á einni lokinni framleiðslupöntun með því að færa pöntunina aftur í útgefna stöðu með staðlaðri virkni Business Central. Engar fjárhagsfærslur eru bókaðar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - Method GetDescription - NamedType DescriptionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 3392235912" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Exact routing number, at most 20 characters.</source>
-          <target>Nákvæmt leiðarnúmer, mest 20 stafir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt leiðarnúmer, mest 20 stafir.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help07Lbl</note>
+<trans-unit id="Codeunit 410476159 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontracting, WIP, reopen, finished production order, released</source>
+          <target state="translated">undirverktakar, verk í vinnslu, opna aftur, lokin framleiðslupöntun, útgefin</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktakar, verk í vinnslu, opna aftur, lokin framleiðslupöntun, útgefin</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 3048901477" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Exact operation number, at most 10 characters.</source>
-          <target>Nákvæmt aðgerðarnúmer, mest 10 stafir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt aðgerðarnúmer, mest 10 stafir.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help08Lbl</note>
+<trans-unit id="PermissionSet 2062066724 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bifrost Subcontracting Full</source>
+          <target state="translated">Bifröst undirverktakar fullt</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst undirverktakar fullt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST SC Full ori - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2917405062" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Production order line number; narrowed through its routing reference.</source>
-          <target>Línunúmer framleiðslupöntunar; valið er þrengt með leiðartilvísun línunnar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Línunúmer framleiðslupöntunar; valið er þrengt með leiðartilvísun línunnar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help09Lbl</note>
+<trans-unit id="PermissionSet 2740335331 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bifrost Subcontracting Read</source>
+          <target state="translated">Bifröst undirverktakar lestur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst undirverktakar lestur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST SC Read ori - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1078021654" size-unit="char" translate="yes" xml:space="preserve">
-          <source>status, updatedCount and lines. Each line has lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure and currency. unitCost is the routing Unit Cost per; currency is blank because Microsoft converts routing costs to local currency. Non-subcontracting lines are returned with skipped=true.</source>
-          <target>status, updatedCount og lines. Hver lína inniheldur lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure og currency. unitCost er einingarkostnaður leiðarlínu; currency er tómt því Microsoft breytir leiðarkostnaði í staðbundinn gjaldmiðil. Aðrar línur skila skipped=true.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=status, updatedCount og lines. Hver lína inniheldur lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure og currency. unitCost er einingarkostnaður leiðarlínu; currency er tómt því Microsoft breytir leiðarkostnaði í staðbundinn gjaldmiðil. Aðrar línur skila skipped=true.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help10Lbl</note>
+<trans-unit id="PermissionSet 1271598736 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bifrost Subcontracting</source>
+          <target state="translated">Bifröst - undirverktakar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - undirverktakar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST Subc ori - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 3346607541" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A required request key is absent.</source>
-          <target>Nauðsynlegan beiðnilykil vantar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Nauðsynlegan beiðnilykil vantar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help11Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2246033172" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Provide prodOrderStatus, prodOrderNo and expectedCount.</source>
-          <target>Tilgreindu prodOrderStatus, prodOrderNo og expectedCount.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreindu prodOrderStatus, prodOrderNo og expectedCount.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help12Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1656372339" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unknown request key.</source>
-          <target>Óþekktur beiðnilykill.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Óþekktur beiðnilykill.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help13Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 666181714" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Remove the key.</source>
-          <target>Fjarlægðu lykilinn.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Fjarlægðu lykilinn.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help14Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2213610353" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Malformed string, status or nonnegative integer.</source>
-          <target>Ógildur texti, staða eða heiltala sem á að vera ekki neikvæð.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Ógildur texti, staða eða heiltala sem á að vera ekki neikvæð.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help15Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1113035984" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use the documented keys and types.</source>
-          <target>Notaðu skráða lykla og gagnategundir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu skráða lykla og gagnategundir.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help16Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1244532399" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Production order or line does not exist.</source>
-          <target>Framleiðslupöntun eða lína er ekki til.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntun eða lína er ekki til.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help17Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1544605470" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Check the exact status, number and line.</source>
-          <target>Athugaðu nákvæma stöðu, númer og línu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu nákvæma stöðu, númer og línu.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help18Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1997215165" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Finished order, no subcontracting lines or count mismatch.</source>
-          <target>Lokið pöntun, engar undirverktakalínur eða fjöldi stemmir ekki.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Lokið pöntun, engar undirverktakalínur eða fjöldi stemmir ekki.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help19Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 4031654171" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Choose a supported order and check the selection count.</source>
-          <target>Veldu studda pöntun og athugaðu fjölda valinna lína.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Veldu studda pöntun og athugaðu fjölda valinna lína.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help20Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2836713852" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Routing write permission is missing.</source>
-          <target>Skrifheimild á leiðarlínur vantar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild á leiðarlínur vantar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help21Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1448095453" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use the Foundation full role and manufacturing data permissions.</source>
-          <target>Notaðu fullt Foundation hlutverk og heimildir á framleiðslugögn.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu fullt Foundation hlutverk og heimildir á framleiðslugögn.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help22Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 253155134" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Microsoft pricing failed. All line changes roll back.</source>
-          <target>Verðútreikningur Microsoft mistókst. Allar línubreytingar eru bakfærðar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Verðútreikningur Microsoft mistókst. Allar línubreytingar eru bakfærðar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help23Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2898656983" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Correct the reported condition.</source>
-          <target>Leiðréttu tilgreint vandamál.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu tilgreint vandamál.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help24Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 982559416" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prod. Order Routing Line: Microsoft GetSubcPriceList calculates costs; only matching subcontractor prices are persisted. No matching price preserves the line. Count and permissions are checked before writes. Any failure rolls back every line.</source>
-          <target>Leiðarlína framleiðslupöntunar: GetSubcPriceList frá Microsoft reiknar kostnað; aðeins samsvarandi undirverktakaverð eru vistuð. Ef ekkert verð finnst helst línan óbreytt. Fjöldi og heimildir eru athuguð fyrir skrif. Sérhver villa bakfærir allar línur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðarlína framleiðslupöntunar: GetSubcPriceList frá Microsoft reiknar kostnað; aðeins samsvarandi undirverktakaverð eru vistuð. Ef ekkert verð finnst helst línan óbreytt. Fjöldi og heimildir eru athuguð fyrir skrif. Sérhver villa bakfærir allar línur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help25Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1036255513" size-unit="char" translate="yes" xml:space="preserve">
-          <source>For unchanged price lists, work centers, exchange rates, production quantities and work date.</source>
-          <target>Ef verðlistar, vinnustöðvar, gengi, framleiðslumagn og vinnudagsetning eru óbreytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Ef verðlistar, vinnustöðvar, gengi, framleiðslumagn og vinnudagsetning eru óbreytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help26Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 4136282490" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Microsoft Subcontracting pricing enabled; planned, firm planned or released order; at least one subcontractor work-center routing line; exact expectedCount; routing line modify permission.</source>
-          <target>Verðútreikningur Microsoft Subcontracting virkur; áætluð, fastáætluð eða útgefin pöntun; að minnsta kosti ein leiðarlína undirverktakavinnustöðvar; nákvæmt expectedCount; breytingarheimild á leiðarlínum.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Verðútreikningur Microsoft Subcontracting virkur; áætluð, fastáætluð eða útgefin pöntun; að minnsta kosti ein leiðarlína undirverktakavinnustöðvar; nákvæmt expectedCount; breytingarheimild á leiðarlínum.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help27Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1086079251" size-unit="char" translate="yes" xml:space="preserve">
-          <source>After a price-list change, apply prices without refreshing the whole production order.</source>
-          <target>Eftir verðlistabreytingu er hægt að beita verðum án þess að endurnýja alla framleiðslupöntunina.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Eftir verðlistabreytingu er hægt að beita verðum án þess að endurnýja alla framleiðslupöntunina.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help28Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 3177803720" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invalid value for %1.</source>
-          <target>Ógilt gildi fyrir %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Ógilt gildi fyrir %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType InvalidErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1830439019" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Provide %1.</source>
-          <target>Tilgreindu %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType MissingErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2439123581" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Production order %1 was not found.</source>
-          <target>Framleiðslupöntun %1 fannst ekki.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = order number||is-IS=Framleiðslupöntun %1 fannst ekki.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType OrderErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 315309378" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Permission to modify production order routing lines is required.</source>
-          <target>Heimild til að breyta leiðarlínum framleiðslupöntunar er nauðsynleg.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Heimild til að breyta leiðarlínum framleiðslupöntunar er nauðsynleg.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType PermissionErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2144921590" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Correct the request and call again.</source>
-          <target>Leiðréttu beiðnina og kallaðu aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu beiðnina og kallaðu aftur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType RetryLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 2685700126" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Enable the Microsoft Subcontracting app in Manufacturing Setup before applying prices.</source>
-          <target>Virkjaðu Microsoft Subcontracting í framleiðslugrunni áður en verðum er beitt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Virkjaðu Microsoft Subcontracting í framleiðslugrunni áður en verðum er beitt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType SetupErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - NamedType 1668614503" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unknown request key %1.</source>
-          <target>Óþekktur beiðnilykill %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType UnknownErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
-          <source>subcontractor, price, cost, production order, routing</source>
-          <target>undirverktaki, verð, kostnaður, framleiðslupöntun, leið</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=undirverktaki, verð, kostnaður, framleiðslupöntun, leið</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4158643659 - Method 3650283039 - NamedType 2344026547" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Write: updates production routing costs through Microsoft pricing. Idempotent for unchanged prices, quantities, exchange rates and work date. No match preserves existing costs. Every line is rolled back if pricing fails. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/en-us/manufacturing/) also applies prices during a full refresh. Requires Microsoft Subcontracting on BC 28.5 or later.</source>
-          <target>Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting í BC 28.5 eða nýrra.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting í BC 28.5 eða nýrra.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - Method GetNotes - NamedType NotesLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
           <source>At most %1 characters</source>
           <target>Mest %1 stafir</target>
           <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType AtMostTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 2807648679" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 2807648679" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition worksheet batch %1 was not found on template %2.</source>
           <target>Beiðnihópur %1 fannst ekki á sniðmáti %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 = batch name, %2 = template name||is-IS=Beiðnihópur %1 fannst ekki á sniðmáti %2.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType BatchMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fills one subcontracting worksheet batch with proposed requisition lines from released production routing lines at external work centers.</source>
           <target>Fyllir einn hóp undirverktakavinnublaðs með fyrirhuguðum beiðnalínum úr útgefnum leiðarlínum framleiðslu á ytri vinnustöðvum.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Fyllir einn hóp undirverktakavinnublaðs með fyrirhuguðum beiðnalínum úr útgefnum leiðarlínum framleiðslu á ytri vinnustöðvum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 1432801292" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 1432801292" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be a date in yyyy-mm-dd form.</source>
           <target>%1 verður að vera dagsetning á forminu yyyy-mm-dd.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera dagsetning á forminu yyyy-mm-dd.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType InvalidDateErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
           <source>Provide %1.</source>
           <target>Tilgreindu %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType MissingKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 1304413923" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 1304413923" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the date as yyyy-mm-dd.</source>
           <target>Sendu dagsetninguna sem yyyy-mm-dd.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu dagsetninguna sem yyyy-mm-dd.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NextStepDateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign a permission set that edits requisition lines and reads production routing lines (for example Subcontract. - Edit) in addition to BIFROST Subc ori.</source>
           <target>Biddu stjórnanda um að úthluta heimildasamstæðu sem breytir beiðnalínum og les leiðarlínur framleiðslu (til dæmis Subcontract. - Edit) til viðbótar við BIFROST Subc ori.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem breytir beiðnalínum og les leiðarlínur framleiðslu (til dæmis Subcontract. - Edit) til viðbótar við BIFROST Subc ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NextStepPermissionTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the key in data and call again.</source>
           <target>Sendu lykilinn í data og kallaðu aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NextStepProvideTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 3093595351" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 3093595351" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the name of a subcontracting worksheet template and its batch.</source>
           <target>Sendu nafn undirverktakasniðmáts og hóps þess.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NextStepTemplateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
           <source>User %1 does not have permission to change requisition worksheet lines or read production routing lines, so the subcontracting worksheet cannot be calculated.</source>
           <target>Notandinn %1 hefur ekki heimild til að breyta beiðnalínum eða lesa leiðarlínur framleiðslu, því er ekki hægt að reikna undirverktakavinnublaðið.</target>
           <note from="Developer" annotates="general" priority="2">%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að breyta beiðnalínum eða lesa leiðarlínur framleiðslu, því er ekki hægt að reikna undirverktakavinnublaðið.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NoPermissionErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
           <source>Worksheet template %1 is not a subcontracting worksheet.</source>
           <target>Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</target>
           <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NotSubcontractingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
           <source>write permission on requisition lines and read permission on production routing lines</source>
           <target>skrifheimild á beiðnalínur og lesheimild á leiðarlínur framleiðslu</target>
           <note from="Developer" annotates="general" priority="2">is-IS=skrifheimild á beiðnalínur og lesheimild á leiðarlínur framleiðslu</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType PermissionExpectedTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 1296320867" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 1296320867" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition worksheet template %1 was not found.</source>
           <target>Beiðnisniðmát %1 fannst ekki.</target>
           <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Beiðnisniðmát %1 fannst ekki.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType TemplateMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is longer than the %2 characters Business Central allows.</source>
           <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType TooLongErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unknown request key %1.</source>
           <target>Óþekktur beiðnilykill %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, worksheet, calculate subcontracts, requisition line, work center, production order</source>
           <target>undirverktaka, vinnublað, reikna undirverktaka, beiðnalína, vinnustöð, framleiðslupöntun</target>
           <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, vinnublað, reikna undirverktaka, beiðnalína, vinnustöð, framleiðslupöntun</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1096157958 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 1096157958 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replaces the lines of one subcontracting worksheet batch with proposals from released external routing lines. The batch is cleared first.</source>
           <target>Skiptir út línum eins hóps á undirverktakavinnublaði fyrir tillögur úr útgefnum ytri leiðarlínum. Hópurinn er tæmdur fyrst.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Skiptir út línum eins hóps á undirverktakavinnublaði fyrir tillögur úr útgefnum ytri leiðarlínum. Hópurinn er tæmdur fyrst.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
-        <trans-unit id="PermissionSet 2062066724 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bifrost Subcontracting Full</source>
-          <target>Bifröst undirverktakar fullt</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst undirverktakar fullt</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST SC Full ori - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PermissionSet 2740335331 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bifrost Subcontracting Read</source>
-          <target>Bifröst undirverktakar lestur</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst undirverktakar lestur</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST SC Read ori - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PermissionSet 1271598736 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bifrost Subcontracting</source>
-          <target>Bifröst - undirverktakar</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - undirverktakar</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST Subc ori - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2101468635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Subcontracting Carry-out Gate</source>
-          <target>Hlið framkvæmdar undirverktaka</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Hlið framkvæmdar undirverktaka</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Subc. Carry Gate ori - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2101468635 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Primary Key</source>
-          <target>Aðallykill</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Aðallykill</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table Subc. Carry Gate ori - Field Primary Key - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
           <source>At most %1 characters</source>
           <target>Mest %1 stafir</target>
           <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType AtMostTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Returns the subcontractor dispatch list of one subcontracting purchase order as a PDF in Bifröst staging.</source>
           <target>Skilar afhendingarlista undirverktaka fyrir eina undirverktakapöntun sem PDF-skrá í Bifröst-geymslu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Skilar afhendingarlista undirverktaka fyrir eina undirverktakapöntun sem PDF-skrá í Bifröst-geymslu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1896031460" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1896031460" size-unit="char" translate="yes" xml:space="preserve">
           <source>One of the keys purchaseOrderNo or languageCode</source>
           <target>Einn af lyklunum purchaseOrderNo eða languageCode</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Einn af lyklunum purchaseOrderNo eða languageCode</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectKnownKeysTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1383277511" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1383277511" size-unit="char" translate="yes" xml:space="preserve">
           <source>A language code</source>
           <target>Tungumálakóði</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Tungumálakóði</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectLanguageTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1157116839" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1157116839" size-unit="char" translate="yes" xml:space="preserve">
           <source>A non-empty string</source>
           <target>Strengur sem er ekki tómur</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Strengur sem er ekki tómur</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectNonEmptyTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 2195619580" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 2195619580" size-unit="char" translate="yes" xml:space="preserve">
           <source>A purchase order number</source>
           <target>Númer innkaupapöntunar</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Númer innkaupapöntunar</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectOrderNoTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1858271312" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1858271312" size-unit="char" translate="yes" xml:space="preserve">
           <source>A rendered dispatch list</source>
           <target>Útbúinn afhendingarlisti</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Útbúinn afhendingarlisti</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectRenderedTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 3169085590" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 3169085590" size-unit="char" translate="yes" xml:space="preserve">
           <source>A string</source>
           <target>Strengur</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Strengur</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectStringTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 518053039" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 518053039" size-unit="char" translate="yes" xml:space="preserve">
           <source>A purchase order with subcontracting lines</source>
           <target>Innkaupapöntun með undirverktakalínum</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Innkaupapöntun með undirverktakalínum</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectSubcLinesTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 3866703290" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 3866703290" size-unit="char" translate="yes" xml:space="preserve">
           <source>A subcontracting purchase order</source>
           <target>Undirverktakapöntun</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Undirverktakapöntun</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType ExpectSubcOrderTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 105323677" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 105323677" size-unit="char" translate="yes" xml:space="preserve">
           <source>Language %1 was not found.</source>
           <target>Tungumálið %1 fannst ekki.</target>
           <note from="Developer" annotates="general" priority="2">%1 = language code||is-IS=Tungumálið %1 fannst ekki.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType LanguageMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
           <source>Provide %1.</source>
           <target>Tilgreindu %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType MissingKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 112145729" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 112145729" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send a language code from the Languages page, or leave languageCode out to use the vendor language.</source>
           <target>Sendu tungumálakóða af síðunni Tungumál, eða slepptu languageCode til að nota tungumál lánardrottins.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu tungumálakóða af síðunni Tungumál, eða slepptu languageCode til að nota tungumál lánardrottins.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepLanguageTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 3460430053" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 3460430053" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the number of a subcontracting purchase order that has subcontracting lines.</source>
           <target>Sendu númer undirverktakapöntunar sem hefur undirverktakalínur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu númer undirverktakapöntunar sem hefur undirverktakalínur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepOrderTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign a permission set that reads purchase orders in addition to BIFROST Subc ori.</source>
           <target>Biddu stjórnanda um að úthluta heimildasamstæðu sem les innkaupapantanir til viðbótar við BIFROST Subc ori.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem les innkaupapantanir til viðbótar við BIFROST Subc ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepPermissionTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the key in data and call again.</source>
           <target>Sendu lykilinn í data og kallaðu aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepProvideTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 2821723990" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 2821723990" size-unit="char" translate="yes" xml:space="preserve">
           <source>Turn off Legacy Subcontracting in Manufacturing Setup, then call again.</source>
           <target>Slökktu á eldri undirverktöku í framleiðslugrunni og kallaðu svo aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Slökktu á eldri undirverktöku í framleiðslugrunni og kallaðu svo aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepSetupTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
           <source>User %1 does not have permission to read purchase orders, so the dispatch list cannot be produced.</source>
           <target>Notandinn %1 hefur ekki heimild til að lesa innkaupapantanir, því er ekki hægt að útbúa afhendingarlistann.</target>
           <note from="Developer" annotates="general" priority="2">%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að lesa innkaupapantanir, því er ekki hægt að útbúa afhendingarlistann.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NoPermissionErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1890167850" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1890167850" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase order %1 has no subcontracting lines linked to a production order.</source>
           <target>Innkaupapöntun %1 hefur engar undirverktakalínur tengdar framleiðslupöntun.</target>
           <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Innkaupapöntun %1 hefur engar undirverktakalínur tengdar framleiðslupöntun.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NoSubcLinesErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1577525045" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1577525045" size-unit="char" translate="yes" xml:space="preserve">
           <source>The dispatch list for purchase order %1 was empty. Check that the Subcontracting app is active in Manufacturing Setup.</source>
           <target>Afhendingarlisti innkaupapöntunar %1 var tómur. Athugaðu að undirverktakaforritið sé virkt í framleiðslugrunni.</target>
           <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Afhendingarlisti innkaupapöntunar %1 var tómur. Athugaðu að undirverktakaforritið sé virkt í framleiðslugrunni.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NothingRenderedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase order %1 is not a subcontracting order.</source>
           <target>Innkaupapöntun %1 er ekki undirverktakapöntun.</target>
           <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Innkaupapöntun %1 er ekki undirverktakapöntun.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NotSubcontractingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be a text value.</source>
           <target>%1 verður að vera textagildi.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera textagildi.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NotTextErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 1108143201" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 1108143201" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase order %1 was not found.</source>
           <target>Innkaupapöntun %1 fannst ekki.</target>
           <note from="Developer" annotates="general" priority="2">%1 = purchase order number||is-IS=Innkaupapöntun %1 fannst ekki.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType OrderMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
           <source>read permission on purchase headers and purchase lines</source>
           <target>lesheimild á innkaupahausa og innkaupalínur</target>
           <note from="Developer" annotates="general" priority="2">is-IS=lesheimild á innkaupahausa og innkaupalínur</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType PermissionExpectedTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is longer than the %2 characters Business Central allows.</source>
           <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType TooLongErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unknown request key %1.</source>
           <target>Óþekktur beiðnilykill %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, dispatch list, subcontractor, purchase order, pdf, print, report</source>
           <target>undirverktaka, afhendingarlisti, undirverktaki, innkaupapöntun, pdf, prenta, skýrsla</target>
           <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, afhendingarlisti, undirverktaki, innkaupapöntun, pdf, prenta, skýrsla</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2041970528 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 2041970528 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Renders the standard subcontractor dispatch list of one purchase order as a PDF and returns a staging id. Nothing is archived, logged or printed.</source>
           <target>Útbýr staðlaðan afhendingarlista undirverktaka fyrir eina innkaupapöntun sem PDF-skrá og skilar geymsluauðkenni. Ekkert er sett í skjalasafn, skráð eða prentað.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Útbýr staðlaðan afhendingarlista undirverktaka fyrir eina innkaupapöntun sem PDF-skrá og skilar geymsluauðkenni. Ekkert er sett í skjalasafn, skráð eða prentað.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 4148992451" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 4148992451" size-unit="char" translate="yes" xml:space="preserve">
           <source>The request matches more than one WIP quantity. Narrow it with prodOrderLineNo, operationNo, locationCode or inTransit.</source>
           <target>Beiðnin passar við fleiri en eina WIP-magntölu. Þrengdu hana með prodOrderLineNo, operationNo, locationCode eða inTransit.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Beiðnin passar við fleiri en eina WIP-magntölu. Þrengdu hana með prodOrderLineNo, operationNo, locationCode eða inTransit.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType AmbiguousErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
           <source>At most %1 characters</source>
           <target>Mest %1 stafir</target>
           <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType AtMostTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sets a new WIP quantity for a released production order or one routing operation and creates the adjustment WIP ledger entry.</source>
           <target>Setur nýtt WIP-magn fyrir útgefna framleiðslupöntun eða eina leiðaraðgerð og býr til leiðréttingarfærslu í WIP-bókinni.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Setur nýtt WIP-magn fyrir útgefna framleiðslupöntun eða eina leiðaraðgerð og býr til leiðréttingarfærslu í WIP-bókinni.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 2088130664" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 2088130664" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Quantity (Base) must not exceed the production order line quantity of %1.</source>
           <target>Nýtt magn (grunneining) má ekki vera meira en magn framleiðslupöntunarlínu, %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = production order line quantity (base)||is-IS=Nýtt magn (grunneining) má ekki vera meira en magn framleiðslupöntunarlínu, %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType ExceedsErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 3769622284" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 3769622284" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be true or false.</source>
           <target>%1 verður að vera true eða false.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera true eða false.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType InvalidBooleanErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1432801292" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1432801292" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be a date in yyyy-mm-dd form.</source>
           <target>%1 verður að vera dagsetning á forminu yyyy-mm-dd.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera dagsetning á forminu yyyy-mm-dd.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType InvalidDateErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 567882729" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 567882729" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be a number.</source>
           <target>%1 verður að vera tala.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera tala.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType InvalidNumberErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
           <source>Provide %1.</source>
           <target>Tilgreindu %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType MissingKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1222039610" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1222039610" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Quantity (Base) must not be negative.</source>
           <target>Nýtt magn (grunneining) má ekki vera neikvætt.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Nýtt magn (grunneining) má ekki vera neikvætt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NegativeErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 3827638787" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 3827638787" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send true or false.</source>
           <target>Sendu true eða false.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu true eða false.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepBooleanTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1304413923" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1304413923" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the date as yyyy-mm-dd.</source>
           <target>Sendu dagsetninguna sem yyyy-mm-dd.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu dagsetninguna sem yyyy-mm-dd.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepDateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 2893791838" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 2893791838" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add prodOrderLineNo, operationNo, locationCode or inTransit so that exactly one WIP quantity matches.</source>
           <target>Bættu við prodOrderLineNo, operationNo, locationCode eða inTransit þannig að nákvæmlega ein WIP-magntala passi.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Bættu við prodOrderLineNo, operationNo, locationCode eða inTransit þannig að nákvæmlega ein WIP-magntala passi.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepNarrowTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 3124618162" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 3124618162" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send a number, for example 3 or 2.5.</source>
           <target>Sendu tölu, til dæmis 3 eða 2.5.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu tölu, til dæmis 3 eða 2.5.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepNumberTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign a permission set that reads production orders and inserts Subcontractor WIP Ledger Entries (for example Subcontract. - Edit) in addition to BIFROST Subc ori.</source>
           <target>Biddu stjórnanda um að úthluta heimildasamstæðu sem les framleiðslupantanir og bætir við WIP-færslum undirverktaka (til dæmis Subcontract. - Edit) til viðbótar við BIFROST Subc ori.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem les framleiðslupantanir og bætir við WIP-færslum undirverktaka (til dæmis Subcontract. - Edit) til viðbótar við BIFROST Subc ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepPermissionTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1094354382" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1094354382" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the number of a released production order that has WIP ledger entries.</source>
           <target>Sendu númer útgefinnar framleiðslupöntunar sem hefur WIP-færslur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu númer útgefinnar framleiðslupöntunar sem hefur WIP-færslur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepProdOrderTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the key in data and call again.</source>
           <target>Sendu lykilinn í data og kallaðu aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepProvideTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 3315026298" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 3315026298" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send a quantity between 0 and the production order line quantity.</source>
           <target>Sendu magn á bilinu 0 til magns framleiðslupöntunarlínunnar.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu magn á bilinu 0 til magns framleiðslupöntunarlínunnar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepQuantityTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
           <source>User %1 does not have permission to read production orders and lines and to read and insert Subcontractor WIP Ledger Entries, so the WIP quantity cannot be adjusted.</source>
           <target>Notandinn %1 hefur ekki heimild til að lesa framleiðslupantanir og línur og lesa og bæta við WIP-færslum undirverktaka, því er ekki hægt að leiðrétta WIP-magnið.</target>
           <note from="Developer" annotates="general" priority="2">%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að lesa framleiðslupantanir og línur og lesa og bæta við WIP-færslum undirverktaka, því er ekki hægt að leiðrétta WIP-magnið.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NoPermissionErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 3689338890" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 3689338890" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are no WIP quantities to adjust, because there are no existing ledger entries for the specified source.</source>
           <target>Engar WIP-magntölur eru til að leiðrétta, því engar færslur eru til fyrir tilgreindan uppruna.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Engar WIP-magntölur eru til að leiðrétta, því engar færslur eru til fyrir tilgreindan uppruna.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NothingToAdjustErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
           <source>read permission on production orders and lines and read and insert permission on Subcontractor WIP Ledger Entries</source>
           <target>lesheimild á framleiðslupantanir og línur og les- og innsetningarheimild á WIP-færslur undirverktaka</target>
           <note from="Developer" annotates="general" priority="2">is-IS=lesheimild á framleiðslupantanir og línur og les- og innsetningarheimild á WIP-færslur undirverktaka</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType PermissionExpectedTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 1837324706" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 1837324706" size-unit="char" translate="yes" xml:space="preserve">
           <source>Released production order %1 was not found.</source>
           <target>Útgefin framleiðslupöntun %1 fannst ekki.</target>
           <note from="Developer" annotates="general" priority="2">%1 = production order number||is-IS=Útgefin framleiðslupöntun %1 fannst ekki.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType ProdOrderMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is longer than the %2 characters Business Central allows.</source>
           <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType TooLongErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unknown request key %1.</source>
           <target>Óþekktur beiðnilykill %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, WIP, work in progress, adjustment, ledger entry, production order, operation</source>
           <target>undirverktaka, WIP, vinna í gangi, leiðrétting, færsla, framleiðslupöntun, aðgerð</target>
           <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, WIP, vinna í gangi, leiðrétting, færsla, framleiðslupöntun, aðgerð</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 710848307 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 710848307 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sets the WIP quantity of one production order operation to a target quantity. One adjustment entry is inserted when the target differs from the current quantity.</source>
           <target>Setur WIP-magn einnar aðgerðar framleiðslupöntunar á markmagn. Ein leiðréttingarfærsla er búin til þegar markmagnið er annað en núverandi magn.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Setur WIP-magn einnar aðgerðar framleiðslupöntunar á markmagn. Ein leiðréttingarfærsla er búin til þegar markmagnið er annað en núverandi magn.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Table 2101468635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subcontracting Carry-out Gate</source>
+          <target>Hlið framkvæmdar undirverktaka</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Hlið framkvæmdar undirverktaka</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Subc. Carry Gate ori - Property Caption</note>
+        </trans-unit>
+<trans-unit id="Table 2101468635 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target>Aðallykill</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðallykill</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Subc. Carry Gate ori - Field Primary Key - Property Caption</note>
+        </trans-unit>
+<trans-unit id="Codeunit 452890848 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
           <source>At most %1 characters</source>
           <target>Mest %1 stafir</target>
           <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType AtMostTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 2807648679" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 2807648679" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition worksheet batch %1 was not found on template %2.</source>
           <target>Beiðnihópur %1 fannst ekki á sniðmáti %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 = batch name, %2 = template name||is-IS=Beiðnihópur %1 fannst ekki á sniðmáti %2.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType BatchMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Turns accepted lines of one subcontracting worksheet batch into subcontracting purchase orders.</source>
           <target>Breytir samþykktum línum eins hóps á undirverktakavinnublaði í innkaupapantanir undirverktaka.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Breytir samþykktum línum eins hóps á undirverktakavinnublaði í innkaupapantanir undirverktaka.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 69231593" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 69231593" size-unit="char" translate="yes" xml:space="preserve">
           <source>At least one accepted worksheet line.</source>
           <target>Að minnsta kosti ein samþykkt vinnublaðslína.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Að minnsta kosti ein samþykkt vinnublaðslína.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedAcceptedTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1115543030" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1115543030" size-unit="char" translate="yes" xml:space="preserve">
           <source>A batch of the worksheet template.</source>
           <target>Hópur vinnublaðssniðmátsins.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Hópur vinnublaðssniðmátsins.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedBatchTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1732846974" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1732846974" size-unit="char" translate="yes" xml:space="preserve">
           <source>One of the documented keys.</source>
           <target>Einn af skjalfestu lyklunum.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Einn af skjalfestu lyklunum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedKnownKeyTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1551943644" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1551943644" size-unit="char" translate="yes" xml:space="preserve">
           <source>A line of the worksheet batch.</source>
           <target>Lína í hópi vinnublaðsins.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Lína í hópi vinnublaðsins.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedLineTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 2880698032" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 2880698032" size-unit="char" translate="yes" xml:space="preserve">
           <source>A non-empty string.</source>
           <target>Strengur sem er ekki tómur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Strengur sem er ekki tómur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedNonEmptyTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1654716408" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1654716408" size-unit="char" translate="yes" xml:space="preserve">
           <source>A positive whole number.</source>
           <target>Jákvæð heiltala.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Jákvæð heiltala.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedPositiveWholeTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 2262948516" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 2262948516" size-unit="char" translate="yes" xml:space="preserve">
           <source>A subcontracting worksheet template.</source>
           <target>Undirverktakasniðmát.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Undirverktakasniðmát.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedSubcontractingTemplateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 3729510986" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 3729510986" size-unit="char" translate="yes" xml:space="preserve">
           <source>A requisition worksheet template.</source>
           <target>Beiðnisniðmát.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Beiðnisniðmát.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedTemplateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 2146353184" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 2146353184" size-unit="char" translate="yes" xml:space="preserve">
           <source>A whole number.</source>
           <target>Heiltala.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Heiltala.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedWholeNumberTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 2490822881" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 2490822881" size-unit="char" translate="yes" xml:space="preserve">
           <source>Worksheet line %1 was not found in batch %2 on template %3.</source>
           <target>Vinnublaðslína %1 fannst ekki í hópi %2 á sniðmáti %3.</target>
           <note from="Developer" annotates="general" priority="2">%1 = line number, %2 = batch name, %3 = template name||is-IS=Vinnublaðslína %1 fannst ekki í hópi %2 á sniðmáti %3.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType LineMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
           <source>Provide %1.</source>
           <target>Tilgreindu %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType MissingKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 795653535" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 795653535" size-unit="char" translate="yes" xml:space="preserve">
           <source>Accept the worksheet lines, then call again.</source>
           <target>Samþykktu vinnublaðslínurnar og kallaðu svo aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Samþykktu vinnublaðslínurnar og kallaðu svo aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepAcceptTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 4207188125" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 4207188125" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the worksheet line number as a whole number.</source>
           <target>Sendu línunúmer vinnublaðsins sem heiltölu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu línunúmer vinnublaðsins sem heiltölu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepLineTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the key in data and call again.</source>
           <target>Sendu lykilinn í data og kallaðu aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepProvideTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 3093595351" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 3093595351" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the name of a subcontracting worksheet template and its batch.</source>
           <target>Sendu nafn undirverktakasniðmáts og hóps þess.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepTemplateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 566919186" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 566919186" size-unit="char" translate="yes" xml:space="preserve">
           <source>Worksheet batch %1 on template %2 has lines, but none are accepted.</source>
           <target>Beiðnihópur %1 á sniðmáti %2 hefur línur, en engin þeirra er samþykkt.</target>
           <note from="Developer" annotates="general" priority="2">%1 = batch name, %2 = template name||is-IS=Beiðnihópur %1 á sniðmáti %2 hefur línur, en engin þeirra er samþykkt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NoneAcceptedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 2987230146" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 2987230146" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be a whole number.</source>
           <target>%1 verður að vera heiltala.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera heiltala.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NotIntegerErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
           <source>Worksheet template %1 is not a subcontracting worksheet.</source>
           <target>Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</target>
           <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NotSubcontractingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1902290539" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1902290539" size-unit="char" translate="yes" xml:space="preserve">
           <source>Carry-out denied: missing 'BIFROST Subc ori' permission set.</source>
           <target>Framkvæmd hafnað: vantar 'BIFROST Subc ori' heimildasamstæðu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Framkvæmd hafnað: vantar 'BIFROST Subc ori' heimildasamstæðu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType PermissionDeniedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 981401835" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 981401835" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign BIFROST Subc ori. Nothing was changed.</source>
           <target>Biddu kerfisstjóra um að úthluta BIFROST Subc ori. Engu var breytt.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Subc ori. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType PermissionDeniedNextStepTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 1296320867" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 1296320867" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition worksheet template %1 was not found.</source>
           <target>Beiðnisniðmát %1 fannst ekki.</target>
           <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Beiðnisniðmát %1 fannst ekki.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType TemplateMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is longer than the %2 characters Business Central allows.</source>
           <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType TooLongErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unknown request key %1.</source>
           <target>Óþekktur beiðnilykill %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, worksheet, carry out action message, purchase order, requisition line, production order</source>
           <target>undirverktaka, vinnublað, framkvæma aðgerðaskilaboð, innkaupapöntun, beiðnalína, framleiðslupöntun</target>
           <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, vinnublað, framkvæma aðgerðaskilaboð, innkaupapöntun, beiðnalína, framleiðslupöntun</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 452890848 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+<trans-unit id="Codeunit 452890848 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creates subcontracting purchase orders from the accepted lines of one worksheet batch and removes those lines. Lines that are not accepted stay on the worksheet.</source>
           <target>Býr til innkaupapantanir undirverktaka úr samþykktum línum eins hóps og fjarlægir þær línur. Línur sem ekki eru samþykktar verða eftir á vinnublaðinu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Býr til innkaupapantanir undirverktaka úr samþykktum línum eins hóps og fjarlægir þær línur. Línur sem ekki eru samþykktar verða eftir á vinnublaðinu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
-      </group>
+<trans-unit id="Codeunit 4158643659 - NamedType 1377788994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expected %1 subcontracting routing lines, but found %2. Nothing changed.</source>
+          <target>Búist var við %1 leiðarlínum undirverktaka en %2 fundust. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = expected count, %2 = actual count||is-IS=Búist var við %1 leiðarlínum undirverktaka en %2 fundust. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType CountErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Re-applies Microsoft subcontractor prices to one production order and returns the costs used.</source>
+          <target>Beitir aftur undirverktakaverðum Microsoft á eina framleiðslupöntun og skilar kostnaði sem var notaður.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Beitir aftur undirverktakaverðum Microsoft á eina framleiðslupöntun og skilar kostnaði sem var notaður.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType DescriptionLbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 3777985252" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No subcontracting routing lines match the request.</source>
+          <target>Engar leiðarlínur undirverktaka passa við beiðnina.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Engar leiðarlínur undirverktaka passa við beiðnina.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType EmptyErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1175996321" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only planned, firm planned and released orders can be priced.</source>
+          <target>Aðeins er hægt að verðleggja áætlaðar, fastáætlaðar og útgefnar pantanir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðeins er hægt að verðleggja áætlaðar, fastáætlaðar og útgefnar pantanir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType FinishedErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1246899406" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The subject is not used.</source>
+          <target>Efni er ekki notað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Efni er ekki notað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help01Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1425206123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>production order</source>
+          <target>framleiðslupöntun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðslupöntun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help02Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 230265804" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One production order, qualified by prodOrderStatus.</source>
+          <target>Ein framleiðslupöntun, auðkennd með prodOrderStatus.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ein framleiðslupöntun, auðkennd með prodOrderStatus.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help03Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 566511913" size-unit="char" translate="yes" xml:space="preserve">
+          <source>planned, firmPlanned or released. Finished and simulated orders are refused.</source>
+          <target>planned, firmPlanned eða released. Loknum og hermdum pöntunum er hafnað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=planned, firmPlanned eða released. Loknum og hermdum pöntunum er hafnað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help04Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 3687712266" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact production order number, at most 20 characters.</source>
+          <target>Nákvæmt númer framleiðslupöntunar, mest 20 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt númer framleiðslupöntunar, mest 20 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help05Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 333785639" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact number of selected subcontracting routing lines, including lines without a price.</source>
+          <target>Nákvæmur fjöldi valinna leiðarlína undirverktaka, þar með taldar línur án verðs.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmur fjöldi valinna leiðarlína undirverktaka, þar með taldar línur án verðs.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help06Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 3392235912" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact routing number, at most 20 characters.</source>
+          <target>Nákvæmt leiðarnúmer, mest 20 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt leiðarnúmer, mest 20 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help07Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 3048901477" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exact operation number, at most 10 characters.</source>
+          <target>Nákvæmt aðgerðarnúmer, mest 10 stafir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nákvæmt aðgerðarnúmer, mest 10 stafir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help08Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2917405062" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order line number; narrowed through its routing reference.</source>
+          <target>Línunúmer framleiðslupöntunar; valið er þrengt með leiðartilvísun línunnar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Línunúmer framleiðslupöntunar; valið er þrengt með leiðartilvísun línunnar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help09Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1078021654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>status, updatedCount and lines. Each line has lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure and currency. unitCost is the routing Unit Cost per; currency is blank because Microsoft converts routing costs to local currency. Non-subcontracting lines are returned with skipped=true.</source>
+          <target>status, updatedCount og lines. Hver lína inniheldur lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure og currency. unitCost er einingarkostnaður leiðarlínu; currency er tómt því Microsoft breytir leiðarkostnaði í staðbundinn gjaldmiðil. Aðrar línur skila skipped=true.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=status, updatedCount og lines. Hver lína inniheldur lineNo, routingNo, operationNo, workCenterNo, skipped, priceFound, directUnitCost, unitCost, unitOfMeasure og currency. unitCost er einingarkostnaður leiðarlínu; currency er tómt því Microsoft breytir leiðarkostnaði í staðbundinn gjaldmiðil. Aðrar línur skila skipped=true.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help10Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 3346607541" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A required request key is absent.</source>
+          <target>Nauðsynlegan beiðnilykil vantar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nauðsynlegan beiðnilykil vantar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help11Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2246033172" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide prodOrderStatus, prodOrderNo and expectedCount.</source>
+          <target>Tilgreindu prodOrderStatus, prodOrderNo og expectedCount.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreindu prodOrderStatus, prodOrderNo og expectedCount.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help12Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1656372339" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key.</source>
+          <target>Óþekktur beiðnilykill.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Óþekktur beiðnilykill.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help13Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 666181714" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove the key.</source>
+          <target>Fjarlægðu lykilinn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fjarlægðu lykilinn.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help14Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2213610353" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Malformed string, status or nonnegative integer.</source>
+          <target>Ógildur texti, staða eða heiltala sem á að vera ekki neikvæð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ógildur texti, staða eða heiltala sem á að vera ekki neikvæð.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help15Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1113035984" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the documented keys and types.</source>
+          <target>Notaðu skráða lykla og gagnategundir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu skráða lykla og gagnategundir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help16Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1244532399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order or line does not exist.</source>
+          <target>Framleiðslupöntun eða lína er ekki til.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntun eða lína er ekki til.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help17Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1544605470" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the exact status, number and line.</source>
+          <target>Athugaðu nákvæma stöðu, númer og línu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu nákvæma stöðu, númer og línu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help18Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1997215165" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finished order, no subcontracting lines or count mismatch.</source>
+          <target>Lokið pöntun, engar undirverktakalínur eða fjöldi stemmir ekki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lokið pöntun, engar undirverktakalínur eða fjöldi stemmir ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help19Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 4031654171" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose a supported order and check the selection count.</source>
+          <target>Veldu studda pöntun og athugaðu fjölda valinna lína.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu studda pöntun og athugaðu fjölda valinna lína.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help20Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2836713852" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Routing write permission is missing.</source>
+          <target>Skrifheimild á leiðarlínur vantar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild á leiðarlínur vantar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help21Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1448095453" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the Foundation full role and manufacturing data permissions.</source>
+          <target>Notaðu fullt Foundation hlutverk og heimildir á framleiðslugögn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu fullt Foundation hlutverk og heimildir á framleiðslugögn.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help22Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 253155134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Microsoft pricing failed. All line changes roll back.</source>
+          <target>Verðútreikningur Microsoft mistókst. Allar línubreytingar eru bakfærðar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Verðútreikningur Microsoft mistókst. Allar línubreytingar eru bakfærðar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help23Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2898656983" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the reported condition.</source>
+          <target>Leiðréttu tilgreint vandamál.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu tilgreint vandamál.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help24Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 982559416" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prod. Order Routing Line: Microsoft GetSubcPriceList calculates costs; only matching subcontractor prices are persisted. No matching price preserves the line. Count and permissions are checked before writes. Any failure rolls back every line.</source>
+          <target>Leiðarlína framleiðslupöntunar: GetSubcPriceList frá Microsoft reiknar kostnað; aðeins samsvarandi undirverktakaverð eru vistuð. Ef ekkert verð finnst helst línan óbreytt. Fjöldi og heimildir eru athuguð fyrir skrif. Sérhver villa bakfærir allar línur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðarlína framleiðslupöntunar: GetSubcPriceList frá Microsoft reiknar kostnað; aðeins samsvarandi undirverktakaverð eru vistuð. Ef ekkert verð finnst helst línan óbreytt. Fjöldi og heimildir eru athuguð fyrir skrif. Sérhver villa bakfærir allar línur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help25Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1036255513" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For unchanged price lists, work centers, exchange rates, production quantities and work date.</source>
+          <target>Ef verðlistar, vinnustöðvar, gengi, framleiðslumagn og vinnudagsetning eru óbreytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ef verðlistar, vinnustöðvar, gengi, framleiðslumagn og vinnudagsetning eru óbreytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help26Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 4136282490" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Microsoft Subcontracting pricing enabled; planned, firm planned or released order; at least one subcontractor work-center routing line; exact expectedCount; routing line modify permission.</source>
+          <target>Verðútreikningur Microsoft Subcontracting virkur; áætluð, fastáætluð eða útgefin pöntun; að minnsta kosti ein leiðarlína undirverktakavinnustöðvar; nákvæmt expectedCount; breytingarheimild á leiðarlínum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Verðútreikningur Microsoft Subcontracting virkur; áætluð, fastáætluð eða útgefin pöntun; að minnsta kosti ein leiðarlína undirverktakavinnustöðvar; nákvæmt expectedCount; breytingarheimild á leiðarlínum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help27Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1086079251" size-unit="char" translate="yes" xml:space="preserve">
+          <source>After a price-list change, apply prices without refreshing the whole production order.</source>
+          <target>Eftir verðlistabreytingu er hægt að beita verðum án þess að endurnýja alla framleiðslupöntunina.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Eftir verðlistabreytingu er hægt að beita verðum án þess að endurnýja alla framleiðslupöntunina.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType Help28Lbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 3177803720" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid value for %1.</source>
+          <target>Ógilt gildi fyrir %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Ógilt gildi fyrir %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType InvalidErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1830439019" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide %1.</source>
+          <target>Tilgreindu %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType MissingErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2439123581" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 was not found.</source>
+          <target>Framleiðslupöntun %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number||is-IS=Framleiðslupöntun %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType OrderErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 315309378" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Permission to modify production order routing lines is required.</source>
+          <target>Heimild til að breyta leiðarlínum framleiðslupöntunar er nauðsynleg.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Heimild til að breyta leiðarlínum framleiðslupöntunar er nauðsynleg.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType PermissionErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2144921590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the request and call again.</source>
+          <target>Leiðréttu beiðnina og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu beiðnina og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType RetryLbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 2685700126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enable the Microsoft Subcontracting app in Manufacturing Setup before applying prices.</source>
+          <target>Virkjaðu Microsoft Subcontracting í framleiðslugrunni áður en verðum er beitt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Virkjaðu Microsoft Subcontracting í framleiðslugrunni áður en verðum er beitt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType SetupErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - NamedType 1668614503" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key %1.</source>
+          <target>Óþekktur beiðnilykill %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType UnknownErr</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontractor, price, cost, production order, routing</source>
+          <target>undirverktaki, verð, kostnaður, framleiðslupöntun, leið</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktaki, verð, kostnaður, framleiðslupöntun, leið</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+<trans-unit id="Codeunit 4158643659 - Method 3650283039 - NamedType 2344026547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Write: updates production routing costs through Microsoft pricing. Idempotent for unchanged prices, quantities, exchange rates and work date. No match preserves existing costs. Every line is rolled back if pricing fails. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/en-us/manufacturing/) also applies prices during a full refresh. Requires Microsoft Subcontracting on BC 28.5 or later.</source>
+          <target>Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting í BC 28.5 eða nýrra.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting í BC 28.5 eða nýrra.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - Method GetNotes - NamedType NotesLbl</note>
+        </trans-unit>
+</group>
     </body>
   </file>
 </xliff>
