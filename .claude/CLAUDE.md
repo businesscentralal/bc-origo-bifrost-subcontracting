@@ -29,10 +29,6 @@ Tests: 97300-97399
 | 97362 | Sub WIP MCP Fixture ori (table) | Bounded MCP fixture creation and cleanup |
 | 97363 | Sub WIP Test ori (permission set) | Test-only fixture object coverage |
 | 97360 | Sub WIP Reopen Tests ori (test codeunit) | Issue #16 dispatcher tests |
-| 10036910 | Sub Price Msg ori (enumextension) | Subcontractor price message |
-| 10036911 | Sub Price Apply Impl ori (codeunit) | Price application |
-| 97330 | Sub Price Apply Tests ori (test codeunit) | Issue #9 AC coverage |
-| 97331 | Sub Price Apply Run ori (codeunit) | Public dispatcher transaction runner |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
 | 10036905 | Sub Disp List Msg ori (enum extension, value 10036906) | Subcontracting.DispatchList.Get (#10) |
 | 10036906 | Sub Disp List Impl ori (codeunit) | Report Subc. Dispatching List to Foundation staging |
