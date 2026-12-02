@@ -3,6 +3,7 @@
 ## [28.0.0.0] - Unreleased
 
 - Minimum Business Central version is 28.5 (application 28.5.0.0), because Microsoft's Subcontracting app first ships in 28.5; documented in the README (issue #29). No AL object IDs changed.
+- Added `Subcontracting.WIPLedger.Reopen` (#16), using the native Finished-to-Released production order operation and WIP subscriber. Added objects 10036960–10036963 and test objects 97360–97363.
 - Added `Subcontracting.SubcontractorPrice.Apply` (#9): enum extension 10036910 and implementation codeunit 10036911; full-role execution only, atomic price application, strict request validation and bilingual runtime help. Tests: codeunits 97330 and 97331.
 - Added message type `Subcontracting.DispatchList.Get` (issue #10): renders report Subc. Dispatching List for one subcontracting purchase order as a PDF into Foundation staging (enum extension 10036905, value 10036906; codeunits 10036906-10036907; test codeunit 97320). Effect read: archiving, interaction logging and the No. Printed counter are forced off.
 - Retains the Business Central 28.5 minimum approved by Gunnar for Microsoft Subcontracting (issue #28); Microsoft does not ship this app in BC 28.0.
