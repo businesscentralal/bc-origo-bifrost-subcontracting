@@ -9,5 +9,7 @@ permissionset 10036891 "BIFROST SC Full ori"
     Assignable = true;
     Access = Public;
 
+    Permissions = codeunit "Sub Price Apply Impl ori" = X;
+
     IncludedPermissionSets = "BIFROST Subc ori";
 }
