@@ -30,6 +30,10 @@ Tests: 97300-97399
 | 97363 | Sub WIP Test ori (permission set) | Test-only fixture object coverage |
 | 97360 | Sub WIP Reopen Tests ori (test codeunit) | Issue #16 dispatcher tests |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
+| 10036905 | Sub Disp List Msg ori (enum extension, value 10036906) | Subcontracting.DispatchList.Get (#10) |
+| 10036906 | Sub Disp List Impl ori (codeunit) | Report Subc. Dispatching List to Foundation staging |
+| 10036907 | Sub Disp List Guard ori (codeunit, manual subscribers) | Keeps the report read-only (no printed counter, archive, interaction log or commit) |
+| 97320 | Sub Disp List Tst ori (test codeunit) | Dispatch list acceptance tests |
 | 10036899 | Sub WIP Adj Msg ori (enum extension) | Subcontracting.WIPLedger.Adjust |
 | 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
 | 97316 | Sub WIP Adj Tst ori (test codeunit) | WIP adjustment tests incl. TestPage 20561 parity |
@@ -44,9 +48,10 @@ Tests: 97300-97399
 | 97315 | Sub Wksh Carry Run ori (codeunit) | Isolated carry-out dispatcher run |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
-Issue #3 adds Subcontracting.Worksheet.Calculate on top of the scaffold. It does not take those reserved IDs.
+Issue #3 adds Subcontracting.Worksheet.Calculate on top of the scaffold. It does not take the reserved IDs. Pull request #23 (10036893-10036894, 97310-97311) is on main.
 10036895-10036896 and 97312-97313 remain reserved by the transfer-order candidate.
-Issue #4 adds Subcontracting.Worksheet.CarryOut on the scaffold. It does not add the other message types.
+Issue #4 adds Subcontracting.Worksheet.CarryOut on the scaffold. It does not add the other message types. Pull request #25 (10036897-10036898, 97314-97315) is on main.
+Issue #10 uses 10036905-10036907 and 97320 for Subcontracting.DispatchList.Get.
 
 ## Microsoft source
 Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 28.5.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting

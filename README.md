@@ -11,7 +11,11 @@ Bifröst message types, so an agent can operate it end to end. It is built on th
 
 **Microsoft source:** <https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting>
 
-**Scope:** registration, permission roles, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut` and `Subcontracting.WIPLedger.Reopen`.
+**Scope:** registration, permission roles, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.WIPLedger.Reopen` and `Subcontracting.DispatchList.Get`.
+
+| Message type | Effect | What it does |
+| --- | --- | --- |
+| `Subcontracting.DispatchList.Get` | read (one staging row) | Returns the subcontractor dispatch list of one subcontracting purchase order as a PDF in Bifröst staging. Nothing is archived, logged or printed. |
 
 ### Reopen WIP
 
@@ -77,11 +81,11 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 
 | Role | Scope |
 | --- | --- |
-| BIFROST Subc ori | Execute registration, Subcontracting.Worksheet.Calculate and Subcontracting.Worksheet.CarryOut |
+| BIFROST Subc ori | Execute registration, Subcontracting.DispatchList.Get, Subcontracting.Worksheet.Calculate and Subcontracting.Worksheet.CarryOut |
 | BIFROST SC Full ori | Includes the base set; included by Foundation Full |
 | BIFROST SC Read ori | Metadata discovery only; included by Foundation Read |
 
 Foundation's Bifröst Setup page lists the installed app through its application registry.
-The app has no setup page and grants no Microsoft table data. `Subcontracting.Worksheet.Calculate` and `Subcontracting.Worksheet.CarryOut` execute through permission set BIFROST Subc ori, which Foundation Full includes; `Subcontracting.Worksheet.CarryOut` calls the standard carry-out report. Licence administrators can discover the app without that set.
+The app has no setup page and grants no Microsoft table data. `Subcontracting.DispatchList.Get`, `Subcontracting.Worksheet.Calculate` and `Subcontracting.Worksheet.CarryOut` execute through permission set BIFROST Subc ori, which Foundation Full includes; `Subcontracting.Worksheet.CarryOut` calls the standard carry-out report. Licence administrators can discover the app without that set.
 
 Help: [English](https://docs.bifrost.origo.is/en-us/subcontracting/) · [Íslenska](https://docs.bifrost.origo.is/is-is/subcontracting/).
