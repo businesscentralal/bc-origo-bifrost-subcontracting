@@ -1,7 +1,7 @@
 namespace Origo.Bifrost.Subcontracting;
 
 /// <summary>
-/// Read access to scaffold metadata only. The scaffold has no message types or business tables.
+/// Read role: scaffold metadata and the read message type Subcontracting.DispatchList.Get. No business table data is granted.
 /// </summary>
 permissionset 10036892 "BIFROST SC Read ori"
 {
@@ -9,5 +9,7 @@ permissionset 10036892 "BIFROST SC Read ori"
     Assignable = true;
     Access = Public;
 
-    Permissions = codeunit "Sub Registration ori" = X;
+    Permissions = codeunit "Sub Registration ori" = X,
+        codeunit "Sub Disp List Impl ori" = X,
+        codeunit "Sub Disp List Guard ori" = X;
 }

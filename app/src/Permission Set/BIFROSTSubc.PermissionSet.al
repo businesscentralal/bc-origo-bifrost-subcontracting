@@ -14,5 +14,7 @@ permissionset 10036888 "BIFROST Subc ori"
         codeunit "Sub Registration ori" = X,
         codeunit "Sub WIP Adj Impl ori" = X,
         codeunit "Sub Wksh Calc Impl ori" = X,
+        codeunit "Sub Disp List Impl ori" = X,
+        codeunit "Sub Disp List Guard ori" = X,
         codeunit "Sub Wksh Carry Impl ori" = X;
 }

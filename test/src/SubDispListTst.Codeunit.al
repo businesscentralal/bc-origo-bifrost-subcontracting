@@ -1,0 +1,289 @@
+namespace Origo.Bifrost.Subcontracting.Test;
+
+using Microsoft.CRM.Interaction;
+using Microsoft.CRM.Setup;
+using Microsoft.Inventory.Item;
+using Microsoft.Manufacturing.Subcontracting;
+using Microsoft.Purchases.Archive;
+using Microsoft.Purchases.Document;
+using Microsoft.Purchases.Setup;
+using Microsoft.Purchases.Vendor;
+using Origo.Bifrost;
+using System.Globalization;
+using System.TestLibraries.Utilities;
+using System.Utilities;
+
+/// <summary>
+/// Tests Subcontracting.DispatchList.Get through the Foundation dispatcher on self-created data.
+/// </summary>
+codeunit 97320 "Sub Disp List Tst ori"
+{
+    Subtype = Test;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryInventory: Codeunit "Library - Inventory";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
+        Initialized: Boolean;
+        LastResponseText: Text;
+
+    /// <summary>A subcontracting order renders a PDF into staging and changes no business data.</summary>
+    [Test]
+    procedure DispatchList_HappyPath_PdfInStagingNoBusinessChange()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        InteractionLogEntry: Record "Interaction Log Entry";
+        Response: JsonObject;
+        ArchivesBefore: Integer;
+        LogsBefore: Integer;
+        PrintedBefore: Integer;
+        ModifiedBefore: DateTime;
+    begin
+        // [GIVEN] A subcontracting purchase order with a subcontracting line, archiving and interaction logging switched on.
+        Initialize();
+        CreateSubcontractingOrder(PurchaseHeader, true, true);
+        PrintedBefore := PurchaseHeader."No. Printed";
+        ModifiedBefore := PurchaseHeader.SystemModifiedAt;
+        ArchivesBefore := PurchaseHeaderArchive.Count();
+        LogsBefore := InteractionLogEntry.Count();
+        // [WHEN] The dispatch list is requested.
+        Response := RunJson(OrderRequest(PurchaseHeader."No."));
+        // [THEN] The response names a staging row that holds a PDF, and nothing else changed.
+        Assert.AreEqual('Success', ValueOf(Response, 'status'), 'The request should succeed: ' + LastResponseText);
+        Assert.AreEqual('application/pdf', ValueOf(Response, 'contentType'), 'The content type should be PDF.');
+        Assert.AreEqual(StrSubstNo('DispatchList-%1.pdf', PurchaseHeader."No."), ValueOf(Response, 'fileName'), 'Unexpected file name.');
+        AssertStagedPdf(Response);
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        Assert.AreEqual(PrintedBefore, PurchaseHeader."No. Printed", 'No. Printed must not change.');
+        Assert.AreEqual(ModifiedBefore, PurchaseHeader.SystemModifiedAt, 'The purchase order must not be modified.');
+        Assert.AreEqual(ArchivesBefore, PurchaseHeaderArchive.Count(), 'The order must not be archived.');
+        Assert.AreEqual(LogsBefore, InteractionLogEntry.Count(), 'No interaction may be logged.');
+    end;
+
+    /// <summary>A second call creates a second staging row.</summary>
+    [Test]
+    procedure DispatchList_SecondCall_SecondStagingRow()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        First: JsonObject;
+        Second: JsonObject;
+    begin
+        // [GIVEN] A subcontracting purchase order.
+        Initialize();
+        CreateSubcontractingOrder(PurchaseHeader, true, false);
+        // [WHEN] The dispatch list is requested twice.
+        First := RunJson(OrderRequest(PurchaseHeader."No."));
+        Second := RunJson(OrderRequest(PurchaseHeader."No."));
+        // [THEN] Each call has its own staging row.
+        Assert.AreNotEqual(ValueOf(First, 'stagingId'), ValueOf(Second, 'stagingId'), 'Each call should create a new staging row.');
+        AssertStagedPdf(First);
+        AssertStagedPdf(Second);
+    end;
+
+    /// <summary>An unknown order is refused with RecordNotFound.</summary>
+    [Test]
+    procedure DispatchList_UnknownOrder_NotFound()
+    var
+        ResponseText: Text;
+    begin
+        // [GIVEN] An order number that does not exist.
+        Initialize();
+        // [WHEN] The dispatch list is requested.
+        ResponseText := RunText(OrderRequest('SUBTSTNONE'));
+        // [THEN] The call is refused.
+        AssertRefused(ResponseText, 'RecordNotFound');
+    end;
+
+    /// <summary>A purchase order that is not a subcontracting order is refused.</summary>
+    [Test]
+    procedure DispatchList_NotSubcontractingOrder_PreconditionFailed()
+    var
+        PurchaseHeader: Record "Purchase Header";
+    begin
+        // [GIVEN] A purchase order with a production-order line but without Subc. Order.
+        Initialize();
+        CreateSubcontractingOrder(PurchaseHeader, false, false);
+        // [WHEN] / [THEN] The call is refused with PreconditionFailed.
+        AssertRefused(RunText(OrderRequest(PurchaseHeader."No.")), 'PreconditionFailed');
+    end;
+
+    /// <summary>A subcontracting order without subcontracting lines is refused.</summary>
+    [Test]
+    procedure DispatchList_NoSubcontractingLines_PreconditionFailed()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+    begin
+        // [GIVEN] A subcontracting order whose line is not linked to a production order.
+        Initialize();
+        CreateSubcontractingOrder(PurchaseHeader, true, false);
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.ModifyAll("Prod. Order No.", '');
+        // [WHEN] / [THEN] The call is refused with PreconditionFailed.
+        AssertRefused(RunText(OrderRequest(PurchaseHeader."No.")), 'PreconditionFailed');
+    end;
+
+    /// <summary>Missing, unknown and malformed keys are refused.</summary>
+    [Test]
+    procedure DispatchList_InvalidRequests_Refused()
+    begin
+        // [GIVEN] No data is needed.
+        Initialize();
+        // [WHEN] / [THEN] Each malformed request is refused with its code.
+        AssertRefused(RunText('{}'), 'MissingParameter');
+        AssertRefused(RunText('{"purchaseOrderNo":""}'), 'MissingParameter');
+        AssertRefused(RunText('{"purchaseOrderNo":"1","archive":true}'), 'UnknownParameter');
+        AssertRefused(RunText('{"purchaseOrderNo":"123456789012345678901"}'), 'InvalidParameterFormat');
+        AssertRefused(RunText('{"purchaseOrderNo":{"no":"1"}}'), 'InvalidParameterFormat');
+        AssertRefused(RunText('{"purchaseOrderNo":"1","languageCode":"ABCDEFGHIJK"}'), 'InvalidParameterFormat');
+    end;
+
+    /// <summary>languageCode is checked, echoed and used only for this call.</summary>
+    [Test]
+    procedure DispatchList_LanguageCode_Respected()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        LanguageRec: Record Language;
+        LanguageMgt: Codeunit Language;
+        Response: JsonObject;
+    begin
+        // [GIVEN] A subcontracting order and a language other than the session language.
+        Initialize();
+        CreateSubcontractingOrder(PurchaseHeader, true, false);
+        LanguageRec.SetFilter("Windows Language ID", '<>0&<>%1', GlobalLanguage());
+        Assert.IsTrue(LanguageRec.FindFirst(), 'A second language is needed.');
+        // [WHEN] An unknown language is sent, then a known one.
+        AssertRefused(RunText(StrSubstNo('{"purchaseOrderNo":"%1","languageCode":"ZZZZZZ"}', PurchaseHeader."No.")), 'RecordNotFound');
+        Response := RunJson(StrSubstNo('{"purchaseOrderNo":"%1","languageCode":"%2"}', PurchaseHeader."No.", LanguageRec.Code));
+        // [THEN] The known language renders, is echoed, and the override ends with the call.
+        Assert.AreEqual('Success', ValueOf(Response, 'status'), 'The request should succeed: ' + LastResponseText);
+        Assert.AreEqual(LanguageRec.Code, ValueOf(Response, 'languageCode'), 'languageCode should be echoed.');
+        AssertStagedPdf(Response);
+        Assert.AreEqual(GlobalLanguage(), LanguageMgt.GetLanguageIdOrDefault(''), 'The language override must not outlive the call.');
+    end;
+
+    /// <summary>A user who cannot read purchase orders is refused and nothing is staged.</summary>
+    [Test]
+    procedure DispatchList_NoPurchaseRead_PermissionDenied()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        ResponseText: Text;
+    begin
+        // [GIVEN] A subcontracting order and a user with only the Bifröst read role (no purchase order read).
+        Initialize();
+        CreateSubcontractingOrder(PurchaseHeader, true, false);
+        Commit();
+        LibraryLowerPermissions.SetExactPermissionSet('BIFROST Read ori');
+        // [WHEN] The dispatch list is requested.
+        ResponseText := RunText(OrderRequest(PurchaseHeader."No."));
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        // [THEN] The call is refused with PermissionDenied and nothing is staged.
+        AssertRefused(ResponseText, 'PermissionDenied');
+    end;
+
+    local procedure Initialize()
+    begin
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        if Initialized then
+            exit;
+        Initialized := true;
+    end;
+
+    local procedure CreateSubcontractingOrder(var PurchaseHeader: Record "Purchase Header"; SubcOrder: Boolean; ArchiveAndLog: Boolean)
+    var
+        Vendor: Record Vendor;
+        Item: Record Item;
+        PurchaseLine: Record "Purchase Line";
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        InteractionTemplate: Record "Interaction Template";
+        InteractionTemplateSetup: Record "Interaction Template Setup";
+    begin
+        if ArchiveAndLog then begin
+            PurchasesPayablesSetup.Get();
+            PurchasesPayablesSetup."Archive Orders" := true;
+            PurchasesPayablesSetup.Modify();
+            if not InteractionTemplate.Get('SUBTST') then begin
+                InteractionTemplate.Init();
+                InteractionTemplate.Code := 'SUBTST';
+                InteractionTemplate.Insert();
+            end;
+            if not InteractionTemplateSetup.Get() then
+                InteractionTemplateSetup.Insert();
+            InteractionTemplateSetup."Purch. Orders" := InteractionTemplate.Code;
+            InteractionTemplateSetup.Modify();
+        end;
+        LibraryPurchase.CreateVendor(Vendor);
+        LibraryInventory.CreateItem(Item);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, Vendor."No.");
+        LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", 3);
+        PurchaseLine."Prod. Order No." := 'SUBTST-PO';
+        if SubcOrder then
+            PurchaseLine."Subc. Purchase Line Type" := PurchaseLine."Subc. Purchase Line Type"::LastOperation;
+        PurchaseLine.Modify();
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+    end;
+
+    local procedure OrderRequest(OrderNo: Code[20]): Text
+    begin
+        exit(StrSubstNo('{"purchaseOrderNo":"%1"}', OrderNo));
+    end;
+
+    local procedure AssertStagedPdf(Response: JsonObject)
+    var
+        BlobStaging: Codeunit "Blob Staging ori";
+        TempBlob: Codeunit "Temp Blob";
+        StagingId: Guid;
+        InStr: InStream;
+        Marker: Text;
+        Size: Integer;
+    begin
+        Assert.IsTrue(Evaluate(StagingId, ValueOf(Response, 'stagingId')), 'stagingId should be a GUID.');
+        Assert.IsTrue(BlobStaging.Exists(StagingId), 'The staging row should belong to the caller.');
+        Evaluate(Size, ValueOf(Response, 'sizeBytes'));
+        Assert.IsTrue(BlobStaging.Take(StagingId, TempBlob), 'The staging row should be readable.');
+        Assert.AreEqual(Size, TempBlob.Length(), 'sizeBytes should match the staged content.');
+        TempBlob.CreateInStream(InStr);
+        InStr.ReadText(Marker, 4);
+        Assert.AreEqual('%PDF', Marker, 'The staged content should be a PDF.');
+    end;
+
+    local procedure AssertRefused(ResponseText: Text; ErrorCode: Text)
+    begin
+        Assert.IsTrue(ResponseText.Contains('"status":"Error"'), 'Expected an error response: ' + ResponseText);
+        Assert.IsTrue(ResponseText.Contains(ErrorCode), StrSubstNo('Expected %1: %2', ErrorCode, ResponseText));
+        Assert.IsFalse(ResponseText.Contains('stagingId'), 'A refusal must not stage a file: ' + ResponseText);
+    end;
+
+    local procedure RunJson(RequestText: Text) Response: JsonObject
+    var
+        ResponseText: Text;
+    begin
+        ResponseText := RunText(RequestText);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
+    end;
+
+    local procedure RunText(RequestText: Text) ResponseText: Text
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseContentType: Text[100];
+    begin
+        RequestContent.AddText(RequestText);
+        Dispatcher.Execute(Enum::"Message Type ori"::"Subcontracting.DispatchList.Get", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, ResponseContent, ResponseContentType, false);
+        ResponseContent.GetSubText(ResponseText, 1, 8192);
+        LastResponseText := ResponseText;
+    end;
+
+    local procedure ValueOf(Response: JsonObject; KeyName: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        if Response.Get(KeyName, Token) then
+            if Token.IsValue() then
+                exit(Token.AsValue().AsText());
+    end;
+}
