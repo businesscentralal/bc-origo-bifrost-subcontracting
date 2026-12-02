@@ -2,6 +2,8 @@
 
 ## [28.0.0.0] - Unreleased
 
+- Subcontracting.Setup.Configure is version-adaptive: page 20505 is addressed by ID only; on 28.5 (no wizard) it returns assistedSetupCompleted false plus an AssistedSetupNotAvailable warning (severity low) and still saves template and batch.
+- Added message type Subcontracting.Setup.Configure (enum extension 10036920, codeunit 10036921) with acceptance tests 97334 and 97335 and test permission set 97332. It saves the subcontracting worksheet template and batch on Manufacturing Setup and completes the Subcontracting Setup Wizard (issue #17).
 - Minimum Business Central version is 28.5 (application 28.5.0.0), because Microsoft's Subcontracting app first ships in 28.5; documented in the README (issue #29). No AL object IDs changed.
 - Added `Subcontracting.WIPLedger.Reopen` (#16), using the native Finished-to-Released production order operation and WIP subscriber. Added objects 10036960–10036963 and test objects 97360–97363.
 - Added `Subcontracting.SubcontractorPrice.Apply` (#9): enum extension 10036910 and implementation codeunit 10036911; full-role execution only, atomic price application, strict request validation and bilingual runtime help. Tests: codeunits 97330 and 97331.

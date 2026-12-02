@@ -12,6 +12,7 @@ permissionset 10036888 "BIFROST Subc ori"
     Permissions =
         tabledata "Subc. Carry Gate ori" = RIMD,
         codeunit "Sub Registration ori" = X,
+        codeunit "Sub Setup Impl ori" = X,
         codeunit "Sub WIP Adj Impl ori" = X,
         codeunit "Sub Wksh Calc Impl ori" = X,
         codeunit "Sub WIP Reopen Impl ori" = X,

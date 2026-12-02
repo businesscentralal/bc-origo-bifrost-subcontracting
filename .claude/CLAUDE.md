@@ -38,6 +38,11 @@ Tests: 97300-97399
 | 10036906 | Sub Disp List Impl ori (codeunit) | Report Subc. Dispatching List to Foundation staging |
 | 10036907 | Sub Disp List Guard ori (codeunit, manual subscribers) | Keeps the report read-only (no printed counter, archive, interaction log or commit) |
 | 97320 | Sub Disp List Tst ori (test codeunit) | Dispatch list acceptance tests |
+| 10036920 | Sub Setup Msg ori (enum extension) | Subcontracting.Setup.Configure |
+| 10036921 | Sub Setup Impl ori (codeunit) | Wizard finish: Manufacturing Setup and assisted setup |
+| 97334 | Sub Setup Tst ori (test codeunit) | Setup configuration acceptance tests |
+| 97335 | Sub Setup Run ori (test codeunit) | Dispatcher runner for refusals |
+| 97332 | Subc Tst Run ori (test permission set) | Execute the dispatcher runner under a lowered permission set |
 | 10036899 | Sub WIP Adj Msg ori (enum extension) | Subcontracting.WIPLedger.Adjust |
 | 10036900 | Sub WIP Adj Impl ori (codeunit) | Mirrors page Subc. WIP Adjustment CreateAdjustmentEntries |
 | 97316 | Sub WIP Adj Tst ori (test codeunit) | WIP adjustment tests incl. TestPage 20561 parity |
@@ -56,6 +61,7 @@ Issue #3 adds Subcontracting.Worksheet.Calculate on top of the scaffold. It does
 10036895-10036896 and 97312-97313 remain reserved by the transfer-order candidate.
 Issue #4 adds Subcontracting.Worksheet.CarryOut on the scaffold. It does not add the other message types. Pull request #25 (10036897-10036898, 97314-97315) is on main.
 Issue #10 uses 10036905-10036907 and 97320 for Subcontracting.DispatchList.Get.
+Issue #3 adds Subcontracting.Worksheet.Calculate, issue #4 adds Subcontracting.Worksheet.CarryOut and issue #17 adds Subcontracting.Setup.Configure on top of the scaffold. They do not take those reserved IDs.
 
 ## Microsoft source
 Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 28.5.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting

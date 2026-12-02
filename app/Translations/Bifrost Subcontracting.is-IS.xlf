@@ -3,6 +3,150 @@
   <file datatype="xml" source-language="en-US" target-language="is-IS" original="Bifrost Subcontracting">
     <body>
       <group id="body">
+        <trans-unit id="Codeunit 1304386825 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+          <source>At most %1 characters</source>
+          <target>Mest %1 stafir</target>
+          <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType AtMostTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 2807648679" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Requisition worksheet batch %1 was not found on template %2.</source>
+          <target>Beiðnihópur %1 fannst ekki á sniðmáti %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = batch name, %2 = template name||is-IS=Beiðnihópur %1 fannst ekki á sniðmáti %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType BatchMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saves the subcontracting worksheet template and batch on Manufacturing Setup and completes the Subcontracting assisted setup.</source>
+          <target>Vistar sniðmát og hóp undirverktakavinnublaðs á framleiðsluuppsetningu og lýkur aðstoðaðri uppsetningu undirverktaka.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vistar sniðmát og hóp undirverktakavinnublaðs á framleiðsluuppsetningu og lýkur aðstoðaðri uppsetningu undirverktaka.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 3769622284" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be true or false.</source>
+          <target>%1 verður að vera true eða false.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera true eða false.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType InvalidBooleanErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1169008257" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be Standard or Prod. Order Component.</source>
+          <target>%1 verður að vera Standard eða Prod. Order Component.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera Standard eða Prod. Order Component.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType InvalidCostErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 112759830" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a date formula such as 2D.</source>
+          <target>%1 verður að vera dagsetningarformúla eins og 2D.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera dagsetningarformúla eins og 2D.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType InvalidFormulaErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1481045427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be Purchase, Company or Manufacturing.</source>
+          <target>%1 verður að vera Purchase, Company eða Manufacturing.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera Purchase, Company eða Manufacturing.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType InvalidLocationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide %1.</source>
+          <target>Tilgreindu %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType MissingKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 3827638787" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send true or false.</source>
+          <target>Sendu true eða false.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu true eða false.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepBooleanTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 4016028618" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send Standard or Prod. Order Component.</source>
+          <target>Sendu Standard eða Prod. Order Component.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu Standard eða Prod. Order Component.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepCostTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 481641965" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send a date formula such as 2D.</source>
+          <target>Sendu dagsetningarformúlu eins og 2D.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu dagsetningarformúlu eins og 2D.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepFormulaTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1611261884" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send Purchase, Company or Manufacturing.</source>
+          <target>Sendu Purchase, Company eða Manufacturing.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu Purchase, Company eða Manufacturing.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepLocationTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign a permission set that can modify Manufacturing Setup, in addition to BIFROST Subc ori.</source>
+          <target>Biddu stjórnanda um að úthluta heimildasamstæðu sem getur breytt framleiðsluuppsetningu, til viðbótar við BIFROST Subc ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem getur breytt framleiðsluuppsetningu, til viðbótar við BIFROST Subc ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepPermissionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the key in data and call again.</source>
+          <target>Sendu lykilinn í data og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepProvideTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 3093595351" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the name of a subcontracting worksheet template and its batch.</source>
+          <target>Sendu nafn undirverktakasniðmáts og hóps þess.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepTemplateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User %1 does not have permission to change Manufacturing Setup, so subcontracting cannot be configured.</source>
+          <target>Notandinn %1 hefur ekki heimild til að breyta framleiðsluuppsetningu, því er ekki hægt að stilla undirverktaka.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að breyta framleiðsluuppsetningu, því er ekki hægt að stilla undirverktaka.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NoPermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Worksheet template %1 is not a subcontracting worksheet.</source>
+          <target>Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NotSubcontractingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
+          <source>write permission on Manufacturing Setup</source>
+          <target>skrifheimild á framleiðsluuppsetningu</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=skrifheimild á framleiðsluuppsetningu</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType PermissionExpectedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 950344170" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing Setup was not found for this company.</source>
+          <target>Framleiðsluuppsetning fannst ekki fyrir þetta fyrirtæki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðsluuppsetning fannst ekki fyrir þetta fyrirtæki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType SetupMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1296320867" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Requisition worksheet template %1 was not found.</source>
+          <target>Beiðnisniðmát %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Beiðnisniðmát %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType TemplateMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is longer than the %2 characters Business Central allows.</source>
+          <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType TooLongErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key %1.</source>
+          <target>Óþekktur beiðnilykill %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType UnknownKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontracting, setup, assisted setup, worksheet template, manufacturing setup, guided experience</source>
+          <target>undirverktaka, uppsetning, aðstoðuð uppsetning, vinnublaðssniðmát, framleiðsluuppsetning, leiðsögn</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, uppsetning, aðstoðuð uppsetning, vinnublaðssniðmát, framleiðsluuppsetning, leiðsögn</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saves the subcontracting company defaults and marks the Subcontracting Setup Wizard complete. A repeated call with the same values changes nothing further.</source>
+          <target>Vistar sjálfgildi undirverktaka fyrir fyrirtækið og merkir uppsetningarhjálp undirverktaka lokna. Endurtekið kall með sömu gildum breytir engu frekar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vistar sjálfgildi undirverktaka fyrir fyrirtækið og merkir uppsetningarhjálp undirverktaka lokna. Endurtekið kall með sömu gildum breytir engu frekar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
+        </trans-unit>
 <trans-unit id="Table 3970685184 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Subcontracting WIP write permission</source>
           <target state="translated">Skrifheimild verks í vinnslu hjá undirverktaka</target>
