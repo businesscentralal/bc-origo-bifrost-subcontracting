@@ -22,6 +22,10 @@ Tests: 97300-97399
 | 10036891 | BIFROST SC Full ori (permission set) | Full scaffold role |
 | 10036892 | BIFROST SC Read ori (permission set) | Read scaffold role |
 | 97302 | Sub Scaffold Tests ori (test codeunit) | Event-path and restricted-role smoke tests |
+| 10036905 | Sub Disp List Msg ori (enum extension, value 10036906) | Subcontracting.DispatchList.Get (#10) |
+| 10036906 | Sub Disp List Impl ori (codeunit) | Report Subc. Dispatching List to Foundation staging |
+| 10036907 | Sub Disp List Guard ori (codeunit, manual subscribers) | Keeps the report read-only (no printed counter, archive, interaction log or commit) |
+| 97320 | Sub Disp List Tst ori (test codeunit) | Dispatch list acceptance tests |
 | 10036920 | Sub Setup Msg ori (enum extension) | Subcontracting.Setup.Configure |
 | 10036921 | Sub Setup Impl ori (codeunit) | Wizard finish: Manufacturing Setup and assisted setup |
 | 97330 | Sub Setup Tst ori (test codeunit) | Setup configuration acceptance tests |
@@ -41,7 +45,10 @@ Tests: 97300-97399
 | 97315 | Sub Wksh Carry Run ori (codeunit) | Isolated carry-out dispatcher run |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
+Issue #3 adds Subcontracting.Worksheet.Calculate on top of the scaffold. It does not take the reserved IDs. Pull request #23 (10036893-10036894, 97310-97311) is on main.
 10036895-10036896 and 97312-97313 remain reserved by the transfer-order candidate.
+Issue #4 adds Subcontracting.Worksheet.CarryOut on the scaffold. It does not add the other message types. Pull request #25 (10036897-10036898, 97314-97315) is on main.
+Issue #10 uses 10036905-10036907 and 97320 for Subcontracting.DispatchList.Get.
 Issue #3 adds Subcontracting.Worksheet.Calculate, issue #4 adds Subcontracting.Worksheet.CarryOut and issue #17 adds Subcontracting.Setup.Configure on top of the scaffold. They do not take those reserved IDs.
 
 ## Microsoft source
