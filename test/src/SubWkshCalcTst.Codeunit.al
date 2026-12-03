@@ -43,7 +43,7 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Initialize();
         CreateScenario(ProductionOrder, Vendor, 7);
         // [WHEN] The worksheet is calculated for that batch.
-        ResponseText := RunText(BatchRequest());
+        ResponseText := RunText(ScenarioRequest(ProductionOrder));
         // [THEN] The standard report leaves a requisition line for the production order.
         Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
         Assert.AreEqual('Success', StatusOf(Response), 'The request should succeed: ' + ResponseText);
@@ -185,6 +185,20 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected an error response: ' + Runner.GetResponse());
         Assert.IsTrue(Runner.GetResponse().Contains('PermissionDenied'), 'The refusal code should be PermissionDenied: ' + Runner.GetResponse());
         Assert.AreEqual(LinesBefore, RequisitionLine.Count(), 'A permission refusal must not change the batch.');
+    end;
+
+    local procedure ScenarioRequest(ProductionOrder: Record "Production Order") RequestText: Text
+    var
+        Routing: Record "Prod. Order Routing Line";
+        Request: JsonObject;
+    begin
+        Routing.SetRange(Status, ProductionOrder.Status);
+        Routing.SetRange("Prod. Order No.", ProductionOrder."No.");
+        Routing.FindFirst();
+        Request.Add('worksheetTemplateName', TemplateName);
+        Request.Add('journalBatchName', BatchName);
+        Request.Add('workCenterNo', Routing."Work Center No.");
+        Request.WriteTo(RequestText);
     end;
 
     local procedure BatchRequest(): Text

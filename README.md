@@ -11,7 +11,7 @@ Bifröst message types, so an agent can operate it end to end. It is built on th
 
 **Microsoft source:** <https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting>
 
-**Scope:** Foundation registration, permission roles, `Subcontracting.SubcontractorPrice.Apply`, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.Setup.Configure`, `Subcontracting.WIPLedger.Reopen` and `Subcontracting.DispatchList.Get`.
+**Scope:** `Subcontracting.Worksheet.ShowCard`, Foundation registration, permission roles, `Subcontracting.SubcontractorPrice.Apply`, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.Setup.Configure`, `Subcontracting.WIPLedger.Reopen` and `Subcontracting.DispatchList.Get`.
 
 | Message type | Effect | What it does |
 | --- | --- | --- |
@@ -131,3 +131,13 @@ Foundation's Bifröst Setup page lists the installed app through its application
 The app has no setup page and grants no Microsoft table data. The full role grants execution of price application. `Subcontracting.DispatchList.Get`, `Subcontracting.Worksheet.Calculate` and `Subcontracting.Worksheet.CarryOut` execute through permission set BIFROST Subc ori, which Foundation Full includes; `Subcontracting.Worksheet.CarryOut` calls the standard carry-out report. Licence administrators can discover the app without that set. `Subcontracting.Setup.Configure` saves the worksheet template and batch on Manufacturing Setup and completes the Subcontracting Setup Wizard when it exists.
 
 Help: [English](https://docs.bifrost.origo.is/en-us/subcontracting/) · [Íslenska](https://docs.bifrost.origo.is/is-is/subcontracting/).
+
+## Subcontracting.Worksheet.ShowCard
+
+```json
+{"type":"Subcontracting.Worksheet.ShowCard","data":{"worksheetTemplateName":"SUBCON","journalBatchName":"DEFAULT","lineNo":10000,"include":["item","workCenter","routingLine"]}}
+```
+
+Use `systemId` alone instead of the template/batch/line selector. The response always contains `line`; `include` defaults to all three related sections. Unrequested sections are absent. A requested section without a related record is null. Restricted Item or Work Center reads null only that section with a warning. Restricted inventory calculation omits `item.inventory` with `FieldReadRestricted` rather than returning zero.
+
+A missing selector returns `MissingParameter`; conflicting or invalid selectors and non-subcontracting templates return `InvalidParameter`; an unknown line returns `RecordNotFound`; missing Requisition Line read permission returns `PermissionDenied`. Every refusal includes `nextStep`. No business record is written or page opened. The canonical field-level contract is available in `Help.Implementation.Get` / Bifröst Message Types help in 1033 and 1039. Foundation Read and Full include execution; Microsoft business-data read permissions must be assigned separately.

@@ -15,6 +15,11 @@ Tests: 97300-97399
 
 | ID | Object | Purpose |
 | --- | --- | --- |
+| 10036925 | Sub Show Card Msg ori (enum extension) | Worksheet.ShowCard (#5), value 10036926 |
+| 10036926 | Sub Show Card Impl ori (codeunit) | Read-only worksheet cards and contract |
+| 97340–97342 | ShowCard tests, runner, Modify observer | Issue #5 acceptance |
+| 97344 | Sub Show Card Fixture ori (table) | Bounded MCP demo seed/cleanup |
+| 97345–97349 | ShowCard test permission sets | Partial-read acceptance and fixture coverage |
 | 10036887 | Sub Registration ori (codeunit) | Foundation registration |
 | 10036888 | BIFROST Subc ori (permission set) | Base execute rights |
 | 10036889 | BIFROST SubcFull ori (permission set extension) | Foundation full role |

@@ -9,7 +9,8 @@ permissionset 10036891 "BIFROST SC Full ori"
     Assignable = true;
     Access = Public;
 
-    Permissions = codeunit "Sub Price Apply Impl ori" = X,
+    Permissions = codeunit "Sub Show Card Impl ori" = X,
+        codeunit "Sub Price Apply Impl ori" = X,
                   tabledata "Sub WIP Write Gate ori" = IMD;
 
     IncludedPermissionSets = "BIFROST Subc ori";
