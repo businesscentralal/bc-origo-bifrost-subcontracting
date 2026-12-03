@@ -87,7 +87,7 @@ Repository: bc-origo-bifrost-subcontracting
 Default branch: main
 
 ## Dependencies
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.5.590, same floor as Bifrost Subscription Billing)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.19.0, the release floor of the feature apps)
 - Subcontracting (Microsoft, 28.5.0.0; application floor 28.5.0.0)
 
 ## Naming Rules
