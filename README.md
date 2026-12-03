@@ -11,11 +11,12 @@ Bifröst message types, so an agent can operate it end to end. It is built on th
 
 **Microsoft source:** <https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting>
 
-**Scope:** Foundation registration, permission roles, `Subcontracting.SubcontractorPrice.Apply`, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.Setup.Configure`, `Subcontracting.WIPLedger.Reopen` and `Subcontracting.DispatchList.Get`.
+**Scope:** Foundation registration, permission roles, `Subcontracting.SubcontractorPrice.Apply`, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.Setup.Configure`, `Subcontracting.WIPLedger.Reopen`, `Subcontracting.Worksheet.ShowCard` and `Subcontracting.DispatchList.Get`.
 
 | Message type | Effect | What it does |
 | --- | --- | --- |
 | `Subcontracting.DispatchList.Get` | read (one staging row) | Returns the subcontractor dispatch list of one subcontracting purchase order as a PDF in Bifröst staging. Nothing is archived, logged or printed. |
+| `Subcontracting.Worksheet.ShowCard` | read | Returns the item, work center and production routing line behind one subcontracting worksheet line in one read. Nothing changes and no page opens. Without Item, Work Center or routing line read, only that section is null with a warning. |
 
 ### Reopen WIP
 
@@ -123,7 +124,7 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 
 | Role | Scope |
 | --- | --- |
-| BIFROST Subc ori | Execute registration, Subcontracting.DispatchList.Get, Subcontracting.Worksheet.Calculate and Subcontracting.Worksheet.CarryOut |
+| BIFROST Subc ori | Execute registration, Subcontracting.DispatchList.Get, Subcontracting.Worksheet.Calculate, Subcontracting.Worksheet.CarryOut and Subcontracting.Worksheet.ShowCard |
 | BIFROST SC Full ori | Includes the base set; included by Foundation Full |
 | BIFROST SC Read ori | Metadata discovery only; included by Foundation Read |
 
