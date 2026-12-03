@@ -271,6 +271,26 @@ codeunit 97340 "Sub Wksh Card Tst ori"
         Assert.AreEqual(WorkCenterVersion, WorkCenter.SystemRowVersion, 'The work center must not be modified.');
     end;
 
+    /// <summary>AC5: the help of the type builds through the dispatcher, including the related and workflow chapters.</summary>
+    [Test]
+    procedure ShowCard_Help_Builds()
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseContentType: Text[100];
+        ResponseText: Text;
+    begin
+        // [WHEN] The help of Subcontracting.Worksheet.ShowCard is requested.
+        Initialize();
+        RequestContent.AddText('{}');
+        Dispatcher.Execute(Enum::"Message Type ori"::"Help.Implementation.Get", Enum::"Message Version ori"::"1.0", 'Subcontracting.Worksheet.ShowCard', 'test', 'text/json', RequestContent, ResponseContent, ResponseContentType, false);
+        ResponseContent.GetSubText(ResponseText, 1, ResponseContent.Length());
+        // [THEN] The help is returned without an error and names the related worksheet types.
+        Assert.IsFalse(ResponseText.Contains('"status":"Error"'), ResponseText);
+        Assert.IsTrue(ResponseText.Contains('Subcontracting.Worksheet.CarryOut'), 'The related chapter names CarryOut: ' + CopyStr(ResponseText, 1, 500));
+    end;
+
     local procedure AssertAllSections(Response: JsonObject; RequisitionLine: Record "Requisition Line"; Vendor: Record Vendor)
     var
         WorkCenter: Record "Work Center";

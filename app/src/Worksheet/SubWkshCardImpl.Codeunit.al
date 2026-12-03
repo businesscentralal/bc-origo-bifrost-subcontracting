@@ -191,8 +191,8 @@ codeunit 10036931 "Sub Wksh Card Impl ori" implements "Msg Interface ori", "Msg 
     /// <returns>True.</returns>
     procedure GetRelated(var Related: JsonArray): Boolean
     begin
-        Related.Add('Subcontracting.Worksheet.Calculate');
-        Related.Add('Subcontracting.Worksheet.CarryOut');
+        Related.Add(ContractMgt.RelatedEntry('Subcontracting.Worksheet.Calculate', 'Use it to fill the subcontracting worksheet before you read a line.'));
+        Related.Add(ContractMgt.RelatedEntry('Subcontracting.Worksheet.CarryOut', 'Use it to create the subcontracting purchase orders from accepted lines.'));
         exit(true);
     end;
 
