@@ -405,10 +405,10 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
 
     local procedure WriteResponse(var Argument: Record "Message Argument ori"; ManufacturingSetup: Record "Manufacturing Setup")
     var
+        GuidedExperienceMgt: Codeunit "Guided Experience";
         ResponseJson: JsonObject;
         Warnings: JsonArray;
         Warning: JsonObject;
-        GuidedExperienceMgt: Codeunit "Guided Experience";
     begin
         ManufacturingSetup.SetLoadFields("Subcontracting Template Name", "Subcontracting Batch Name", "Create Prod. Order Info Line", "Component Direct Unit Cost", "Subc. Comp. Transfer Lead Time", "Subc. Default Comp. Location");
         ManufacturingSetup.Get();
