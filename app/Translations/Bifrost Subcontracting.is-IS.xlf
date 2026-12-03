@@ -999,6 +999,222 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Skiptir út línum eins hóps á undirverktakavinnublaði fyrir tillögur úr útgefnum ytri leiðarlínum. Hópurinn er tæmdur fyrst.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
+          <source>At most %1 characters</source>
+          <target>Mest %1 stafir</target>
+          <note from="Developer" annotates="general" priority="2">%1 = max length||is-IS=Mest %1 stafir</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType AtMostTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Returns the item, work center and routing line card data behind one subcontracting worksheet line.</source>
+          <target>Skilar upplýsingum af spjaldi vöru, vinnustöðvar og leiðarlínu fyrir eina línu undirverktakavinnublaðs.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skilar upplýsingum af spjaldi vöru, vinnustöðvar og leiðarlínu fyrir eina línu undirverktakavinnublaðs.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3601010436" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A GUID</source>
+          <target>GUID</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=GUID</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectGuidTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 1036606011" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A positive whole number</source>
+          <target>Jákvæð heiltala</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Jákvæð heiltala</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectIntegerTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 1896031460" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One of the keys systemId, worksheetTemplateName, journalBatchName, lineNo or include</source>
+          <target>Einn af lyklunum systemId, worksheetTemplateName, journalBatchName, lineNo eða include</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Einn af lyklunum systemId, worksheetTemplateName, journalBatchName, lineNo eða include</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectKnownKeysTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3333144851" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An existing worksheet line</source>
+          <target>Vinnublaðslína sem er til</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vinnublaðslína sem er til</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 1157116839" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A non-empty string</source>
+          <target>Strengur sem er ekki tómur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur sem er ekki tómur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectNonEmptyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 1827374423" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A list of item, workCenter, routingLine</source>
+          <target>Listi af item, workCenter, routingLine</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Listi af item, workCenter, routingLine</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectSectionsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3725030662" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One line selector</source>
+          <target>Eitt línuval</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Eitt línuval</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectSelectorTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3169085590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A string</source>
+          <target>Strengur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectStringTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 2364161292" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A line of a subcontracting worksheet template</source>
+          <target>Lína í undirverktakasniðmáti</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lína í undirverktakasniðmáti</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType ExpectSubcTemplateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3585598601" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot read item ledger entries, so item.inventory is left out.</source>
+          <target>Þú hefur ekki lesheimild á birgðafærslur, svo item.inventory er sleppt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þú hefur ekki lesheimild á birgðafærslur, svo item.inventory er sleppt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType InventoryRestrictedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 2490822881" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The worksheet line %1 was not found.</source>
+          <target>Vinnublaðslínan %1 fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = line selector||is-IS=Vinnublaðslínan %1 fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType LineMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide %1.</source>
+          <target>Tilgreindu %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType MissingKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 4199209307" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send include as a list of item, workCenter and routingLine, or leave it out.</source>
+          <target>Sendu include sem lista af item, workCenter og routingLine, eða slepptu því.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu include sem lista af item, workCenter og routingLine, eða slepptu því.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepIncludeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 4207188125" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.</source>
+          <target>Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign a permission set that reads requisition worksheet lines in addition to BIFROST Subc ori.</source>
+          <target>Biddu stjórnanda um að úthluta heimildasamstæðu sem les línur beiðnivinnublaðs til viðbótar við BIFROST Subc ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem les línur beiðnivinnublaðs til viðbótar við BIFROST Subc ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepPermissionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the key in data and call again.</source>
+          <target>Sendu lykilinn í data og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepProvideTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3674579736" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator for read permission on that table, or leave the section out of include.</source>
+          <target>Biddu stjórnanda um lesheimild á töflunni, eða slepptu hlutanum úr include.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um lesheimild á töflunni, eða slepptu hlutanum úr include.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepSectionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 17772220" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send systemId alone, or worksheetTemplateName, journalBatchName and lineNo together.</source>
+          <target>Sendu systemId eitt sér, eða worksheetTemplateName, journalBatchName og lineNo saman.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu systemId eitt sér, eða worksheetTemplateName, journalBatchName og lineNo saman.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepSelectorTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3093595351" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send a line from a subcontracting worksheet. Subcontracting.Setup.Configure names the subcontracting template and batch.</source>
+          <target>Sendu línu úr undirverktakavinnublaði. Subcontracting.Setup.Configure tilgreinir undirverktakasniðmát og hóp.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu línu úr undirverktakavinnublaði. Subcontracting.Setup.Configure tilgreinir undirverktakasniðmát og hóp.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepTemplateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User %1 does not have permission to read requisition worksheet lines.</source>
+          <target>Notandinn %1 hefur ekki heimild til að lesa línur beiðnivinnublaðs.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = User ID||is-IS=Notandinn %1 hefur ekki heimild til að lesa línur beiðnivinnublaðs.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NoPermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 515982003" size-unit="char" translate="yes" xml:space="preserve">
+          <source>include must be a list of section names.</source>
+          <target>include verður að vera listi af heitum hluta.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=include verður að vera listi af heitum hluta.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NotArrayErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3326075497" size-unit="char" translate="yes" xml:space="preserve">
+          <source>systemId %1 is not a valid GUID.</source>
+          <target>systemId %1 er ekki gilt GUID.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = received value||is-IS=systemId %1 er ekki gilt GUID.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NotGuidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 2987230146" size-unit="char" translate="yes" xml:space="preserve">
+          <source>lineNo must be a positive whole number.</source>
+          <target>lineNo verður að vera jákvæð heiltala.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=lineNo verður að vera jákvæð heiltala.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NotIntegerErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 366722218" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Worksheet template %1 is not a subcontracting worksheet template.</source>
+          <target>Vinnublaðssniðmát %1 er ekki undirverktakasniðmát.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakasniðmát.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NotSubcontractingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a text value.</source>
+          <target>%1 verður að vera textagildi.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera textagildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NotTextErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
+          <source>read permission on requisition worksheet lines</source>
+          <target>lesheimild á línur beiðnivinnublaðs</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=lesheimild á línur beiðnivinnublaðs</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType PermissionExpectedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3869007216" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot read %1, so the %2 section is null.</source>
+          <target>Þú hefur ekki lesheimild á %1, svo hlutinn %2 er null.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = table caption, %2 = section name||is-IS=Þú hefur ekki lesheimild á %1, svo hlutinn %2 er null.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType SectionRestrictedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3085502043" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send either systemId or worksheetTemplateName, journalBatchName and lineNo, not both.</source>
+          <target>Sendu annaðhvort systemId eða worksheetTemplateName, journalBatchName og lineNo, ekki hvort tveggja.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu annaðhvort systemId eða worksheetTemplateName, journalBatchName og lineNo, ekki hvort tveggja.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType SelectorBothErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3402304312" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provide either systemId or worksheetTemplateName, journalBatchName and lineNo.</source>
+          <target>Tilgreindu annaðhvort systemId eða worksheetTemplateName, journalBatchName og lineNo.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreindu annaðhvort systemId eða worksheetTemplateName, journalBatchName og lineNo.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType SelectorMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 3255873965" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is longer than the %2 characters Business Central allows.</source>
+          <target>%1 er lengra en þeir %2 stafir sem Business Central leyfir.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType TooLongErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 2912406318" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown request key %1.</source>
+          <target>Óþekktur beiðnilykill %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType UnknownKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 690333480" size-unit="char" translate="yes" xml:space="preserve">
+          <source>include contains the unknown section %1.</source>
+          <target>include inniheldur óþekkta hlutann %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = section name||is-IS=include inniheldur óþekkta hlutann %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType UnknownSectionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>subcontracting, worksheet, card, item, work center, routing line, show card</source>
+          <target>undirverktaka, vinnublað, spjald, vara, vinnustöð, leiðarlína, sýna spjald</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=undirverktaka, vinnublað, spjald, vara, vinnustöð, leiðarlína, sýna spjald</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Selects one subcontracting worksheet line by systemId, or by template, batch and line number, and returns the line with its item, work center and production routing line.</source>
+          <target>Velur eina línu undirverktakavinnublaðs eftir systemId, eða eftir sniðmáti, hópi og línunúmeri, og skilar línunni ásamt vöru, vinnustöð og framleiðsluleiðarlínu hennar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Velur eina línu undirverktakavinnublaðs eftir systemId, eða eftir sniðmáti, hópi og línunúmeri, og skilar línunni ásamt vöru, vinnustöð og framleiðsluleiðarlínu hennar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
           <source>At most %1 characters</source>
           <target>Mest %1 stafir</target>

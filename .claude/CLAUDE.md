@@ -60,6 +60,10 @@ Tests: 97300-97399
 | 10036898 | Sub Wksh Carry Msg ori (enum extension) | Message type registration for CarryOut |
 | 97314 | Sub Wksh Carry Tst ori (test codeunit) | Carry-out acceptance tests |
 | 97315 | Sub Wksh Carry Run ori (codeunit) | Isolated carry-out dispatcher run |
+| 10036930 | Sub Wksh Card Msg ori (enum extension, value 10036931) | Subcontracting.Worksheet.ShowCard (#5) |
+| 10036931 | Sub Wksh Card Impl ori (codeunit) | Worksheet line card data (item, work center, routing line) |
+| 97340 | Sub Wksh Card Tst ori (test codeunit) | ShowCard acceptance tests |
+| 97341 | Sub Card Tst ori (test permission set) | Lowered reads without Item for the AC4 warning test |
 
 10036885-10036886 and 97300-97301 remain reserved by the separate purchase-order candidate PR #20.
 Issue #3 adds Subcontracting.Worksheet.Calculate on top of the scaffold. It does not take the reserved IDs. Pull request #23 (10036893-10036894, 97310-97311) is on main.
