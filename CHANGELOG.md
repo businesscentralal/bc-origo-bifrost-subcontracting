@@ -1,6 +1,8 @@
 # Changelog
 
-## [28.0.0.0] - Unreleased
+## [29.0.0.0] - Unreleased
+
+- Retargeted the first release to Business Central 29 and runtime 18.0 (Gunnar's decision 05.12.2026, issue #39): app and test app version 29.0.0.0, platform and application 29.0.0.0, Microsoft Subcontracting dependency 29.0.0.0. Foundation floor stays 28.0.19.0. No AL object or ID changes.
 
 - Release preparation for 28.0.0: Bifrost Foundation minimum raised from 28.0.5.590 to 28.0.19.0 (app and test app), the floor the other feature apps use; Runtime Package workflow and packager added as byte-identical copies of core main (one runtime package per BC major, bc28 on 28.5 and bc29). No AL change.
 - Added read message type `Subcontracting.Worksheet.ShowCard` (issue #5): enum extension 10036930 (value 10036931) and codeunit 10036931. It returns the worksheet line with its item, work center and released production routing line (the data behind codeunit Req. Wksh.-Show Card), with an `include` filter. It is granted by BIFROST Subc ori and BIFROST SC Read ori. Refusals: MissingParameter, InvalidParameter (both selectors, unknown section, non-subcontracting template), RecordNotFound and PermissionDenied (no Requisition Line read). Without Item, Work Center or routing line read, only that section is null with a warning. Tests: codeunit 97340 (13 tests, incl. help build) and test permission set 97341. is-IS translations regenerated. AA0021 variable order fixed in codeunit 10036921 (no behaviour change).

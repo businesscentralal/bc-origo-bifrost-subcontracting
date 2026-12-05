@@ -68,7 +68,7 @@ Issue #10 uses 10036905-10036907 and 97320 for Subcontracting.DispatchList.Get.
 Issue #3 adds Subcontracting.Worksheet.Calculate, issue #4 adds Subcontracting.Worksheet.CarryOut and issue #17 adds Subcontracting.Setup.Configure on top of the scaffold. They do not take those reserved IDs.
 
 ## Microsoft source
-Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 28.5.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting
+Wrapped Microsoft app: Subcontracting (`1f32a50d-0057-4b95-b5df-cc04d7e89470`, 29.0.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Subcontracting
 Read it there before designing message types.
 
 ## Setup Notifications
@@ -78,7 +78,7 @@ app's module id, its display name and its setup page id (`0` while the app has n
 `app/src/Common/SubRegistration.Codeunit.al` in Bifrost Subscription Billing.
 
 ## Target BC Version
-28.5 (application 28.5.0.0, platform 28.0.0.0, runtime 17.0)
+29 (application 29.0.0.0, platform 29.0.0.0, runtime 18.0)
 
 ## Source Control
 Platform: GitHub
@@ -88,7 +88,7 @@ Default branch: main
 
 ## Dependencies
 - Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.19.0, the release floor of the feature apps)
-- Subcontracting (Microsoft, 28.5.0.0; application floor 28.5.0.0)
+- Subcontracting (Microsoft, 29.0.0.0; application floor 29.0.0.0)
 
 ## Naming Rules
 - Every object carries the `ori` suffix (AppSource mandatory affix), max 30 characters.
