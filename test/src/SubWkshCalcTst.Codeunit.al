@@ -227,13 +227,29 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         LibraryPurchase.CreateVendor(Vendor);
         LibraryManufacturing.CreateWorkCenterWithCalendar(WorkCenter);
         WorkCenter."Subcontractor No." := Vendor."No.";
-        WorkCenter.Modify();
         LibraryInventory.CreateItem(Item);
+        // BC 29: the library work center carries no Gen. Prod. Posting Group; the calculation requires one.
+        if WorkCenter."Gen. Prod. Posting Group" = '' then
+            WorkCenter."Gen. Prod. Posting Group" := FindGenProdPostingGroup(Item."Gen. Prod. Posting Group");
+        WorkCenter.Modify();
         Item.Validate("Replenishment System", Item."Replenishment System"::"Prod. Order");
         Item.Modify();
         LibraryManufacturing.CreateRoutingforWorkCenter(RoutingHeader, Item, WorkCenter."No.");
         LibraryManufacturing.CreateAndRefreshProductionOrder(
             ProductionOrder, Enum::"Production Order Status"::Released, Enum::"Prod. Order Source Type"::Item, Item."No.", Quantity);
+    end;
+
+    local procedure FindGenProdPostingGroup(PreferredCode: Code[20]): Code[20]
+    var
+        GenProdPostingGroupRef: RecordRef;
+        CodeFieldRef: FieldRef;
+    begin
+        if PreferredCode <> '' then
+            exit(PreferredCode);
+        GenProdPostingGroupRef.Open(251); // Gen. Product Posting Group
+        GenProdPostingGroupRef.FindFirst();
+        CodeFieldRef := GenProdPostingGroupRef.Field(1);
+        exit(CopyStr(Format(CodeFieldRef.Value()), 1, 20));
     end;
 
     local procedure RunText(RequestText: Text) ResponseText: Text
