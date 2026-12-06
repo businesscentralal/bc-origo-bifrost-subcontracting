@@ -1,7 +1,7 @@
 # Bifröst Subcontracting
 
 **App name:** Bifrost Subcontracting
-**Publisher:** Origo — **Version:** 28.0.0.0 — **Target:** Cloud (BC 28.5, runtime 17.0)
+**Publisher:** Origo — **Version:** 29.0.0.0 — **Target:** Cloud (BC 29, runtime 18.0)
 **App ID:** `a1a7e927-8beb-4ab5-b2c3-68d0f339e43b` — **Test app ID:** `81cc895f-e3a4-4ef2-93e4-1ef8da227d59`
 **Object ID range:** 10036885–10036984 (tests 97300–97399) — **Namespace:** `Origo.Bifrost.Subcontracting`
 
@@ -29,7 +29,7 @@ Requires BIFROST SC Full ori and standard manufacturing permissions. Read-only r
 Complete request, error, effect and workflow chapters are available through `Help.Implementation.Get`.
 Public EN/IS help pages are published with the first AppSource release.
 
-Microsoft first shipped Subcontracting in BC 28.5. Gunnar approved this app retaining the **28.5 minimum** on 26 November 2026 (issue #28).
+Microsoft first shipped Subcontracting in BC 28.5. Gunnar decided on 5 December 2026 that the first release targets **BC 29, runtime 18** (issue #39).
 
 ## Subcontracting.SubcontractorPrice.Apply
 
@@ -73,10 +73,9 @@ Related: `Manufacturing.ProductionOrder.Refresh` also applies subcontractor pric
 
 ## Minimum Business Central version
 
-Bifrost Subcontracting requires **Business Central 28.5 or later** (application `28.5.0.0`). It depends on
-Microsoft's **Subcontracting** app, which first ships in Business Central 28.5, so it cannot be installed on 28.0–28.4.
-This is a deliberate exception to the 28.0 application floor used by the other Bifröst apps (Gunnar's decision of
-26.11.2026, issue #28).
+Bifrost Subcontracting 29.0.0 requires **Business Central 29 or later** (application `29.0.0.0`, runtime 18.0). It depends on
+Microsoft's **Subcontracting** app (29.0.0.0), which must be installed. Gunnar's decision of 05.12.2026 (issue #39)
+replaced the earlier 28.5 minimum (issue #28) for the first release.
 
 ---
 
@@ -107,7 +106,7 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 | App | ID | Publisher | Version |
 | --- | --- | --- | --- |
 | Bifrost Foundation | `7505e808-6e52-4b96-a328-82573391297a` | Origo | 28.0.19.0 |
-| Subcontracting | `1f32a50d-0057-4b95-b5df-cc04d7e89470` | Microsoft | 28.5.0.0 |
+| Subcontracting | `1f32a50d-0057-4b95-b5df-cc04d7e89470` | Microsoft | 29.0.0.0 |
 
 ---
 
