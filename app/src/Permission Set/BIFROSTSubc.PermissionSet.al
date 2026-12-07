@@ -22,5 +22,6 @@ permissionset 10036888 "BIFROST Subc ori"
         codeunit "Sub Disp List Impl ori" = X,
         codeunit "Sub Disp List Guard ori" = X,
         codeunit "Sub Wksh Carry Impl ori" = X,
-        codeunit "Sub Wksh Card Impl ori" = X;
+        codeunit "Sub Wksh Card Impl ori" = X,
+        codeunit "Sub App Status ori" = X;
 }

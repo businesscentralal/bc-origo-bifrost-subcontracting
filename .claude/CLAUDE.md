@@ -25,6 +25,8 @@ Tests: 97300-97399
 | 10036961 | Sub WIP Reopen Impl ori (codeunit) | Native reopen and contract |
 | 10036962 | Sub WIP Reopen Events ori (codeunit) | Scoped document suppression |
 | 10036963 | Sub WIP Write Gate ori (table) | Feature write permission token |
+| 10036964 | Sub App Status ori (codeunit) | Help.Apps.Get OnGetAppStatus for this app |
+| 97342 | Sub App Status Tst ori (test codeunit) | Issue #41 Help.Apps.Get acceptance tests |
 | 97361 | Sub WIP Test Data ori (codeunit) | Shared own-data test fixture |
 | 97362 | Sub WIP MCP Fixture ori (table) | Bounded MCP fixture creation and cleanup |
 | 97363 | Sub WIP Test ori (permission set) | Test-only fixture object coverage |
@@ -87,7 +89,7 @@ Repository: bc-origo-bifrost-subcontracting
 Default branch: main
 
 ## Dependencies
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.19.0, the release floor of the feature apps)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.22.0, the release floor of the feature apps)
 - Subcontracting (Microsoft, 29.0.0.0; application floor 29.0.0.0)
 
 ## Naming Rules

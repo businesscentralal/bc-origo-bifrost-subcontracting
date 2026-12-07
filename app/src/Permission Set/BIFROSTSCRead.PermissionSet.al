@@ -12,5 +12,6 @@ permissionset 10036892 "BIFROST SC Read ori"
     Permissions = codeunit "Sub Registration ori" = X,
         codeunit "Sub Disp List Impl ori" = X,
         codeunit "Sub Disp List Guard ori" = X,
-        codeunit "Sub Wksh Card Impl ori" = X;
+        codeunit "Sub Wksh Card Impl ori" = X,
+        codeunit "Sub App Status ori" = X;
 }
