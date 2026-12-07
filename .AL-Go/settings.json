@@ -3,7 +3,10 @@
   "country": "w1",
   "artifact": "/sandbox/29.0.54011.59299/w1/latest",
   "alpaca": {
-    "startupScriptUrl": "c:\\run=https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/a50c628634317479b172e3b446ca61755930ef10/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v4.zip"
+    "startupScriptUrl": "c:\\run=https://raw.githubusercontent.com/businesscentralal/bc-origo-bifrost-subcontracting/a50c628634317479b172e3b446ca61755930ef10/tools/SubcontractingAlpacaStartup/bundle/alpaca-startup-v4.zip",
+    "enableCodeCopForTestApps": true,
+    "enableUICopForTestApps": true,
+    "enableAppSourceCopForTestApps": true
   },
   "appSourceCopMandatoryAffixes": [
     "ori"
@@ -68,5 +71,9 @@
       "main"
     ],
     "continuousDelivery": false
-  }
+  },
+  "enableCodeCop": true,
+  "enableUICop": true,
+  "enableCodeAnalyzersOnTestApps": true,
+  "failOn": "warning"
 }
