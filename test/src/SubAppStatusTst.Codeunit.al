@@ -27,7 +27,9 @@ codeunit 97342 "Sub App Status Tst ori"
         OriginalTemplate: Code[10];
         OriginalComponentLocation: Enum "Components at Location";
         OriginalDirectCost: Integer;
-        FixtureTok: Label 'S41STAT', Locked = true;
+        FixtureName: Code[10];
+        FixtureTemplateId: Guid;
+        FixtureBatchId: Guid;
 
     /// <summary>Without a worksheet template the app is not ready, names itself, and points at setup.</summary>
     [Test]
@@ -47,8 +49,8 @@ codeunit 97342 "Sub App Status Tst ori"
         Initialize();
         SaveWorksheet();
         CompleteWizard();
-        AssertStatus(1033, true, 'Subcontracting.Worksheet.ShowCard', 'Read a subcontracting worksheet line.', 'Worksheet template S41STAT, batch S41STAT.', 'WORKSHEET', true);
-        AssertStatus(1039, true, 'Subcontracting.Worksheet.ShowCard', 'Lestu línu á undirverktakavinnublaði.', 'Vinnublaðssniðmát S41STAT, hópur S41STAT.', 'WORKSHEET', true);
+        AssertStatus(1033, true, 'Subcontracting.Worksheet.ShowCard', 'Read a subcontracting worksheet line.', StrSubstNo('Worksheet template %1, batch %1.', FixtureName), 'WORKSHEET', true);
+        AssertStatus(1039, true, 'Subcontracting.Worksheet.ShowCard', 'Lestu línu á undirverktakavinnublaði.', StrSubstNo('Vinnublaðssniðmát %1, hópur %1.', FixtureName), 'WORKSHEET', true);
         AssertContractMentionsStatus();
         RestoreCompany();
     end;
@@ -84,21 +86,62 @@ codeunit 97342 "Sub App Status Tst ori"
     /// <summary>Foundation's entry does not receive this app's setup steps.</summary>
     [Test]
     procedure OtherApp_IsIgnored()
+    begin
+        Initialize();
+        AssertOtherAppIgnored(1033);
+        AssertOtherAppIgnored(1039);
+        RestoreCompany();
+    end;
+
+    local procedure AssertOtherAppIgnored(LanguageId: Integer)
     var
         Response: JsonObject;
         Steps: JsonArray;
     begin
-        Initialize();
-        Response := DetailFor('Bifrost Foundation', 1033);
+        Response := DetailFor('Bifrost Foundation', LanguageId);
         if Response.Contains('setupSteps') then begin
             Steps := StepsOf(Response);
             Assert.IsFalse(HasStep(Steps, 'WORKSHEET'), 'Another app must not receive the worksheet step.');
             Assert.IsFalse(HasStep(Steps, 'MFGSETUP'), 'Another app must not receive the manufacturing step.');
             Assert.IsFalse(HasStep(Steps, 'WIZARD'), 'Another app must not receive the wizard step.');
         end;
-        Response := Detail(1033);
+        Response := Detail(LanguageId);
         Assert.IsTrue(HasStep(StepsOf(Response), 'WORKSHEET'), 'This app still answers for itself.');
+    end;
+
+    /// <summary>Cleanup without ownership leaves an existing template, batch and line intact.</summary>
+    [Test]
+    procedure FixtureCleanup_LeavesUnownedRows()
+    var
+        ReqWkshTemplate: Record "Req. Wksh. Template";
+        RequisitionLine: Record "Requisition Line";
+        RequisitionWkshName: Record "Requisition Wksh. Name";
+    begin
         RestoreCompany();
+        FixtureName := NewFixtureName();
+        ReqWkshTemplate.Init();
+        ReqWkshTemplate.Name := FixtureName;
+        ReqWkshTemplate.Insert();
+        RequisitionWkshName.Init();
+        RequisitionWkshName."Worksheet Template Name" := FixtureName;
+        RequisitionWkshName.Name := FixtureName;
+        RequisitionWkshName.Insert();
+        RequisitionLine.Init();
+        RequisitionLine."Worksheet Template Name" := FixtureName;
+        RequisitionLine."Journal Batch Name" := FixtureName;
+        RequisitionLine."Line No." := 10000;
+        RequisitionLine.Insert();
+        // These rows were not created by EnsureFixture: it must not claim or delete them.
+        DeleteFixture();
+        Assert.IsTrue(ReqWkshTemplate.GetBySystemId(ReqWkshTemplate.SystemId), 'Unowned template is preserved.');
+        Assert.IsTrue(RequisitionWkshName.GetBySystemId(RequisitionWkshName.SystemId), 'Unowned batch is preserved.');
+        Assert.IsTrue(RequisitionLine.GetBySystemId(RequisitionLine.SystemId), 'Unowned worksheet line is preserved.');
+        // Only this regression owns these three records.
+        RequisitionLine.Delete();
+        RequisitionWkshName.Delete();
+        ReqWkshTemplate.Delete();
+        Clear(FixtureName);
+        Commit();
     end;
 
     local procedure AssertStatus(LanguageId: Integer; ExpectedReady: Boolean; ExpectedType: Text; ExpectedNext: Text; ExpectedNote: Text; StepCode: Text; StepDone: Boolean)
@@ -145,9 +188,8 @@ codeunit 97342 "Sub App Status Tst ori"
 
     local procedure Initialize()
     begin
-        if not OriginalsCaptured then
-            CaptureOriginals();
         RestoreCompany();
+        CaptureOriginals();
         EnsureFixture();
         SetLegacyOff();
     end;
@@ -194,7 +236,13 @@ codeunit 97342 "Sub App Status Tst ori"
             else
                 GuidedExperienceMgt.ResetAssistedSetup(ObjectType::Page, WizardPageId());
         DeleteFixture();
+        OriginalsCaptured := false;
         Commit();
+    end;
+
+    local procedure NewFixtureName(): Code[10]
+    begin
+        exit(CopyStr('X' + DelChr(Format(CreateGuid(), 0, 4), '=', '-'), 1, 10));
     end;
 
     local procedure EnsureFixture()
@@ -202,19 +250,19 @@ codeunit 97342 "Sub App Status Tst ori"
         ReqWkshTemplate: Record "Req. Wksh. Template";
         RequisitionWkshName: Record "Requisition Wksh. Name";
     begin
-        if not ReqWkshTemplate.Get(FixtureTok) then begin
-            ReqWkshTemplate.Init();
-            ReqWkshTemplate.Name := FixtureTok;
-            ReqWkshTemplate.Type := Enum::"Req. Worksheet Template Type"::Subcontracting;
-            ReqWkshTemplate."Page ID" := Page::"Req. Worksheet";
-            ReqWkshTemplate.Insert();
-        end;
-        if not RequisitionWkshName.Get(FixtureTok, FixtureTok) then begin
-            RequisitionWkshName.Init();
-            RequisitionWkshName."Worksheet Template Name" := FixtureTok;
-            RequisitionWkshName.Name := FixtureTok;
-            RequisitionWkshName.Insert();
-        end;
+        FixtureName := NewFixtureName();
+        // Insert fails on a collision: never reuse or claim a pre-existing row.
+        ReqWkshTemplate.Init();
+        ReqWkshTemplate.Name := FixtureName;
+        ReqWkshTemplate.Type := Enum::"Req. Worksheet Template Type"::Subcontracting;
+        ReqWkshTemplate."Page ID" := Page::"Req. Worksheet";
+        ReqWkshTemplate.Insert();
+        FixtureTemplateId := ReqWkshTemplate.SystemId;
+        RequisitionWkshName.Init();
+        RequisitionWkshName."Worksheet Template Name" := FixtureName;
+        RequisitionWkshName.Name := FixtureName;
+        RequisitionWkshName.Insert();
+        FixtureBatchId := RequisitionWkshName.SystemId;
         Commit();
     end;
 
@@ -224,14 +272,32 @@ codeunit 97342 "Sub App Status Tst ori"
         RequisitionLine: Record "Requisition Line";
         RequisitionWkshName: Record "Requisition Wksh. Name";
     begin
-        RequisitionLine.SetRange("Worksheet Template Name", FixtureTok);
-        RequisitionLine.SetRange("Journal Batch Name", FixtureTok);
-        if not RequisitionLine.IsEmpty() then
-            RequisitionLine.DeleteAll();
-        if RequisitionWkshName.Get(FixtureTok, FixtureTok) then
+        if IsNullGuid(FixtureTemplateId) and IsNullGuid(FixtureBatchId) then
+            exit;
+        // These status tests create no lines. Refuse cleanup if anyone added one.
+        RequisitionLine.SetRange("Worksheet Template Name", FixtureName);
+        Assert.AreEqual(0, RequisitionLine.Count(), 'No worksheet lines may be deleted by status-test cleanup.');
+        if not IsNullGuid(FixtureBatchId) then begin
+            RequisitionWkshName.SetRange("Worksheet Template Name", FixtureName);
+            RequisitionWkshName.SetRange(Name, FixtureName);
+            RequisitionWkshName.SetRange(SystemId, FixtureBatchId);
+            Assert.AreEqual(1, RequisitionWkshName.Count(), 'Exactly the batch created by this run must remain.');
+            RequisitionWkshName.FindFirst();
             RequisitionWkshName.Delete();
-        if ReqWkshTemplate.Get(FixtureTok) then
+            Clear(FixtureBatchId);
+        end;
+        if not IsNullGuid(FixtureTemplateId) then begin
+            RequisitionWkshName.Reset();
+            RequisitionWkshName.SetRange("Worksheet Template Name", FixtureName);
+            Assert.AreEqual(0, RequisitionWkshName.Count(), 'No other batch may remain under the test template.');
+            ReqWkshTemplate.SetRange(Name, FixtureName);
+            ReqWkshTemplate.SetRange(SystemId, FixtureTemplateId);
+            Assert.AreEqual(1, ReqWkshTemplate.Count(), 'Exactly the template created by this run must remain.');
+            ReqWkshTemplate.FindFirst();
             ReqWkshTemplate.Delete();
+            Clear(FixtureTemplateId);
+        end;
+        Clear(FixtureName);
     end;
 
     local procedure ClearWorksheet()
@@ -250,7 +316,7 @@ codeunit 97342 "Sub App Status Tst ori"
         ManufacturingSetup: Record "Manufacturing Setup";
     begin
         ManufacturingSetup.Get();
-        ManufacturingSetup."Subcontracting Template Name" := FixtureTok;
+        ManufacturingSetup."Subcontracting Template Name" := FixtureName;
         ManufacturingSetup."Subcontracting Batch Name" := '';
         ManufacturingSetup.Modify();
         Commit();
@@ -261,8 +327,8 @@ codeunit 97342 "Sub App Status Tst ori"
         ManufacturingSetup: Record "Manufacturing Setup";
     begin
         ManufacturingSetup.Get();
-        ManufacturingSetup.Validate("Subcontracting Template Name", FixtureTok);
-        ManufacturingSetup.Validate("Subcontracting Batch Name", FixtureTok);
+        ManufacturingSetup.Validate("Subcontracting Template Name", FixtureName);
+        ManufacturingSetup.Validate("Subcontracting Batch Name", FixtureName);
         ManufacturingSetup.Modify(true);
         Commit();
     end;
