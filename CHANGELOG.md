@@ -2,6 +2,7 @@
 
 ## [29.0.0.0] - Unreleased
 
+- AppSource release preparation (07.12.2026): `.AL-Go/settings.json` probes the released Bifrost Foundation **28.0.20** (`release_status: release`, live on AppSource as 28.0.20.865) instead of `latestBuild`, and the build now fails on any warning with CodeCop, UICop and AppSourceCop on the app and the test app (`failOn: warning`, `enableCodeAnalyzersOnTestApps`), the same gate as Bifrost Warehouse and CSP. No AL change.
 - Retargeted the first release to Business Central 29 and runtime 18.0 (Gunnar's decision 05.12.2026, issue #39): app and test app version 29.0.0.0, platform and application 29.0.0.0, Microsoft Subcontracting dependency 29.0.0.0. Foundation floor stays 28.0.19.0. No AL object or ID changes.
 
 - Release preparation for 28.0.0: Bifrost Foundation minimum raised from 28.0.5.590 to 28.0.19.0 (app and test app), the floor the other feature apps use; Runtime Package workflow and packager added as byte-identical copies of core main (one runtime package per BC major, bc28 on 28.5 and bc29). No AL change.
