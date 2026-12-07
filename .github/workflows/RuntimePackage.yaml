@@ -214,7 +214,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bcMajor: ['28', '29']
+        bcMajor: ['29']
     env:
       TARGET_BC_MAJOR: ${{ matrix.bcMajor }}
       RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
