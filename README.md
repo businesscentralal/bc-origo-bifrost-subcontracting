@@ -105,7 +105,7 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 
 | App | ID | Publisher | Version |
 | --- | --- | --- | --- |
-| Bifrost Foundation | `7505e808-6e52-4b96-a328-82573391297a` | Origo | 28.0.19.0 |
+| Bifrost Foundation | `7505e808-6e52-4b96-a328-82573391297a` | Origo | 28.0.22.0 |
 | Subcontracting | `1f32a50d-0057-4b95-b5df-cc04d7e89470` | Microsoft | 29.0.0.0 |
 
 ---
@@ -128,6 +128,6 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 | BIFROST SC Read ori | Metadata discovery only; included by Foundation Read |
 
 Foundation's Bifröst Setup page lists the installed app through its application registry.
-The app has no setup page and grants no Microsoft table data. The full role grants execution of price application. `Subcontracting.DispatchList.Get`, `Subcontracting.Worksheet.Calculate` and `Subcontracting.Worksheet.CarryOut` execute through permission set BIFROST Subc ori, which Foundation Full includes; `Subcontracting.Worksheet.CarryOut` calls the standard carry-out report. Licence administrators can discover the app without that set. `Subcontracting.Setup.Configure` saves the worksheet template and batch on Manufacturing Setup and completes the Subcontracting Setup Wizard when it exists.
+The app has no setup page and grants no Microsoft table data. The full role grants execution of price application. `Subcontracting.DispatchList.Get`, `Subcontracting.Worksheet.Calculate` and `Subcontracting.Worksheet.CarryOut` execute through permission set BIFROST Subc ori, which Foundation Full includes; `Subcontracting.Worksheet.CarryOut` calls the standard carry-out report. Licence administrators can discover the app without that set. `Subcontracting.Setup.Configure` saves the worksheet template and batch on Manufacturing Setup and completes the Subcontracting Setup Wizard when it exists. This app reports its setup status to Help.Apps.Get.
 
 Help: [English](https://docs.bifrost.origo.is/en-us/subcontracting/) · [Íslenska](https://docs.bifrost.origo.is/is-is/subcontracting/).
