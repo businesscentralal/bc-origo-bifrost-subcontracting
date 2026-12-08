@@ -27,6 +27,96 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Aðallykill</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Subc. Carry Gate ori - Field Primary Key - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 404303539" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Turn off Legacy Subcontracting in Manufacturing Setup.</source>
+          <target>Slökktu á eldri undirverktöku í framleiðsluuppsetningu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slökktu á eldri undirverktöku í framleiðsluuppsetningu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType LegacyActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 3888436889" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New subcontracting</source>
+          <target>Ný undirverktaka</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ný undirverktaka</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType LegacyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 3239144076" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Turn off Legacy Subcontracting in Manufacturing Setup, then continue.</source>
+          <target>Slökktu á eldri undirverktöku í framleiðsluuppsetningu og haltu svo áfram.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slökktu á eldri undirverktöku í framleiðsluuppsetningu og haltu svo áfram.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType LegacyNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 154437881" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Manufacturing Setup. Subcontracting needs that company setup record.</source>
+          <target>Opnaðu framleiðsluuppsetningu. Undirverktaka þarf þá færslu fyrir fyrirtækið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu framleiðsluuppsetningu. Undirverktaka þarf þá færslu fyrir fyrirtækið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType MfgSetupActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 2094776691" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing Setup</source>
+          <target>Framleiðsluuppsetning</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðsluuppsetning</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType MfgSetupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 1622539810" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Manufacturing Setup so subcontracting can be configured.</source>
+          <target>Opnaðu framleiðsluuppsetningu svo hægt sé að stilla undirverktaka.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu framleiðsluuppsetningu svo hægt sé að stilla undirverktaka.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType MfgSetupNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 1301655125" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The subcontracting worksheet template and batch are not saved yet.</source>
+          <target>Sniðmát og hópur undirverktakavinnublaðs eru ekki vistuð enn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sniðmát og hópur undirverktakavinnublaðs eru ekki vistuð enn.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType NotConfiguredNoteLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 950418998" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read a subcontracting worksheet line.</source>
+          <target>Lestu línu á undirverktakavinnublaði.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu línu á undirverktakavinnublaði.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType ShowCardNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 3211964265" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finish the Subcontracting Setup Wizard with Subcontracting.Setup.Configure.</source>
+          <target>Ljúktu uppsetningarhjálp undirverktaka með Subcontracting.Setup.Configure.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ljúktu uppsetningarhjálp undirverktaka með Subcontracting.Setup.Configure.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType WizardActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 2698371971" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Subcontracting Setup Wizard</source>
+          <target>Uppsetningarhjálp undirverktaka</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppsetningarhjálp undirverktaka</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType WizardLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 1925666866" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finish the Subcontracting Setup Wizard.</source>
+          <target>Ljúktu uppsetningarhjálp undirverktaka.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ljúktu uppsetningarhjálp undirverktaka.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType WizardNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 1512773806" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Save the subcontracting worksheet template and batch with Subcontracting.Setup.Configure.</source>
+          <target>Vistaðu sniðmát og hóp undirverktakavinnublaðs með Subcontracting.Setup.Configure.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vistaðu sniðmát og hóp undirverktakavinnublaðs með Subcontracting.Setup.Configure.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType WorksheetActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 1682856384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Worksheet template and batch</source>
+          <target>Sniðmát og hópur vinnublaðs</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sniðmát og hópur vinnublaðs</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType WorksheetLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 278876853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Save the subcontracting worksheet template and batch.</source>
+          <target>Vistaðu sniðmát og hóp undirverktakavinnublaðs.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vistaðu sniðmát og hóp undirverktakavinnublaðs.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType WorksheetNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1565280095 - NamedType 4089397664" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Worksheet template %1, batch %2.</source>
+          <target>Vinnublaðssniðmát %1, hópur %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = template name, %2 = batch name||is-IS=Vinnublaðssniðmát %1, hópur %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub App Status ori - NamedType WorksheetNoteLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2041970528 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
           <source>At most %1 characters</source>
           <target>Mest %1 stafir</target>
