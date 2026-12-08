@@ -63,7 +63,7 @@
     "tools/SubcontractingAlpacaStartup/**",
     "tools/Test-SubcontractingAlpacaStartup.ps1"
   ],
-  "repoVersion": "29.0",
+  "repoVersion": "29.0.1",
   "deliverToAppSource": {
     "mainAppFolder": "app",
     "branches": [
