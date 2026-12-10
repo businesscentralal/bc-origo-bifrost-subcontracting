@@ -1,5 +1,11 @@
 # Changelog
 
+## [29.0.1.0] - Unreleased
+
+### Fixed
+
+- Fixed test 97320 `DispatchList_LanguageCode_Respected` to verify that the session and default language each retain their original value after a dispatch-list language override, including is-IS sessions (#52). No app changes or new object IDs.
+
 ## [29.0.0.0] - Unreleased
 
 - Foundation floor is 28.0.22.0 (issue #41) so this app can answer `Help.Apps.Get`. Codeunit 10036964 reports Manufacturing Setup, the subcontracting worksheet template and batch, Legacy Subcontracting when that field exists, and the Subcontracting Setup Wizard when page 20505 is registered. Until 28.0.22 is released, the core probe uses the latest main build. Tests: codeunit 97342. The core probe returns to the released 28.0.22 package before merge.
