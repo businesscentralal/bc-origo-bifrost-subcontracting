@@ -14,8 +14,10 @@ codeunit 10036964 "Sub App Status ori"
     Access = Internal;
     InherentPermissions = X;
     InherentEntitlements = X;
-    // Indirect read only on Manufacturing Setup. The worksheet template and batch reads are granted read-only in BIFROST SC Read ori.
-    Permissions = tabledata "Manufacturing Setup" = r;
+    // Indirect read only on Manufacturing Setup and the worksheet template and batch; a permission set extension cannot grant Microsoft table rights (AS0110).
+    Permissions = tabledata "Manufacturing Setup" = r,
+                  tabledata "Req. Wksh. Template" = r,
+                  tabledata "Requisition Wksh. Name" = r;
 
     var
         MfgSetupLbl: Label 'Manufacturing Setup', Comment = 'is-IS=Framleiðsluuppsetning';
