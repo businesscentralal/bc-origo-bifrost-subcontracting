@@ -17,6 +17,7 @@ codeunit 97342 "Sub App Status Tst ori"
 
     var
         Assert: Codeunit "Library Assert";
+        LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
         OriginalLeadTime: DateFormula;
         OriginalAssistedCompleted: Boolean;
         OriginalInfoLine: Boolean;
@@ -81,6 +82,51 @@ codeunit 97342 "Sub App Status Tst ori"
             Assert.IsFalse(StepCompleted(Response, 'WORKSHEET'), 'The worksheet step is open.');
         end;
         RestoreCompany();
+    end;
+
+    /// <summary>Issue #54: the Read roles get the app's own status, equal to the admin result, in 1033 and 1039.</summary>
+    [Test]
+    [TestPermissions(TestPermissions::Restrictive)]
+    procedure ReadRoles_GetAppStatus()
+    var
+        AdminResponse: JsonObject;
+        ReadResponse: JsonObject;
+        LanguageId: Integer;
+        StepCode: Text;
+    begin
+        Initialize();
+        SaveWorksheet();
+        CompleteWizard();
+        foreach LanguageId in LanguageIds() do begin
+            AdminResponse := Detail(LanguageId);
+            LibraryLowerPermissions.SetExactPermissionSet('BIFROST Read ori');
+            LibraryLowerPermissions.AddPermissionSet('BIFROST SC Read ori');
+            LibraryLowerPermissions.AddPermissionSet('BIFROST API ori');
+            ReadResponse := Detail(LanguageId);
+            LibraryLowerPermissions.SetOutsideO365Scope();
+            Assert.AreEqual('app', TextOf(ReadResponse, 'statusSource'), 'Read roles get the app status.');
+            Assert.IsTrue(ReadyOf(ReadResponse), 'Read roles see ready.');
+            Assert.AreEqual(ReadyOf(AdminResponse), ReadyOf(ReadResponse), 'Ready equals the admin result.');
+            foreach StepCode in StepCodes() do
+                Assert.AreEqual(StepCompleted(AdminResponse, StepCode), StepCompleted(ReadResponse, StepCode), 'Step ' + StepCode + ' equals the admin result.');
+        end;
+        RestoreCompany();
+    end;
+
+    local procedure LanguageIds() Result: List of [Integer]
+    begin
+        Result.Add(1033);
+        Result.Add(1039);
+    end;
+
+    local procedure StepCodes() Result: List of [Text]
+    begin
+        Result.Add('MFGSETUP');
+        Result.Add('WORKSHEET');
+        if WizardRegistered() then
+            Result.Add('WIZARD');
+        if OriginalLegacyKnown then
+            Result.Add('LEGACY');
     end;
 
     /// <summary>Foundation's entry does not receive this app's setup steps.</summary>

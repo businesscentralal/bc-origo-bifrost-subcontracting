@@ -2,6 +2,8 @@
 
 ## [29.0.0.0] - Unreleased
 
+- Fixed (29.0.1.0, issue #54): `Help.Apps.Get` for this app now returns its own status (`statusSource: app`, four setup steps) to a caller with only `BIFROST Read ori`, `BIFROST SC Read ori` and `BIFROST API ori`. Codeunit 10036964 carries indirect read-only `Permissions` (`r`) for Manufacturing Setup, Req. Wksh. Template and Requisition Wksh. Name (`InherentPermissions` cannot name tables outside this app); no write permission and no change to `BIFROST SC Read ori`. No new object IDs in the app; regression test added to codeunit 97342.
+
 - Foundation floor is 28.0.22.0 (issue #41) so this app can answer `Help.Apps.Get`. Codeunit 10036964 reports Manufacturing Setup, the subcontracting worksheet template and batch, Legacy Subcontracting when that field exists, and the Subcontracting Setup Wizard when page 20505 is registered. Until 28.0.22 is released, the core probe uses the latest main build. Tests: codeunit 97342. The core probe returns to the released 28.0.22 package before merge.
 - Retargeted the first release to Business Central 29 and runtime 18.0 (Gunnar's decision 05.12.2026, issue #39): app and test app version 29.0.0.0, platform and application 29.0.0.0, Microsoft Subcontracting dependency 29.0.0.0. Foundation floor was 28.0.19.0 at that change. No AL object or ID changes.
 - AppSource release preparation (07.12.2026): `.AL-Go/settings.json` probes the released Bifrost Foundation **28.0.20** (`release_status: release`, live on AppSource as 28.0.20.865) instead of `latestBuild`, and the build now fails on any warning with CodeCop, UICop and AppSourceCop on the app and the test app (`failOn: warning`, `enableCodeAnalyzersOnTestApps`), the same gate as Bifrost Warehouse and CSP. No AL change.
