@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- #58: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started (port of iceland#394). A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Any wait that still runs fails with a clear message: Test after 10 minutes (5 with no new log line), Default after 20 minutes (10 with no new log line). CI tooling only; no AL, message type or page change.
+
 - `Help.Apps.Get` returns the app status and all four completed setup steps to the Read + SC Read + API roles (#54). The status provider uses scoped indirect table reads, backed by indirect worksheet setup reads in `BIFROST SC Read ori`; no direct table reads or write permissions are added. Test 97342 requires the wizard registration and verifies admin parity in English and Icelandic.
 
 - Fixed test 97320 `DispatchList_LanguageCode_Respected` to verify that the session and default language each retain their original value after a dispatch-list language override, including is-IS sessions (#52). No app changes or new object IDs.
