@@ -63,7 +63,7 @@
     "tools/SubcontractingAlpacaStartup/**",
     "tools/Test-SubcontractingAlpacaStartup.ps1"
   ],
-  "repoVersion": "29.0.1",
+  "repoVersion": "29.0.2",
   "deliverToAppSource": {
     "productId": "92dc0866-3ba7-40b4-b55d-b8fd1aaac2c9",
     "mainAppFolder": "app",
