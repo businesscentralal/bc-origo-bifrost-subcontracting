@@ -5,6 +5,7 @@ using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.Subcontracting;
 using Origo.Bifrost;
 using System.Environment.Configuration;
+using System.Media;
 using System.TestLibraries.Utilities;
 using System.Utilities;
 
@@ -22,6 +23,7 @@ codeunit 97342 "Sub App Status Tst ori"
         OriginalAssistedCompleted: Boolean;
         OriginalInfoLine: Boolean;
         OriginalsCaptured: Boolean;
+        WizardFixtureCreated: Boolean;
         OriginalLegacyKnown: Boolean;
         OriginalLegacy: Boolean;
         OriginalBatch: Code[10];
@@ -93,9 +95,13 @@ codeunit 97342 "Sub App Status Tst ori"
         ReadResponse: JsonObject;
         LanguageId: Integer;
         StepCode: Text;
+        Steps: JsonArray;
+        StepsToken: JsonToken;
     begin
         Initialize();
         SaveWorksheet();
+        EnsureWizardRegistered();
+        Assert.IsTrue(OriginalLegacyKnown, 'BC 29 fixture must expose the LEGACY step.');
         CompleteWizard();
         foreach LanguageId in LanguageIds() do begin
             AdminResponse := Detail(LanguageId);
@@ -107,8 +113,16 @@ codeunit 97342 "Sub App Status Tst ori"
             Assert.AreEqual('app', TextOf(ReadResponse, 'statusSource'), 'Read roles get the app status.');
             Assert.IsTrue(ReadyOf(ReadResponse), 'Read roles see ready.');
             Assert.AreEqual(ReadyOf(AdminResponse), ReadyOf(ReadResponse), 'Ready equals the admin result.');
-            foreach StepCode in StepCodes() do
+            AdminResponse.Get('setupSteps', StepsToken);
+            Steps := StepsToken.AsArray();
+            Assert.AreEqual(4, Steps.Count(), 'Admin returns exactly four setup steps.');
+            ReadResponse.Get('setupSteps', StepsToken);
+            Steps := StepsToken.AsArray();
+            Assert.AreEqual(4, Steps.Count(), 'Read roles return exactly four setup steps.');
+            foreach StepCode in StepCodes() do begin
+                Assert.IsTrue(StepCompleted(ReadResponse, StepCode), 'Step ' + StepCode + ' is complete.');
                 Assert.AreEqual(StepCompleted(AdminResponse, StepCode), StepCompleted(ReadResponse, StepCode), 'Step ' + StepCode + ' equals the admin result.');
+            end;
         end;
         RestoreCompany();
     end;
@@ -123,10 +137,8 @@ codeunit 97342 "Sub App Status Tst ori"
     begin
         Result.Add('MFGSETUP');
         Result.Add('WORKSHEET');
-        if WizardRegistered() then
-            Result.Add('WIZARD');
-        if OriginalLegacyKnown then
-            Result.Add('LEGACY');
+        Result.Add('WIZARD');
+        Result.Add('LEGACY');
     end;
 
     /// <summary>Foundation's entry does not receive this app's setup steps.</summary>
@@ -281,6 +293,10 @@ codeunit 97342 "Sub App Status Tst ori"
                 GuidedExperienceMgt.CompleteAssistedSetup(ObjectType::Page, WizardPageId())
             else
                 GuidedExperienceMgt.ResetAssistedSetup(ObjectType::Page, WizardPageId());
+        if WizardFixtureCreated then begin
+            GuidedExperienceMgt.Remove(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, WizardPageId());
+            WizardFixtureCreated := false;
+        end;
         DeleteFixture();
         OriginalsCaptured := false;
         Commit();
@@ -377,6 +393,18 @@ codeunit 97342 "Sub App Status Tst ori"
         ManufacturingSetup.Validate("Subcontracting Batch Name", FixtureName);
         ManufacturingSetup.Modify(true);
         Commit();
+    end;
+
+    local procedure EnsureWizardRegistered()
+    var
+        GuidedExperienceMgt: Codeunit "Guided Experience";
+    begin
+        if WizardRegistered() then
+            exit;
+        GuidedExperienceMgt.InsertAssistedSetup('Subcontracting status test', 'Status test', 'Issue #54 wizard fixture', 0,
+            ObjectType::Page, WizardPageId(), Enum::"Assisted Setup Group"::Uncategorized, '', Enum::"Video Category"::Uncategorized, '');
+        WizardFixtureCreated := true;
+        Assert.IsTrue(WizardRegistered(), 'The AC1 fixture registers the wizard.');
     end;
 
     local procedure CompleteWizard()

@@ -4,11 +4,11 @@
 
 ### Fixed
 
+- `Help.Apps.Get` returns the app status and all four completed setup steps to the Read + SC Read + API roles (#54). The status provider uses scoped indirect table reads, backed by indirect worksheet setup reads in `BIFROST SC Read ori`; no direct table reads or write permissions are added. Test 97342 requires the wizard registration and verifies admin parity in English and Icelandic.
+
 - Fixed test 97320 `DispatchList_LanguageCode_Respected` to verify that the session and default language each retain their original value after a dispatch-list language override, including is-IS sessions (#52). No app changes or new object IDs.
 
 ## [29.0.0.0] - Unreleased
-
-- Fixed (29.0.1.0, issue #54): `Help.Apps.Get` for this app now returns its own status (`statusSource: app`, four setup steps) to a caller with only `BIFROST Read ori`, `BIFROST SC Read ori` and `BIFROST API ori`. Codeunit 10036964 carries indirect read-only `Permissions` (`r`) for Manufacturing Setup, Req. Wksh. Template and Requisition Wksh. Name (`InherentPermissions` cannot name tables outside this app); no write permission and no change to `BIFROST SC Read ori`. No new object IDs in the app; regression test added to codeunit 97342.
 
 - Foundation floor is 28.0.22.0 (issue #41) so this app can answer `Help.Apps.Get`. Codeunit 10036964 reports Manufacturing Setup, the subcontracting worksheet template and batch, Legacy Subcontracting when that field exists, and the Subcontracting Setup Wizard when page 20505 is registered. Until 28.0.22 is released, the core probe uses the latest main build. Tests: codeunit 97342. The core probe returns to the released 28.0.22 package before merge.
 - Retargeted the first release to Business Central 29 and runtime 18.0 (Gunnar's decision 05.12.2026, issue #39): app and test app version 29.0.0.0, platform and application 29.0.0.0, Microsoft Subcontracting dependency 29.0.0.0. Foundation floor was 28.0.19.0 at that change. No AL object or ID changes.
