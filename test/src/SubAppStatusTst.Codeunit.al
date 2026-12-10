@@ -5,6 +5,7 @@ using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.Subcontracting;
 using Origo.Bifrost;
 using System.Environment.Configuration;
+using System.Media;
 using System.TestLibraries.Utilities;
 using System.Utilities;
 
@@ -17,10 +18,12 @@ codeunit 97342 "Sub App Status Tst ori"
 
     var
         Assert: Codeunit "Library Assert";
+        LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
         OriginalLeadTime: DateFormula;
         OriginalAssistedCompleted: Boolean;
         OriginalInfoLine: Boolean;
         OriginalsCaptured: Boolean;
+        WizardFixtureCreated: Boolean;
         OriginalLegacyKnown: Boolean;
         OriginalLegacy: Boolean;
         OriginalBatch: Code[10];
@@ -81,6 +84,61 @@ codeunit 97342 "Sub App Status Tst ori"
             Assert.IsFalse(StepCompleted(Response, 'WORKSHEET'), 'The worksheet step is open.');
         end;
         RestoreCompany();
+    end;
+
+    /// <summary>Issue #54: the Read roles get the app's own status, equal to the admin result, in 1033 and 1039.</summary>
+    [Test]
+    [TestPermissions(TestPermissions::Restrictive)]
+    procedure ReadRoles_GetAppStatus()
+    var
+        AdminResponse: JsonObject;
+        ReadResponse: JsonObject;
+        LanguageId: Integer;
+        StepCode: Text;
+        Steps: JsonArray;
+        StepsToken: JsonToken;
+    begin
+        Initialize();
+        SaveWorksheet();
+        EnsureWizardRegistered();
+        Assert.IsTrue(OriginalLegacyKnown, 'BC 29 fixture must expose the LEGACY step.');
+        CompleteWizard();
+        foreach LanguageId in LanguageIds() do begin
+            AdminResponse := Detail(LanguageId);
+            LibraryLowerPermissions.SetExactPermissionSet('BIFROST Read ori');
+            LibraryLowerPermissions.AddPermissionSet('BIFROST SC Read ori');
+            LibraryLowerPermissions.AddPermissionSet('BIFROST API ori');
+            ReadResponse := Detail(LanguageId);
+            LibraryLowerPermissions.SetOutsideO365Scope();
+            Assert.AreEqual('app', TextOf(ReadResponse, 'statusSource'), 'Read roles get the app status.');
+            Assert.IsTrue(ReadyOf(ReadResponse), 'Read roles see ready.');
+            Assert.AreEqual(ReadyOf(AdminResponse), ReadyOf(ReadResponse), 'Ready equals the admin result.');
+            AdminResponse.Get('setupSteps', StepsToken);
+            Steps := StepsToken.AsArray();
+            Assert.AreEqual(4, Steps.Count(), 'Admin returns exactly four setup steps.');
+            ReadResponse.Get('setupSteps', StepsToken);
+            Steps := StepsToken.AsArray();
+            Assert.AreEqual(4, Steps.Count(), 'Read roles return exactly four setup steps.');
+            foreach StepCode in StepCodes() do begin
+                Assert.IsTrue(StepCompleted(ReadResponse, StepCode), 'Step ' + StepCode + ' is complete.');
+                Assert.AreEqual(StepCompleted(AdminResponse, StepCode), StepCompleted(ReadResponse, StepCode), 'Step ' + StepCode + ' equals the admin result.');
+            end;
+        end;
+        RestoreCompany();
+    end;
+
+    local procedure LanguageIds() Result: List of [Integer]
+    begin
+        Result.Add(1033);
+        Result.Add(1039);
+    end;
+
+    local procedure StepCodes() Result: List of [Text]
+    begin
+        Result.Add('MFGSETUP');
+        Result.Add('WORKSHEET');
+        Result.Add('WIZARD');
+        Result.Add('LEGACY');
     end;
 
     /// <summary>Foundation's entry does not receive this app's setup steps.</summary>
@@ -235,6 +293,10 @@ codeunit 97342 "Sub App Status Tst ori"
                 GuidedExperienceMgt.CompleteAssistedSetup(ObjectType::Page, WizardPageId())
             else
                 GuidedExperienceMgt.ResetAssistedSetup(ObjectType::Page, WizardPageId());
+        if WizardFixtureCreated then begin
+            GuidedExperienceMgt.Remove(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, WizardPageId());
+            WizardFixtureCreated := false;
+        end;
         DeleteFixture();
         OriginalsCaptured := false;
         Commit();
@@ -331,6 +393,18 @@ codeunit 97342 "Sub App Status Tst ori"
         ManufacturingSetup.Validate("Subcontracting Batch Name", FixtureName);
         ManufacturingSetup.Modify(true);
         Commit();
+    end;
+
+    local procedure EnsureWizardRegistered()
+    var
+        GuidedExperienceMgt: Codeunit "Guided Experience";
+    begin
+        if WizardRegistered() then
+            exit;
+        GuidedExperienceMgt.InsertAssistedSetup('Subcontracting status test', 'Status test', 'Issue #54 wizard fixture', 0,
+            ObjectType::Page, WizardPageId(), Enum::"Assisted Setup Group"::Uncategorized, '', Enum::"Video Category"::Uncategorized, '');
+        WizardFixtureCreated := true;
+        Assert.IsTrue(WizardRegistered(), 'The AC1 fixture registers the wizard.');
     end;
 
     local procedure CompleteWizard()

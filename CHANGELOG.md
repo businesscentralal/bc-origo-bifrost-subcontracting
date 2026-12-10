@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- `Help.Apps.Get` returns the app status and all four completed setup steps to the Read + SC Read + API roles (#54). The status provider uses scoped indirect table reads, backed by indirect worksheet setup reads in `BIFROST SC Read ori`; no direct table reads or write permissions are added. Test 97342 requires the wizard registration and verifies admin parity in English and Icelandic.
+
 - Fixed test 97320 `DispatchList_LanguageCode_Respected` to verify that the session and default language each retain their original value after a dispatch-list language override, including is-IS sessions (#52). No app changes or new object IDs.
 
 ## [29.0.0.0] - Unreleased
