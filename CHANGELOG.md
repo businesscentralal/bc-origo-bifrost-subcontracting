@@ -1,5 +1,11 @@
 # Changelog
 
+## [29.0.1.0] - Unreleased
+
+### Fixed
+
+- Fixed test 97320 `DispatchList_LanguageCode_Respected` to verify that the session and default language each retain their original value after a dispatch-list language override, including is-IS sessions (#52). No app changes or new object IDs.
+
 ## [29.0.0.0] - Unreleased
 
 - Fixed (29.0.1.0, issue #54): `Help.Apps.Get` for this app now returns its own status (`statusSource: app`, four setup steps) to a caller with only `BIFROST Read ori`, `BIFROST SC Read ori` and `BIFROST API ori`. Codeunit 10036964 carries indirect read-only `Permissions` (`r`) for Manufacturing Setup, Req. Wksh. Template and Requisition Wksh. Name (`InherentPermissions` cannot name tables outside this app); no write permission and no change to `BIFROST SC Read ori`. No new object IDs in the app; regression test added to codeunit 97342.
