@@ -148,13 +148,18 @@ codeunit 97320 "Sub Disp List Tst ori"
         PurchaseHeader: Record "Purchase Header";
         LanguageRec: Record Language;
         LanguageMgt: Codeunit Language;
+        OriginalGlobalLanguage: Integer;
+        OriginalDefaultLanguage: Integer;
         Response: JsonObject;
     begin
+        // Issue #52, AC1/AC3 | Time: independent of Today()/WorkDate() | Risk: session and default languages may differ.
         // [GIVEN] A subcontracting order and a language other than the session language.
         Initialize();
         CreateSubcontractingOrder(PurchaseHeader, true, false);
         LanguageRec.SetFilter("Windows Language ID", '<>0&<>%1', GlobalLanguage());
         Assert.IsTrue(LanguageRec.FindFirst(), 'A second language is needed.');
+        OriginalGlobalLanguage := GlobalLanguage();
+        OriginalDefaultLanguage := LanguageMgt.GetLanguageIdOrDefault('');
         // [WHEN] An unknown language is sent, then a known one.
         AssertRefused(RunText(StrSubstNo('{"purchaseOrderNo":"%1","languageCode":"ZZZZZZ"}', PurchaseHeader."No.")), 'RecordNotFound');
         Response := RunJson(StrSubstNo('{"purchaseOrderNo":"%1","languageCode":"%2"}', PurchaseHeader."No.", LanguageRec.Code));
@@ -162,7 +167,8 @@ codeunit 97320 "Sub Disp List Tst ori"
         Assert.AreEqual('Success', ValueOf(Response, 'status'), 'The request should succeed: ' + LastResponseText);
         Assert.AreEqual(LanguageRec.Code, ValueOf(Response, 'languageCode'), 'languageCode should be echoed.');
         AssertStagedPdf(Response);
-        Assert.AreEqual(GlobalLanguage(), LanguageMgt.GetLanguageIdOrDefault(''), 'The language override must not outlive the call.');
+        Assert.AreEqual(OriginalGlobalLanguage, GlobalLanguage(), 'The session language override must not outlive the call.');
+        Assert.AreEqual(OriginalDefaultLanguage, LanguageMgt.GetLanguageIdOrDefault(''), 'The default language override must not outlive the call.');
     end;
 
     /// <summary>A user who cannot read purchase orders is refused and nothing is staged.</summary>
