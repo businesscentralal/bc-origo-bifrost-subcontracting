@@ -1,5 +1,11 @@
 # Changelog
 
+## [29.0.2.0] - Unreleased
+
+### Fixed
+
+- #62: worksheet calculation tests (97310) seed their work-center posting group and filter to their own production order, so incomplete records left by earlier suites cannot fail the fixture. Added an unrelated incomplete-order regression test. Test-only; no new object IDs or product changes.
+
 ## [29.0.1.0] - Unreleased
 
 ### Fixed

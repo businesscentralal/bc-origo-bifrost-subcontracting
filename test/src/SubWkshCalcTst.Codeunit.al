@@ -1,5 +1,6 @@
 namespace Origo.Bifrost.Subcontracting.Test;
 
+using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Requisition;
 using Microsoft.Manufacturing.Document;
@@ -28,6 +29,8 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Initialized: Boolean;
         TemplateName: Code[10];
         BatchName: Code[10];
+        ScenarioProductionOrderNo: Code[20];
+        ScenarioWorkCenterNo: Code[20];
 
     /// <summary>Proposed requisition lines are created for a released subcontracted operation.</summary>
     [Test]
@@ -39,6 +42,7 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Response: JsonObject;
         ResponseText: Text;
     begin
+        // Story #62, AC01 | Time: WorkDate via manufacturing library | Risk: Other suites leave released orders.
         // [GIVEN] A released production order at an external work center and an empty subcontracting batch.
         Initialize();
         CreateScenario(ProductionOrder, Vendor, 7);
@@ -52,6 +56,46 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         RequisitionLine.SetRange("Prod. Order No.", ProductionOrder."No.");
         Assert.IsTrue(RequisitionLine.FindFirst(), 'A proposed requisition line should exist.');
         Assert.AreEqual(Vendor."No.", RequisitionLine."Vendor No.", 'The line should name the subcontractor.');
+    end;
+
+    /// <summary>An incomplete work center left by another suite does not enter the fixture calculation.</summary>
+    [Test]
+    procedure Calculate_AC01_UnrelatedIncompleteOrder_Isolated()
+    var
+        ProductionOrder: Record "Production Order";
+        UnrelatedOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        WorkCenter: Record "Work Center";
+        RoutingLine: Record "Prod. Order Routing Line";
+        RequisitionLine: Record "Requisition Line";
+        Response: JsonObject;
+        ResponseText: Text;
+    begin
+        // Story #62, AC01 | Time: WorkDate via manufacturing library | Risk: Other suites leave incomplete work centers.
+        // [GIVEN] An unrelated released order whose work center has no posting group.
+        Initialize();
+        CreateScenario(UnrelatedOrder, Vendor, 3);
+        RoutingLine.SetRange(Status, RoutingLine.Status::Released);
+        RoutingLine.SetRange("Prod. Order No.", UnrelatedOrder."No.");
+        RoutingLine.SetRange(Type, RoutingLine.Type::"Work Center");
+        RoutingLine.FindFirst();
+        WorkCenter.Get(RoutingLine."No.");
+        WorkCenter."Gen. Prod. Posting Group" := '';
+        WorkCenter.Modify();
+        CreateScenario(ProductionOrder, Vendor, 7);
+        // [WHEN] The fixture calculates only its own production order.
+        ResponseText := RunText(BatchRequest());
+        // [THEN] The valid order succeeds without touching the unrelated order.
+        Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
+        Assert.AreEqual('Success', StatusOf(Response), ResponseText);
+        RequisitionLine.SetRange("Worksheet Template Name", TemplateName);
+        RequisitionLine.SetRange("Journal Batch Name", BatchName);
+        RequisitionLine.SetRange("Prod. Order No.", ProductionOrder."No.");
+        Assert.IsTrue(RequisitionLine.FindFirst(), 'The fixture order should have a worksheet line.');
+        RequisitionLine.SetRange("Prod. Order No.", UnrelatedOrder."No.");
+        Assert.IsTrue(RequisitionLine.IsEmpty(), 'The unrelated order must not enter the fixture batch.');
+        WorkCenter.Get(WorkCenter."No.");
+        Assert.AreEqual('', WorkCenter."Gen. Prod. Posting Group", 'The fixture must not repair unrelated data.');
     end;
 
     /// <summary>A missing batch key is refused and the worksheet is unchanged.</summary>
@@ -189,7 +233,7 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
 
     local procedure BatchRequest(): Text
     begin
-        exit(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2"}', TemplateName, BatchName));
+        exit(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","prodOrderNo":"%3","workCenterNo":"%4"}', TemplateName, BatchName, ScenarioProductionOrderNo, ScenarioWorkCenterNo));
     end;
 
     local procedure Initialize()
@@ -199,9 +243,11 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         RequisitionWkshName: Record "Requisition Wksh. Name";
     begin
         LibraryLowerPermissions.SetOutsideO365Scope();
+        Clear(ScenarioProductionOrderNo);
+        Clear(ScenarioWorkCenterNo);
         if Initialized then
             exit;
-        TemplateName := 'SUBTST';
+        TemplateName := CopyStr('X' + Format(CreateGuid(), 0, 4), 1, MaxStrLen(TemplateName));
         ReqWkshTemplate.Init();
         ReqWkshTemplate.Name := TemplateName;
         ReqWkshTemplate.Type := ReqWkshTemplate.Type::Subcontracting;
@@ -223,33 +269,25 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Item: Record Item;
         WorkCenter: Record "Work Center";
         RoutingHeader: Record "Routing Header";
+        GenProductPostingGroup: Record "Gen. Product Posting Group";
     begin
         LibraryPurchase.CreateVendor(Vendor);
         LibraryManufacturing.CreateWorkCenterWithCalendar(WorkCenter);
         WorkCenter."Subcontractor No." := Vendor."No.";
         LibraryInventory.CreateItem(Item);
-        // BC 29: the library work center carries no Gen. Prod. Posting Group; the calculation requires one.
-        if WorkCenter."Gen. Prod. Posting Group" = '' then
-            WorkCenter."Gen. Prod. Posting Group" := FindGenProdPostingGroup(Item."Gen. Prod. Posting Group");
+        // Seed the report prerequisite instead of selecting a posting group from tenant data.
+        GenProductPostingGroup.Init();
+        GenProductPostingGroup.Code := CopyStr('X' + Format(CreateGuid(), 0, 4), 1, MaxStrLen(GenProductPostingGroup.Code));
+        GenProductPostingGroup.Insert(true);
+        WorkCenter.Validate("Gen. Prod. Posting Group", GenProductPostingGroup.Code);
         WorkCenter.Modify();
         Item.Validate("Replenishment System", Item."Replenishment System"::"Prod. Order");
         Item.Modify();
         LibraryManufacturing.CreateRoutingforWorkCenter(RoutingHeader, Item, WorkCenter."No.");
         LibraryManufacturing.CreateAndRefreshProductionOrder(
             ProductionOrder, Enum::"Production Order Status"::Released, Enum::"Prod. Order Source Type"::Item, Item."No.", Quantity);
-    end;
-
-    local procedure FindGenProdPostingGroup(PreferredCode: Code[20]): Code[20]
-    var
-        GenProdPostingGroupRef: RecordRef;
-        CodeFieldRef: FieldRef;
-    begin
-        if PreferredCode <> '' then
-            exit(PreferredCode);
-        GenProdPostingGroupRef.Open(251); // Gen. Product Posting Group
-        GenProdPostingGroupRef.FindFirst();
-        CodeFieldRef := GenProdPostingGroupRef.Field(1);
-        exit(CopyStr(Format(CodeFieldRef.Value()), 1, 20));
+        ScenarioProductionOrderNo := ProductionOrder."No.";
+        ScenarioWorkCenterNo := WorkCenter."No.";
     end;
 
     local procedure RunText(RequestText: Text) ResponseText: Text
