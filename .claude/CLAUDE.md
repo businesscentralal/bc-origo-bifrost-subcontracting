@@ -76,7 +76,8 @@ Read it there before designing message types.
 ## Setup Notifications
 Setup notifications live **only** on Bifröst Foundation's `Setup ori` page. This app never raises a `Notification` of its own.
 It makes itself known to Foundation by subscribing to `App Registry ori.OnRegisterApps` and calling `AddApp` with this
-app's module id, its display name and its setup page id (`0` while the app has no setup page). Follow
+app's module id, its display name, its setup page id (`0` while the app has no setup page) and whether it needs outbound
+HTTP (`false`: this app has no `HttpClient` calls of its own; set it to `true` when one is added). Follow
 `app/src/Common/SubRegistration.Codeunit.al` in Bifrost Subscription Billing.
 
 ## Target BC Version
@@ -89,7 +90,7 @@ Repository: bc-origo-bifrost-subcontracting
 Default branch: main
 
 ## Dependencies
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.22.0, the release floor of the feature apps)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.26.0, the release floor of the feature apps)
 - Subcontracting (Microsoft, 29.0.0.0; application floor 29.0.0.0)
 
 ## Naming Rules

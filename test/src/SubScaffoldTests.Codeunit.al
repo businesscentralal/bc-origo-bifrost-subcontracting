@@ -53,6 +53,20 @@ codeunit 97302 "Sub Scaffold Tests ori"
     end;
 
     [Test]
+    procedure Issue65_AC2_HttpNotRequired_1033()
+    begin
+        // Issue #65, AC2/AC3 | Time: independent of Today/WorkDate | Risk: temporary metadata only.
+        AssertHttpNotRequired(1033);
+    end;
+
+    [Test]
+    procedure Issue65_AC2_HttpNotRequired_1039()
+    begin
+        // Issue #65, AC2/AC3 | Time: independent of Today/WorkDate | Risk: temporary metadata only.
+        AssertHttpNotRequired(1039);
+    end;
+
+    [Test]
     [TestPermissions(TestPermissions::NonRestrictive)]
     procedure Scenario_AC02_LicenseAdmin_DiscoveryNeedsNoFeatureRole()
     var
@@ -104,7 +118,29 @@ codeunit 97302 "Sub Scaffold Tests ori"
         AppRegistry.GetApps(TempApps);
         // [THEN] The role and extension remain usable for scaffold metadata discovery.
         Assert.IsTrue(TempApps.Get(AppInfo.Id()), 'The Foundation role must discover Subcontracting.');
+        Assert.IsFalse(TempApps."Http Required", 'The Foundation role must see that Subcontracting needs no outbound HTTP.');
         LowerPermissions.StopLoggingNAVPermissions();
+    end;
+
+    local procedure AssertHttpNotRequired(LanguageId: Integer)
+    var
+        TempApps: Record "Registered App ori" temporary;
+        AppRegistry: Codeunit "App Registry ori";
+        AppInfo: ModuleInfo;
+        InitialLanguage: Integer;
+    begin
+        // [GIVEN] The product extension is installed and the session runs in the given language.
+        GetProductModuleInfo(AppInfo);
+        InitialLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        // [WHEN] Foundation raises its application registration event.
+        AppRegistry.GetApps(TempApps);
+        GlobalLanguage(InitialLanguage);
+        // [THEN] The app is registered without an outbound HTTP requirement, while Foundation keeps its own.
+        Assert.IsTrue(TempApps.Get(AppInfo.Id()), 'The installed Subcontracting app must answer OnRegisterApps.');
+        Assert.IsFalse(TempApps."Http Required", 'Subcontracting makes no outbound HTTP calls of its own.');
+        Assert.IsTrue(TempApps.Get(AppRegistry.GetFoundationAppId()), 'Feature registration must preserve Foundation.');
+        Assert.IsTrue(TempApps."Http Required", 'The flag must belong to this app only; Foundation needs outbound HTTP.');
     end;
 
     local procedure GetProductModuleInfo(var AppInfo: ModuleInfo)
