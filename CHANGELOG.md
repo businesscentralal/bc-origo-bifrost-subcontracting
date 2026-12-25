@@ -4,7 +4,7 @@
 
 ### Changed
 
-- #65: the app registers with Foundation as not needing outbound HTTP (codeunit 10036887, five-parameter `App Registry ori.AddApp` with `HttpRequired` = false), so the Foundation setup wizard shows it as "Not needed" and does not wait for it. The Foundation floor is raised from 28.0.22.0 to 28.0.26.0, the first version with that overload. Test codeunit 97302 checks the registered value in English and Icelandic. No new object IDs.
+- #65: the app registers with Foundation as not needing outbound HTTP (codeunit 10036887, five-parameter `App Registry ori.AddApp` with `HttpRequired` = false), so the Foundation setup wizard shows it as "Not needed" and does not wait for it. The Foundation floor is raised from 28.0.22.0 to 28.0.26.0, the first version with that overload. Test codeunit 97302 checks the registered value in English and Icelandic. No new object IDs. Until this app's release the build probes the latest build of Foundation `main`; the release work returns it to the published Foundation 28.0.26.
 
 ### Fixed
 
