@@ -19,6 +19,7 @@ codeunit 10036887 "Sub Registration ori"
         AppInfo: ModuleInfo;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
-        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0);
+        // HttpRequired = false: no HttpClient in app/ (git grep); Microsoft Subcontracting and Foundation licensing calls are not counted.
+        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0, false);
     end;
 }
