@@ -30,6 +30,7 @@ Tests: 97300-97399
 | 97361 | Sub WIP Test Data ori (codeunit) | Shared own-data test fixture |
 | 97362 | Sub WIP MCP Fixture ori (table) | Bounded MCP fixture creation and cleanup |
 | 97363 | Sub WIP Test ori (permission set) | Test-only fixture object coverage |
+| 97364 | Sub WIP Reopen Run ori (codeunit) | Test-only dispatcher runner for the lowered-permission reopen test (#68) |
 | 97360 | Sub WIP Reopen Tests ori (test codeunit) | Issue #16 dispatcher tests |
 | 10036910 | Sub Price Msg ori (enumextension) | Subcontractor price message |
 | 10036911 | Sub Price Apply Impl ori (codeunit) | Price application |
