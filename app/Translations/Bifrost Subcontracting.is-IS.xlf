@@ -1215,6 +1215,18 @@
           <note from="Developer" annotates="general" priority="2">%1 = batch name, %2 = template name||is-IS=Beiðnihópur %1 fannst ekki á sniðmáti %2.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType BatchMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 1560667963" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Blocked: All</source>
+          <target>Lokaður: Allt</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lokaður: Allt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType BlockedAllTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 4000139483" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The carry-out was refused because of blocked vendors: %1.</source>
+          <target>Framkvæmdinni var hafnað vegna lokaðra lánardrottna: %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = list of vendor numbers, each with its block||is-IS=Framkvæmdinni var hafnað vegna lokaðra lánardrottna: %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType BlockedVendorErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Turns accepted lines of one subcontracting worksheet batch into subcontracting purchase orders.</source>
           <target>Breytir samþykktum línum eins hóps á undirverktakavinnublaði í innkaupapantanir undirverktaka.</target>
@@ -1250,6 +1262,12 @@
           <target>Strengur sem er ekki tómur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Strengur sem er ekki tómur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedNonEmptyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 2859123965" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A subcontractor that is not blocked.</source>
+          <target>Undirverktaki sem er ekki lokaður.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Undirverktaki sem er ekki lokaður.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedNotBlockedTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 1654716408" size-unit="char" translate="yes" xml:space="preserve">
           <source>A positive whole number.</source>
@@ -1311,6 +1329,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepTemplateTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 2938946585" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unblock vendor %1, then send the same request again. Nothing was changed.</source>
+          <target>Opnaðu fyrir lánardrottin %1 og sendu svo sömu beiðni aftur. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = vendor number, or several vendor numbers separated by commas||is-IS=Opnaðu fyrir lánardrottin %1 og sendu svo sömu beiðni aftur. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepUnblockTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 566919186" size-unit="char" translate="yes" xml:space="preserve">
           <source>Worksheet batch %1 on template %2 has lines, but none are accepted.</source>
           <target>Beiðnihópur %1 á sniðmáti %2 hefur línur, en engin þeirra er samþykkt.</target>
@@ -1340,6 +1364,12 @@
           <target>Biddu kerfisstjóra um að úthluta BIFROST Subc ori. Engu var breytt.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Subc ori. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType PermissionDeniedNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 1961865554" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Privacy Blocked</source>
+          <target>Lokað fyrir vegna persónuverndar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lokað fyrir vegna persónuverndar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType PrivacyBlockedTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 1296320867" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requisition worksheet template %1 was not found.</source>

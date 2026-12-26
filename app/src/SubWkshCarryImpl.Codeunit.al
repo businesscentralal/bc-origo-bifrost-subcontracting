@@ -2,6 +2,7 @@ namespace Origo.Bifrost.Subcontracting;
 
 using Microsoft.Inventory.Requisition;
 using Microsoft.Purchases.Document;
+using Microsoft.Purchases.Vendor;
 using Origo.Bifrost;
 
 /// <summary>
@@ -22,16 +23,21 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         NotSubcontractingErr: Label 'Worksheet template %1 is not a subcontracting worksheet.', Comment = '%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.';
         LineMissingErr: Label 'Worksheet line %1 was not found in batch %2 on template %3.', Comment = '%1 = line number, %2 = batch name, %3 = template name||is-IS=Vinnublaðslína %1 fannst ekki í hópi %2 á sniðmáti %3.';
         NoneAcceptedErr: Label 'Worksheet batch %1 on template %2 has lines, but none are accepted.', Comment = '%1 = batch name, %2 = template name||is-IS=Beiðnihópur %1 á sniðmáti %2 hefur línur, en engin þeirra er samþykkt.';
+        BlockedVendorErr: Label 'The carry-out was refused because of blocked vendors: %1.', Comment = '%1 = list of vendor numbers, each with its block||is-IS=Framkvæmdinni var hafnað vegna lokaðra lánardrottna: %1.';
+        BlockedAllTxt: Label 'Blocked: All', Comment = 'is-IS=Lokaður: Allt';
+        PrivacyBlockedTxt: Label 'Privacy Blocked', Comment = 'is-IS=Lokað fyrir vegna persónuverndar';
         AtMostTxt: Label 'At most %1 characters', Comment = '%1 = max length||is-IS=Mest %1 stafir';
         NextStepProvideTxt: Label 'Send the key in data and call again.', Comment = 'is-IS=Sendu lykilinn í data og kallaðu aftur.';
         NextStepTemplateTxt: Label 'Send the name of a subcontracting worksheet template and its batch.', Comment = 'is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.';
         NextStepLineTxt: Label 'Send the worksheet line number as a whole number.', Comment = 'is-IS=Sendu línunúmer vinnublaðsins sem heiltölu.';
         NextStepAcceptTxt: Label 'Accept the worksheet lines, then call again.', Comment = 'is-IS=Samþykktu vinnublaðslínurnar og kallaðu svo aftur.';
+        NextStepUnblockTxt: Label 'Unblock vendor %1, then send the same request again. Nothing was changed.', Comment = '%1 = vendor number, or several vendor numbers separated by commas||is-IS=Opnaðu fyrir lánardrottin %1 og sendu svo sömu beiðni aftur. Engu var breytt.';
         ExpectedTemplateTxt: Label 'A requisition worksheet template.', Comment = 'is-IS=Beiðnisniðmát.';
         ExpectedSubcontractingTemplateTxt: Label 'A subcontracting worksheet template.', Comment = 'is-IS=Undirverktakasniðmát.';
         ExpectedBatchTxt: Label 'A batch of the worksheet template.', Comment = 'is-IS=Hópur vinnublaðssniðmátsins.';
         ExpectedLineTxt: Label 'A line of the worksheet batch.', Comment = 'is-IS=Lína í hópi vinnublaðsins.';
         ExpectedAcceptedTxt: Label 'At least one accepted worksheet line.', Comment = 'is-IS=Að minnsta kosti ein samþykkt vinnublaðslína.';
+        ExpectedNotBlockedTxt: Label 'A subcontractor that is not blocked.', Comment = 'is-IS=Undirverktaki sem er ekki lokaður.';
         ExpectedKnownKeyTxt: Label 'One of the documented keys.', Comment = 'is-IS=Einn af skjalfestu lyklunum.';
         ExpectedNonEmptyTxt: Label 'A non-empty string.', Comment = 'is-IS=Strengur sem er ekki tómur.';
         ExpectedWholeNumberTxt: Label 'A whole number.', Comment = 'is-IS=Heiltala.';
@@ -150,8 +156,8 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long or lineNo is not a whole number.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The worksheet template, batch or line does not exist.', 'Check the template, batch and line number.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet, or the batch has lines that are not accepted.', 'Choose a subcontracting template and accept the lines first.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the carry-out, for example a blocked vendor.', 'Fix the condition Business Central named. No purchase order is kept from that failed call.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet, the batch has lines but none are accepted, or a vendor on an accepted line that creates a new order (or its pay-to vendor) has Blocked = All or Privacy Blocked. The error lists every blocked vendor.', 'Choose a subcontracting template, accept the lines, or unblock the listed vendors, then send the same request again. Nothing is changed.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the carry-out, for example because a posting group is missing.', 'Fix the condition Business Central named. Purchase orders finished before the error can remain, so check the worksheet and the purchase orders before you call again.'));
         exit(true);
     end;
 
@@ -225,7 +231,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
     /// <summary>Documents the effect and idempotency of worksheet carry-out.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'Effect: report Carry Out Action Msg. - Req. creates subcontracting purchase orders for accepted worksheet lines and deletes those lines. Codeunit Req. Wksh.-Make Order commits inside FinalizeOrderHeader on that path. The Microsoft app extends the same path; this type does not write purchase fields itself. Idempotency: a repeated call does not create another purchase order, because the carried-out lines are gone. An empty batch succeeds with zero orders. Unaccepted lines are refused and left in place. A Business Central error before that commit leaves no purchase order.';
+        Notes := 'Effect: report Carry Out Action Msg. - Req. creates subcontracting purchase orders for accepted worksheet lines and deletes those lines. Codeunit Req. Wksh.-Make Order commits inside FinalizeOrderHeader on that path. The Microsoft app extends the same path; this type does not write purchase fields itself. Idempotency: a repeated call does not create another purchase order, because the carried-out lines are gone. An empty batch succeeds with zero orders. Unaccepted lines are refused and left in place. Blocked vendors are checked on all accepted lines in scope before the report starts, so one blocked vendor refuses the whole call and no order is created. A Business Central error before the first commit leaves no purchase order; orders finished before a later error remain.';
         exit(true);
     end;
 
@@ -327,6 +333,9 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
             exit;
         end;
 
+        if not RejectBlockedVendors(Argument, TemplateName, BatchName, HasLineNo, LineNo) then
+            exit;
+
         CollectProdOrderNos(TemplateName, BatchName, HasLineNo, LineNo, ProdOrderNos);
         OrdersBefore := CountPurchaseOrders(ProdOrderNos);
         RunCarryOut(TemplateName, BatchName, HasLineNo, LineNo);
@@ -342,6 +351,73 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         ResponseJson.Add('purchaseOrdersCreated', OrdersCreated);
         Argument.SetResponseJson(ResponseJson);
         Argument."Content Type" := Argument.GetContentTypeJson();
+    end;
+
+    // Req. Wksh.-Make Order commits after each order, so every vendor is checked before the report starts.
+    local procedure RejectBlockedVendors(var Argument: Record "Message Argument ori"; TemplateName: Code[10]; BatchName: Code[10]; HasLineNo: Boolean; LineNo: Integer): Boolean
+    var
+        RequisitionLine: Record "Requisition Line";
+        CheckedVendorNos: List of [Code[20]];
+        BlockedVendorNos: Text;
+        BlockedVendors: Text;
+        ParameterName: Text;
+        ReceivedValue: Text;
+        PayToVendorNo: Code[20];
+    begin
+        FilterBatch(RequisitionLine, TemplateName, BatchName, HasLineNo, LineNo);
+        RequisitionLine.SetRange("Accept Action Message", true);
+        RequisitionLine.SetFilter("Action Message", '%1|%2', RequisitionLine."Action Message"::" ", RequisitionLine."Action Message"::New);
+        RequisitionLine.SetFilter("Replenishment System", '<>%1', RequisitionLine."Replenishment System"::Transfer);
+        RequisitionLine.SetFilter("Vendor No.", '<>%1', '');
+        RequisitionLine.SetFilter(Quantity, '<>0');
+        RequisitionLine.SetLoadFields("Vendor No.");
+        if RequisitionLine.FindSet() then
+            repeat
+                PayToVendorNo := CheckVendor(RequisitionLine."Vendor No.", CheckedVendorNos, BlockedVendorNos, BlockedVendors);
+                if PayToVendorNo <> '' then
+                    CheckVendor(PayToVendorNo, CheckedVendorNos, BlockedVendorNos, BlockedVendors);
+            until RequisitionLine.Next() = 0;
+        if BlockedVendorNos = '' then
+            exit(true);
+
+        ParameterName := 'journalBatchName';
+        ReceivedValue := BatchName;
+        if HasLineNo then begin
+            ParameterName := 'lineNo';
+            ReceivedValue := Format(LineNo, 0, 9);
+        end;
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(BlockedVendorErr, BlockedVendors), ParameterName, ReceivedValue, ExpectedNotBlockedTxt, StrSubstNo(NextStepUnblockTxt, BlockedVendorNos));
+        exit(false);
+    end;
+
+    // Applies the same conditions as Vendor.CheckBlockedVendOnDocs and returns the vendor's pay-to vendor.
+    local procedure CheckVendor(VendorNo: Code[20]; var CheckedVendorNos: List of [Code[20]]; var BlockedVendorNos: Text; var BlockedVendors: Text): Code[20]
+    var
+        Vendor: Record Vendor;
+        Reasons: Text;
+    begin
+        Vendor.SetLoadFields(Blocked, "Privacy Blocked", "Pay-to Vendor No.");
+        if not Vendor.Get(VendorNo) then
+            exit('');
+        if CheckedVendorNos.Contains(VendorNo) then
+            exit(Vendor."Pay-to Vendor No.");
+        CheckedVendorNos.Add(VendorNo);
+        if Vendor.Blocked = Vendor.Blocked::All then
+            AppendToList(Reasons, BlockedAllTxt);
+        if Vendor."Privacy Blocked" then
+            AppendToList(Reasons, PrivacyBlockedTxt);
+        if Reasons <> '' then begin
+            AppendToList(BlockedVendorNos, VendorNo);
+            AppendToList(BlockedVendors, VendorNo + ' (' + Reasons + ')');
+        end;
+        exit(Vendor."Pay-to Vendor No.");
+    end;
+
+    local procedure AppendToList(var ListText: Text; Value: Text)
+    begin
+        if ListText <> '' then
+            ListText += ', ';
+        ListText += Value;
     end;
 
     local procedure WriteSuccess(var Argument: Record "Message Argument ori"; TemplateName: Code[10]; BatchName: Code[10]; LinesCarriedOut: Integer; OrdersCreated: Integer)
