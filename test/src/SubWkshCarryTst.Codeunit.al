@@ -280,6 +280,35 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         ClearBatch();
     end;
 
+    /// <summary>The refusal returns the batch name and line number as the caller sent them, not the normalized values.</summary>
+    [Test]
+    procedure CarryOut_BlockedVendor_ReceivedAsSent()
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        RequisitionLine: Record "Requisition Line";
+        SentLineNo: Text;
+        SentName: Text;
+    begin
+        // [GIVEN] An accepted line for a blocked vendor.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 2);
+        SetBlocked(Vendor, Vendor.Blocked::All, false);
+        FindLine(RequisitionLine, ProductionOrder."No.");
+        SentName := LowerCase(BatchName);
+        SentLineNo := '0' + Format(RequisitionLine."Line No.", 0, 9);
+        Assert.AreNotEqual(Format(BatchName), SentName, 'The batch name must contain letters.');
+        // [WHEN] The names are sent in lowercase. [THEN] The lowercase batch name comes back in each language.
+        AssertBlockedRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2"}', LowerCase(TemplateName), SentName), 1033), 'journalBatchName', SentName, Vendor."No.");
+        AssertBlockedRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2"}', LowerCase(TemplateName), SentName), 1039), 'journalBatchName', SentName, Vendor."No.");
+        // [WHEN] The line number is sent as text with a leading zero. [THEN] That text comes back.
+        AssertBlockedRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","lineNo":"%3"}', TemplateName, BatchName, SentLineNo), 1033), 'lineNo', SentLineNo, Vendor."No.");
+        AssertLineUnchanged(ProductionOrder."No.", Vendor."No.", 2);
+        SetBlocked(Vendor, Vendor.Blocked::" ", false);
+        ClearBatch();
+    end;
+
     /// <summary>A line that is not accepted does not count, so its blocked vendor does not stop the batch.</summary>
     [Test]
     procedure CarryOut_UnacceptedBlockedLine_Ignored()

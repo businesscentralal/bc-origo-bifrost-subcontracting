@@ -333,7 +333,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
             exit;
         end;
 
-        if not RejectBlockedVendors(Argument, TemplateName, BatchName, HasLineNo, LineNo) then
+        if not RejectBlockedVendors(Argument, RequestJson, TemplateName, BatchName, HasLineNo, LineNo) then
             exit;
 
         CollectProdOrderNos(TemplateName, BatchName, HasLineNo, LineNo, ProdOrderNos);
@@ -354,14 +354,14 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
     end;
 
     // Req. Wksh.-Make Order commits after each order, so every vendor is checked before the report starts.
-    local procedure RejectBlockedVendors(var Argument: Record "Message Argument ori"; TemplateName: Code[10]; BatchName: Code[10]; HasLineNo: Boolean; LineNo: Integer): Boolean
+    local procedure RejectBlockedVendors(var Argument: Record "Message Argument ori"; RequestJson: JsonObject; TemplateName: Code[10]; BatchName: Code[10]; HasLineNo: Boolean; LineNo: Integer): Boolean
     var
         RequisitionLine: Record "Requisition Line";
+        ReceivedToken: JsonToken;
         CheckedVendorNos: List of [Code[20]];
         BlockedVendorNos: Text;
         BlockedVendors: Text;
         ParameterName: Text;
-        ReceivedValue: Text;
         PayToVendorNo: Code[20];
     begin
         FilterBatch(RequisitionLine, TemplateName, BatchName, HasLineNo, LineNo);
@@ -381,12 +381,11 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
             exit(true);
 
         ParameterName := 'journalBatchName';
-        ReceivedValue := BatchName;
-        if HasLineNo then begin
+        if HasLineNo then
             ParameterName := 'lineNo';
-            ReceivedValue := Format(LineNo, 0, 9);
-        end;
-        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(BlockedVendorErr, BlockedVendors), ParameterName, ReceivedValue, ExpectedNotBlockedTxt, StrSubstNo(NextStepUnblockTxt, BlockedVendorNos));
+        // Return the value as the caller sent it, not the normalized code or number.
+        RequestJson.Get(ParameterName, ReceivedToken);
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(BlockedVendorErr, BlockedVendors), ParameterName, ReceivedToken.AsValue().AsText(), ExpectedNotBlockedTxt, StrSubstNo(NextStepUnblockTxt, BlockedVendorNos));
         exit(false);
     end;
 
