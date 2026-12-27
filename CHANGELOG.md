@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- #74: `Subcontracting.Setup.Configure` (codeunit 10036921) refuses `defaultComponentLocation` Company without Location Code in Company Information, and Manufacturing without Components at Location in Manufacturing Setup, with `PreconditionFailed` and a next step, before anything is written. It applies only when Legacy Subcontracting is off or gone. The help states the condition of each value. Tests in 97334.
 - #73: `Subcontracting.Worksheet.CarryOut` directs a missing `lineNo` to `Data.Records.Get` on Requisition Line and an existing worksheet line, in English and Icelandic. Malformed values retain whole-number advice; runtime help uses the same missing-line guidance. Regression tests extend codeunit 97314. No new object IDs.
 - #70: `Subcontracting.DispatchList.Get` and `Subcontracting.Worksheet.ShowCard` now tell callers to remove unknown keys or consult `Help.Implementation.Get`, in English and Icelandic. Malformed text values have a separate correction step; missing-key guidance is unchanged. Dispatcher regression tests in 97320 and 97340 check recovery and no business writes. No new object IDs. The four write types remain outside this change (#69).
 
