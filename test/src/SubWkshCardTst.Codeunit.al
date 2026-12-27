@@ -1,5 +1,8 @@
 namespace Origo.Bifrost.Subcontracting.Test;
 
+using Microsoft.Purchases.Document;
+using Microsoft.Purchases.Archive;
+using Microsoft.CRM.Interaction;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Requisition;
 using Microsoft.Manufacturing.Document;
@@ -326,6 +329,118 @@ codeunit 97340 "Sub Wksh Card Tst ori"
     local procedure LineRequest(RequisitionLine: Record "Requisition Line"; Extra: Text): Text
     begin
         exit(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","lineNo":%3%4}', RequisitionLine."Worksheet Template Name", RequisitionLine."Journal Batch Name", Format(RequisitionLine."Line No.", 0, 9), Extra));
+    end;
+
+    /// <summary>Issue 70: removing an unknown key advances validation without business writes in both languages.</summary>
+    [Test]
+    procedure ShowCard_UnknownKey_RecoveryBilingual()
+    var
+        OriginalLanguage: Integer;
+    begin
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        OriginalLanguage := GlobalLanguage();
+        CheckUnknownKeyRecovery(1033);
+        CheckUnknownKeyRecovery(1039);
+        GlobalLanguage(OriginalLanguage);
+    end;
+
+    /// <summary>Issue 70: missing and malformed text keys have distinct recovery guidance in both languages.</summary>
+    [Test]
+    procedure ShowCard_TextRecovery_Bilingual()
+    var
+        OriginalLanguage: Integer;
+    begin
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        OriginalLanguage := GlobalLanguage();
+        CheckTextRecovery(1033);
+        CheckTextRecovery(1039);
+        GlobalLanguage(OriginalLanguage);
+    end;
+
+    local procedure CheckUnknownKeyRecovery(LanguageId: Integer)
+    var
+        Request: JsonObject;
+        UnknownNextStep: Text;
+        RecordNextStep: Text;
+        ExpectedKeys: Text;
+    begin
+        GlobalLanguage(LanguageId);
+        UnknownNextStep := 'Remove this key or consult Help.Implementation.Get for the declared parameters.';
+        RecordNextStep := 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.';
+        ExpectedKeys := 'One of the keys systemId, worksheetTemplateName, journalBatchName, lineNo or include';
+        if LanguageId = 1039 then begin
+            UnknownNextStep := 'Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.';
+            RecordNextStep := 'Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.';
+            ExpectedKeys := 'Einn af lyklunum systemId, worksheetTemplateName, journalBatchName, lineNo eða include';
+        end;
+        Request.ReadFrom('{"worksheetTemplateName":"X70NONE","journalBatchName":"X70NONE","lineNo":10000,"include":["item","workCenter"]}');
+        Request.Add('m12UnknownKey', true);
+        AssertRecovery(Format(Request), 'UnknownParameter', 'm12UnknownKey', UnknownNextStep, ExpectedKeys);
+        Request.Remove('m12UnknownKey');
+        AssertRecovery(Format(Request), 'RecordNotFound', 'lineNo', RecordNextStep, '');
+        Request.Replace('worksheetTemplateName', 'X12345678X');
+        Request.Replace('journalBatchName', 'X12345678X');
+        AssertRecovery(Format(Request), 'RecordNotFound', 'lineNo', RecordNextStep, '');
+    end;
+
+    local procedure CheckTextRecovery(LanguageId: Integer)
+    var
+        MissingNextStep: Text;
+        CorrectNextStep: Text;
+    begin
+        GlobalLanguage(LanguageId);
+        MissingNextStep := 'Send systemId alone, or worksheetTemplateName, journalBatchName and lineNo together.';
+        CorrectNextStep := 'Correct the value of this key and call again.';
+        if LanguageId = 1039 then begin
+            MissingNextStep := 'Sendu systemId eitt sér, eða worksheetTemplateName, journalBatchName og lineNo saman.';
+            CorrectNextStep := 'Leiðréttu gildi þessa lykils og kallaðu aftur.';
+        end;
+        AssertRecovery('{"worksheetTemplateName":"X70NONE","lineNo":10000}', 'MissingParameter', 'journalBatchName', MissingNextStep, '');
+        AssertRecovery('{"worksheetTemplateName":"","journalBatchName":"X70NONE","lineNo":10000}', 'MissingParameter', 'worksheetTemplateName', MissingNextStep, '');
+        AssertRecovery('{"worksheetTemplateName":null,"journalBatchName":"X70NONE","lineNo":10000}', 'MissingParameter', 'worksheetTemplateName', MissingNextStep, '');
+        AssertRecovery('{"worksheetTemplateName":{},"journalBatchName":"X70NONE","lineNo":10000}', 'InvalidParameterFormat', 'worksheetTemplateName', CorrectNextStep, '');
+        AssertRecovery('{"worksheetTemplateName":[],"journalBatchName":"X70NONE","lineNo":10000}', 'InvalidParameterFormat', 'worksheetTemplateName', CorrectNextStep, '');
+        AssertRecovery('{"worksheetTemplateName":"12345678901","journalBatchName":"X70NONE","lineNo":10000}', 'InvalidParameterFormat', 'worksheetTemplateName', CorrectNextStep, '');
+        AssertRecovery('{"worksheetTemplateName":"X70NONE","journalBatchName":{},"lineNo":10000}', 'InvalidParameterFormat', 'journalBatchName', CorrectNextStep, '');
+        AssertRecovery('{"worksheetTemplateName":"X70NONE","journalBatchName":"12345678901","lineNo":10000}', 'InvalidParameterFormat', 'journalBatchName', CorrectNextStep, '');
+    end;
+
+    local procedure AssertRecovery(RequestText: Text; ExpectedCode: Text; ExpectedParameter: Text; ExpectedNextStep: Text; ExpectedKeys: Text)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        InteractionLogEntry: Record "Interaction Log Entry";
+        RequisitionLine: Record "Requisition Line";
+        Response: JsonObject;
+        CountsBefore: array[5] of Integer;
+    begin
+        CountsBefore[1] := PurchaseHeader.Count();
+        CountsBefore[2] := PurchaseLine.Count();
+        CountsBefore[3] := PurchaseHeaderArchive.Count();
+        CountsBefore[4] := InteractionLogEntry.Count();
+        CountsBefore[5] := RequisitionLine.Count();
+        Response := RunJson(RequestText);
+        Assert.AreEqual('Error', RecoveryTextAt(Response, 'status'), Format(Response));
+        Assert.AreEqual(ExpectedCode, RecoveryTextAt(Response, 'code'), Format(Response));
+        Assert.AreEqual(ExpectedParameter, RecoveryTextAt(Response, 'parameter'), Format(Response));
+        Assert.AreEqual(ExpectedNextStep, RecoveryTextAt(Response, 'nextStep'), Format(Response));
+        if ExpectedKeys <> '' then
+            Assert.AreEqual(ExpectedKeys, RecoveryTextAt(Response, 'expected'), Format(Response));
+        Assert.IsFalse(Format(Response).Contains('stagingId'), 'A refusal must not stage a file.');
+        Assert.AreEqual(CountsBefore[1], PurchaseHeader.Count(), 'Purchase headers changed.');
+        Assert.AreEqual(CountsBefore[2], PurchaseLine.Count(), 'Purchase lines changed.');
+        Assert.AreEqual(CountsBefore[3], PurchaseHeaderArchive.Count(), 'Purchase archives changed.');
+        Assert.AreEqual(CountsBefore[4], InteractionLogEntry.Count(), 'Interaction log changed.');
+        Assert.AreEqual(CountsBefore[5], RequisitionLine.Count(), 'Requisition lines changed.');
+    end;
+
+    local procedure RecoveryTextAt(Response: JsonObject; KeyName: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        Assert.IsTrue(Response.Get(KeyName, Token), 'Missing response key: ' + KeyName);
+        exit(Token.AsValue().AsText());
     end;
 
     local procedure Initialize()

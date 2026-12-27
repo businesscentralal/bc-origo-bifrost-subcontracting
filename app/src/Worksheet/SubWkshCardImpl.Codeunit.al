@@ -35,7 +35,8 @@ codeunit 10036931 "Sub Wksh Card Impl ori" implements "Msg Interface ori", "Msg 
         InventoryRestrictedTxt: Label 'You cannot read item ledger entries, so item.inventory is left out.', Comment = 'is-IS=Þú hefur ekki lesheimild á birgðafærslur, svo item.inventory er sleppt.';
         NextStepPermissionTxt: Label 'Ask an administrator to assign a permission set that reads requisition worksheet lines in addition to BIFROST Subc ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem les línur beiðnivinnublaðs til viðbótar við BIFROST Subc ori.';
         NextStepSectionTxt: Label 'Ask an administrator for read permission on that table, or leave the section out of include.', Comment = 'is-IS=Biddu stjórnanda um lesheimild á töflunni, eða slepptu hlutanum úr include.';
-        NextStepProvideTxt: Label 'Send the key in data and call again.', Comment = 'is-IS=Sendu lykilinn í data og kallaðu aftur.';
+        NextStepUnknownTxt: Label 'Remove this key or consult Help.Implementation.Get for the declared parameters.', Comment = 'is-IS=Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.';
+        NextStepCorrectTxt: Label 'Correct the value of this key and call again.', Comment = 'is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.';
         NextStepSelectorTxt: Label 'Send systemId alone, or worksheetTemplateName, journalBatchName and lineNo together.', Comment = 'is-IS=Sendu systemId eitt sér, eða worksheetTemplateName, journalBatchName og lineNo saman.';
         NextStepLineTxt: Label 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.', Comment = 'is-IS=Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.';
         NextStepTemplateTxt: Label 'Send a line from a subcontracting worksheet. Subcontracting.Setup.Configure names the subcontracting template and batch.', Comment = 'is-IS=Sendu línu úr undirverktakavinnublaði. Subcontracting.Setup.Configure tilgreinir undirverktakasniðmát og hóp.';
@@ -622,7 +623,7 @@ codeunit 10036931 "Sub Wksh Card Impl ori" implements "Msg Interface ori", "Msg 
             exit(false);
         end;
         if not Token.IsValue() then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectStringTxt, NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectStringTxt, NextStepCorrectTxt);
             exit(false);
         end;
         if Token.AsValue().IsNull() then
@@ -634,7 +635,7 @@ codeunit 10036931 "Sub Wksh Card Impl ori" implements "Msg Interface ori", "Msg 
             exit(false);
         end;
         if StrLen(Value) > MaxLength then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepCorrectTxt);
             exit(false);
         end;
         Result := Value;
@@ -647,7 +648,7 @@ codeunit 10036931 "Sub Wksh Card Impl ori" implements "Msg Interface ori", "Msg 
     begin
         foreach KeyName in RequestJson.Keys() do
             if not (KeyName in ['systemId', 'worksheetTemplateName', 'journalBatchName', 'lineNo', 'include']) then begin
-                Argument.RespondWithError("Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownKeyErr, KeyName), KeyName, '', ExpectKnownKeysTxt, NextStepProvideTxt);
+                Argument.RespondWithError("Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownKeyErr, KeyName), KeyName, '', ExpectKnownKeysTxt, NextStepUnknownTxt);
                 exit(false);
             end;
         exit(true);
