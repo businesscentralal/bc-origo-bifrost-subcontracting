@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- #70: `Subcontracting.DispatchList.Get` and `Subcontracting.Worksheet.ShowCard` now tell callers to remove unknown keys or consult `Help.Implementation.Get`, in English and Icelandic. Malformed text values have a separate correction step; missing-key guidance is unchanged. Dispatcher regression tests in 97320 and 97340 check recovery and no business writes. No new object IDs. The four write types remain outside this change (#69).
+
 - #67: `Subcontracting.Worksheet.CarryOut` (codeunit 10036897) checks for blocked vendors before the standard report starts. A vendor with Blocked = All or Privacy Blocked, or a pay-to vendor with such a block, on an accepted line that creates a new order refuses the whole call. The refusal lists every blocked vendor and has a next step in English and Icelandic, returns the batch name or line number in `received` exactly as it was sent, and no purchase order is created for the other vendors in the batch. **Changed error code:** this case answered `BusinessCentralError` in 29.0.1.0 and now answers `PreconditionFailed`. Other Business Central errors still answer `BusinessCentralError`, and their help now says that orders finished before the error can remain. Tests in 97314. No new object IDs.
 
 - #68: a new test in 97360, `Reopen_NoWriteGate_PermissionDenied`, sends `Subcontracting.WIPLedger.Reopen` through the dispatcher as a caller without the WIP write permission, in English and Icelandic. It checks the refusal code, text and next step, and that the order and its WIP entries are unchanged. Test-only; new test codeunit 97364, no product changes.

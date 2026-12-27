@@ -189,6 +189,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType MissingKeyErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 4274118669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the value of this key and call again.</source>
+          <target>Leiðréttu gildi þessa lykils og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepCorrectTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2041970528 - NamedType 112145729" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send a language code from the Languages page, or leave languageCode out to use the vendor language.</source>
           <target>Sendu tungumálakóða af síðunni Tungumál, eða slepptu languageCode til að nota tungumál lánardrottins.</target>
@@ -218,6 +224,12 @@
           <target>Slökktu á eldri undirverktöku í framleiðslugrunni og kallaðu svo aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Slökktu á eldri undirverktöku í framleiðslugrunni og kallaðu svo aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepSetupTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - NamedType 467107999" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove this key or consult Help.Implementation.Get for the declared parameters.</source>
+          <target>Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType NextStepUnknownTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2041970528 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
           <source>User %1 does not have permission to read purchase orders, so the dispatch list cannot be produced.</source>
@@ -1071,6 +1083,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType MissingKeyErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 4274118669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the value of this key and call again.</source>
+          <target>Leiðréttu gildi þessa lykils og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepCorrectTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1507249917 - NamedType 4199209307" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send include as a list of item, workCenter and routingLine, or leave it out.</source>
           <target>Sendu include sem lista af item, workCenter og routingLine, eða slepptu því.</target>
@@ -1089,12 +1107,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasamstæðu sem les línur beiðnivinnublaðs til viðbótar við BIFROST Subc ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepPermissionTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1507249917 - NamedType 1284506242" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send the key in data and call again.</source>
-          <target>Sendu lykilinn í data og kallaðu aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu lykilinn í data og kallaðu aftur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepProvideTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1507249917 - NamedType 3674579736" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator for read permission on that table, or leave the section out of include.</source>
           <target>Biddu stjórnanda um lesheimild á töflunni, eða slepptu hlutanum úr include.</target>
@@ -1112,6 +1124,12 @@
           <target>Sendu línu úr undirverktakavinnublaði. Subcontracting.Setup.Configure tilgreinir undirverktakasniðmát og hóp.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu línu úr undirverktakavinnublaði. Subcontracting.Setup.Configure tilgreinir undirverktakasniðmát og hóp.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepTemplateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - NamedType 467107999" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove this key or consult Help.Implementation.Get for the declared parameters.</source>
+          <target>Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType NextStepUnknownTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1507249917 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
           <source>User %1 does not have permission to read requisition worksheet lines.</source>
