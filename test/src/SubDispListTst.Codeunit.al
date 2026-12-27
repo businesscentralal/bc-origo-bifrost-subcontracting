@@ -238,7 +238,7 @@ codeunit 97320 "Sub Disp List Tst ori"
         AssertRecovery(Format(Request), 'UnknownParameter', 'm12UnknownKey', UnknownNextStep, ExpectedKeys);
         Request.Remove('m12UnknownKey');
         AssertRecovery(Format(Request), 'RecordNotFound', 'purchaseOrderNo', RecordNextStep, '');
-        Request.Replace('purchaseOrderNo', 'X1234567890123456789X');
+        Request.Replace('purchaseOrderNo', 'X123456789012345678X');
         AssertRecovery(Format(Request), 'RecordNotFound', 'purchaseOrderNo', RecordNextStep, '');
     end;
 
@@ -279,7 +279,7 @@ codeunit 97320 "Sub Disp List Tst ori"
         CountsBefore[3] := PurchaseHeaderArchive.Count();
         CountsBefore[4] := InteractionLogEntry.Count();
         CountsBefore[5] := RequisitionLine.Count();
-        Response := RunJson(RequestText);
+        Response := RunRecovery(RequestText);
         Assert.AreEqual('Error', RecoveryTextAt(Response, 'status'), Format(Response));
         Assert.AreEqual(ExpectedCode, RecoveryTextAt(Response, 'code'), Format(Response));
         Assert.AreEqual(ExpectedParameter, RecoveryTextAt(Response, 'parameter'), Format(Response));
@@ -292,6 +292,28 @@ codeunit 97320 "Sub Disp List Tst ori"
         Assert.AreEqual(CountsBefore[3], PurchaseHeaderArchive.Count(), 'Purchase archives changed.');
         Assert.AreEqual(CountsBefore[4], InteractionLogEntry.Count(), 'Interaction log changed.');
         Assert.AreEqual(CountsBefore[5], RequisitionLine.Count(), 'Requisition lines changed.');
+    end;
+
+    local procedure RunRecovery(RequestText: Text) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseText: Text;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        RequestContent.AddText(RequestText);
+        // Execute uses the setup language; pass the test language through the public dispatcher explicitly.
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.DispatchList.Get", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, GlobalLanguage(), MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
     end;
 
     local procedure RecoveryTextAt(Response: JsonObject; KeyName: Text): Text

@@ -11,6 +11,7 @@ using Microsoft.Manufacturing.WorkCenter;
 using Microsoft.Purchases.Vendor;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>
 /// Tests Subcontracting.Worksheet.ShowCard through the Foundation dispatcher on self-created data (issue #5).
@@ -420,7 +421,7 @@ codeunit 97340 "Sub Wksh Card Tst ori"
         CountsBefore[3] := PurchaseHeaderArchive.Count();
         CountsBefore[4] := InteractionLogEntry.Count();
         CountsBefore[5] := RequisitionLine.Count();
-        Response := RunJson(RequestText);
+        Response := RunRecovery(RequestText);
         Assert.AreEqual('Error', RecoveryTextAt(Response, 'status'), Format(Response));
         Assert.AreEqual(ExpectedCode, RecoveryTextAt(Response, 'code'), Format(Response));
         Assert.AreEqual(ExpectedParameter, RecoveryTextAt(Response, 'parameter'), Format(Response));
@@ -433,6 +434,28 @@ codeunit 97340 "Sub Wksh Card Tst ori"
         Assert.AreEqual(CountsBefore[3], PurchaseHeaderArchive.Count(), 'Purchase archives changed.');
         Assert.AreEqual(CountsBefore[4], InteractionLogEntry.Count(), 'Interaction log changed.');
         Assert.AreEqual(CountsBefore[5], RequisitionLine.Count(), 'Requisition lines changed.');
+    end;
+
+    local procedure RunRecovery(RequestText: Text) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseText: Text;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        RequestContent.AddText(RequestText);
+        // Execute uses the setup language; pass the test language through the public dispatcher explicitly.
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.Worksheet.ShowCard", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, GlobalLanguage(), MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
     end;
 
     local procedure RecoveryTextAt(Response: JsonObject; KeyName: Text): Text
