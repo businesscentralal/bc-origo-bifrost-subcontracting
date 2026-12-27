@@ -549,6 +549,18 @@
           <note from="Developer" annotates="general" priority="2">%1 = batch name, %2 = template name||is-IS=Beiðnihópur %1 fannst ekki á sniðmáti %2.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType BatchMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 3542419097" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Code is blank in Company Information, so defaultComponentLocation Company cannot be saved.</source>
+          <target>Reiturinn Kóði birgðageymslu í Stofngögnum er auður, því er ekki hægt að vista defaultComponentLocation með gildinu Company.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Reiturinn Kóði birgðageymslu í Stofngögnum er auður, því er ekki hægt að vista defaultComponentLocation með gildinu Company.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType CompanyLocationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1542108552" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Code in Company Information</source>
+          <target>Kóði birgðageymslu í Stofngögnum</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Kóði birgðageymslu í Stofngögnum</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType CompanyLocationExpectedTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1304386825 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Saves the subcontracting worksheet template and batch on Manufacturing Setup and completes the Subcontracting assisted setup.</source>
           <target>Vistar sniðmát og hóp undirverktakavinnublaðs á framleiðsluuppsetningu og lýkur aðstoðaðri uppsetningu undirverktaka.</target>
@@ -579,6 +591,18 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera Purchase, Company eða Manufacturing.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType InvalidLocationErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1692282572" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Components at Location is blank in Manufacturing Setup, so defaultComponentLocation Manufacturing cannot be saved.</source>
+          <target>Reiturinn Íhlutir á staðnum í Framleiðslugrunni er auður, því er ekki hægt að vista defaultComponentLocation með gildinu Manufacturing.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Reiturinn Íhlutir á staðnum í Framleiðslugrunni er auður, því er ekki hægt að vista defaultComponentLocation með gildinu Manufacturing.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType ManufacturingLocationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1291762525" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Components at Location in Manufacturing Setup</source>
+          <target>Íhlutir á staðnum í Framleiðslugrunni</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Íhlutir á staðnum í Framleiðslugrunni</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType ManufacturingLocationExpectedTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1304386825 - NamedType 1575191754" size-unit="char" translate="yes" xml:space="preserve">
           <source>Provide %1.</source>
           <target>Tilgreindu %1.</target>
@@ -590,6 +614,12 @@
           <target>Sendu true eða false.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu true eða false.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepBooleanTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 1794611761" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fill in Location Code in Company Information, or send another value.</source>
+          <target>Fylltu út reitinn Kóði birgðageymslu í Stofngögnum eða sendu annað gildi.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fylltu út reitinn Kóði birgðageymslu í Stofngögnum eða sendu annað gildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepCompanyLocationTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1304386825 - NamedType 4016028618" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send Standard or Prod. Order Component.</source>
@@ -608,6 +638,12 @@
           <target>Sendu Purchase, Company eða Manufacturing.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu Purchase, Company eða Manufacturing.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepLocationTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 258414228" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fill in Components at Location in Manufacturing Setup, or send another value.</source>
+          <target>Fylltu út reitinn Íhlutir á staðnum í Framleiðslugrunni eða sendu annað gildi.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fylltu út reitinn Íhlutir á staðnum í Framleiðslugrunni eða sendu annað gildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepManufacturingLocationTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1304386825 - NamedType 1735036322" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign a permission set that can modify Manufacturing Setup, in addition to BIFROST Subc ori.</source>

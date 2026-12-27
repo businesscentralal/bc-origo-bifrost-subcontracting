@@ -101,7 +101,7 @@ codeunit 10036964 "Sub App Status ori"
         HasWorksheet := RequisitionWkshName.Get(TemplateName, BatchName);
     end;
 
-    local procedure ReadLegacy(ManufacturingSetup: Record "Manufacturing Setup"; var LegacyKnown: Boolean; var LegacyOff: Boolean)
+    internal procedure ReadLegacy(ManufacturingSetup: Record "Manufacturing Setup"; var LegacyKnown: Boolean; var LegacyOff: Boolean)
     var
         SetupRef: RecordRef;
         LegacyField: FieldRef;
