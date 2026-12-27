@@ -29,6 +29,8 @@ codeunit 10036906 "Sub Disp List Impl ori" implements "Msg Interface ori", "Msg 
         PermissionExpectedTxt: Label 'read permission on purchase headers and purchase lines', Comment = 'is-IS=lesheimild á innkaupahausa og innkaupalínur';
         AtMostTxt: Label 'At most %1 characters', Comment = '%1 = max length||is-IS=Mest %1 stafir';
         NextStepProvideTxt: Label 'Send the key in data and call again.', Comment = 'is-IS=Sendu lykilinn í data og kallaðu aftur.';
+        NextStepUnknownTxt: Label 'Remove this key or consult Help.Implementation.Get for the declared parameters.', Comment = 'is-IS=Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.';
+        NextStepCorrectTxt: Label 'Correct the value of this key and call again.', Comment = 'is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.';
         NextStepOrderTxt: Label 'Send the number of a subcontracting purchase order that has subcontracting lines.', Comment = 'is-IS=Sendu númer undirverktakapöntunar sem hefur undirverktakalínur.';
         NextStepLanguageTxt: Label 'Send a language code from the Languages page, or leave languageCode out to use the vendor language.', Comment = 'is-IS=Sendu tungumálakóða af síðunni Tungumál, eða slepptu languageCode til að nota tungumál lánardrottins.';
         NextStepSetupTxt: Label 'Turn off Legacy Subcontracting in Manufacturing Setup, then call again.', Comment = 'is-IS=Slökktu á eldri undirverktöku í framleiðslugrunni og kallaðu svo aftur.';
@@ -383,7 +385,7 @@ codeunit 10036906 "Sub Disp List Impl ori" implements "Msg Interface ori", "Msg 
         Keys := RequestJson.Keys();
         foreach KeyName in Keys do
             if (KeyName <> 'purchaseOrderNo') and (KeyName <> 'languageCode') then begin
-                Argument.RespondWithError("Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownKeyErr, KeyName), KeyName, '', ExpectKnownKeysTxt, NextStepProvideTxt);
+                Argument.RespondWithError("Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownKeyErr, KeyName), KeyName, '', ExpectKnownKeysTxt, NextStepUnknownTxt);
                 exit(false);
             end;
         exit(true);
@@ -397,7 +399,7 @@ codeunit 10036906 "Sub Disp List Impl ori" implements "Msg Interface ori", "Msg 
         Result := '';
         if RequestJson.Get(KeyName, Token) then
             if not Token.IsValue() then begin
-                Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectStringTxt, NextStepProvideTxt);
+                Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectStringTxt, NextStepCorrectTxt);
                 exit(false);
             end;
         if not RequestJson.Get(KeyName, Token) or Token.AsValue().IsNull() then begin
@@ -411,7 +413,7 @@ codeunit 10036906 "Sub Disp List Impl ori" implements "Msg Interface ori", "Msg 
             exit(false);
         end;
         if StrLen(Value) > MaxLength then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepCorrectTxt);
             exit(false);
         end;
         Result := Value;

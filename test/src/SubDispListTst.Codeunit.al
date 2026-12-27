@@ -1,5 +1,6 @@
 namespace Origo.Bifrost.Subcontracting.Test;
 
+using Microsoft.Inventory.Requisition;
 using Microsoft.CRM.Interaction;
 using Microsoft.CRM.Setup;
 using Microsoft.Inventory.Item;
@@ -188,6 +189,139 @@ codeunit 97320 "Sub Disp List Tst ori"
         LibraryLowerPermissions.SetOutsideO365Scope();
         // [THEN] The call is refused with PermissionDenied and nothing is staged.
         AssertRefused(ResponseText, 'PermissionDenied');
+    end;
+
+    /// <summary>Issue 70: removing an unknown key advances validation without business writes in both languages.</summary>
+    [Test]
+    procedure DispatchList_UnknownKey_RecoveryBilingual()
+    var
+        OriginalLanguage: Integer;
+    begin
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        OriginalLanguage := GlobalLanguage();
+        CheckUnknownKeyRecovery(1033);
+        CheckUnknownKeyRecovery(1039);
+        GlobalLanguage(OriginalLanguage);
+    end;
+
+    /// <summary>Issue 70: missing and malformed text keys have distinct recovery guidance in both languages.</summary>
+    [Test]
+    procedure DispatchList_TextRecovery_Bilingual()
+    var
+        OriginalLanguage: Integer;
+    begin
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        OriginalLanguage := GlobalLanguage();
+        CheckTextRecovery(1033);
+        CheckTextRecovery(1039);
+        GlobalLanguage(OriginalLanguage);
+    end;
+
+    local procedure CheckUnknownKeyRecovery(LanguageId: Integer)
+    var
+        Request: JsonObject;
+        UnknownNextStep: Text;
+        RecordNextStep: Text;
+        ExpectedKeys: Text;
+    begin
+        GlobalLanguage(LanguageId);
+        UnknownNextStep := 'Remove this key or consult Help.Implementation.Get for the declared parameters.';
+        RecordNextStep := 'Send the number of a subcontracting purchase order that has subcontracting lines.';
+        ExpectedKeys := 'One of the keys purchaseOrderNo or languageCode';
+        if LanguageId = 1039 then begin
+            UnknownNextStep := 'Fjarlægðu þennan lykil eða skoðaðu Help.Implementation.Get til að sjá skilgreind viðföng.';
+            RecordNextStep := 'Sendu númer undirverktakapöntunar sem hefur undirverktakalínur.';
+            ExpectedKeys := 'Einn af lyklunum purchaseOrderNo eða languageCode';
+        end;
+        Request.ReadFrom('{"purchaseOrderNo":"X70NONE"}');
+        Request.Add('m12UnknownKey', true);
+        AssertRecovery(Format(Request), 'UnknownParameter', 'm12UnknownKey', UnknownNextStep, ExpectedKeys);
+        Request.Remove('m12UnknownKey');
+        AssertRecovery(Format(Request), 'RecordNotFound', 'purchaseOrderNo', RecordNextStep, '');
+        Request.Replace('purchaseOrderNo', 'X123456789012345678X');
+        AssertRecovery(Format(Request), 'RecordNotFound', 'purchaseOrderNo', RecordNextStep, '');
+    end;
+
+    local procedure CheckTextRecovery(LanguageId: Integer)
+    var
+        MissingNextStep: Text;
+        CorrectNextStep: Text;
+    begin
+        GlobalLanguage(LanguageId);
+        MissingNextStep := 'Send the key in data and call again.';
+        CorrectNextStep := 'Correct the value of this key and call again.';
+        if LanguageId = 1039 then begin
+            MissingNextStep := 'Sendu lykilinn í data og kallaðu aftur.';
+            CorrectNextStep := 'Leiðréttu gildi þessa lykils og kallaðu aftur.';
+        end;
+        AssertRecovery('{}', 'MissingParameter', 'purchaseOrderNo', MissingNextStep, '');
+        AssertRecovery('{"purchaseOrderNo":""}', 'MissingParameter', 'purchaseOrderNo', MissingNextStep, '');
+        AssertRecovery('{"purchaseOrderNo":null}', 'MissingParameter', 'purchaseOrderNo', MissingNextStep, '');
+        AssertRecovery('{"purchaseOrderNo":{}}', 'InvalidParameterFormat', 'purchaseOrderNo', CorrectNextStep, '');
+        AssertRecovery('{"purchaseOrderNo":[]}', 'InvalidParameterFormat', 'purchaseOrderNo', CorrectNextStep, '');
+        AssertRecovery('{"purchaseOrderNo":"123456789012345678901"}', 'InvalidParameterFormat', 'purchaseOrderNo', CorrectNextStep, '');
+        AssertRecovery('{"purchaseOrderNo":"X70NONE","languageCode":{}}', 'InvalidParameterFormat', 'languageCode', CorrectNextStep, '');
+        AssertRecovery('{"purchaseOrderNo":"X70NONE","languageCode":"12345678901"}', 'InvalidParameterFormat', 'languageCode', CorrectNextStep, '');
+    end;
+
+    local procedure AssertRecovery(RequestText: Text; ExpectedCode: Text; ExpectedParameter: Text; ExpectedNextStep: Text; ExpectedKeys: Text)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        InteractionLogEntry: Record "Interaction Log Entry";
+        RequisitionLine: Record "Requisition Line";
+        Response: JsonObject;
+        CountsBefore: array[5] of Integer;
+    begin
+        CountsBefore[1] := PurchaseHeader.Count();
+        CountsBefore[2] := PurchaseLine.Count();
+        CountsBefore[3] := PurchaseHeaderArchive.Count();
+        CountsBefore[4] := InteractionLogEntry.Count();
+        CountsBefore[5] := RequisitionLine.Count();
+        Response := RunRecovery(RequestText);
+        Assert.AreEqual('Error', RecoveryTextAt(Response, 'status'), Format(Response));
+        Assert.AreEqual(ExpectedCode, RecoveryTextAt(Response, 'code'), Format(Response));
+        Assert.AreEqual(ExpectedParameter, RecoveryTextAt(Response, 'parameter'), Format(Response));
+        Assert.AreEqual(ExpectedNextStep, RecoveryTextAt(Response, 'nextStep'), Format(Response));
+        if ExpectedKeys <> '' then
+            Assert.AreEqual(ExpectedKeys, RecoveryTextAt(Response, 'expected'), Format(Response));
+        Assert.IsFalse(Format(Response).Contains('stagingId'), 'A refusal must not stage a file.');
+        Assert.AreEqual(CountsBefore[1], PurchaseHeader.Count(), 'Purchase headers changed.');
+        Assert.AreEqual(CountsBefore[2], PurchaseLine.Count(), 'Purchase lines changed.');
+        Assert.AreEqual(CountsBefore[3], PurchaseHeaderArchive.Count(), 'Purchase archives changed.');
+        Assert.AreEqual(CountsBefore[4], InteractionLogEntry.Count(), 'Interaction log changed.');
+        Assert.AreEqual(CountsBefore[5], RequisitionLine.Count(), 'Requisition lines changed.');
+    end;
+
+    local procedure RunRecovery(RequestText: Text) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseText: Text;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        RequestContent.AddText(RequestText);
+        // Execute uses the setup language; pass the test language through the public dispatcher explicitly.
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.DispatchList.Get", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, GlobalLanguage(), MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
+    end;
+
+    local procedure RecoveryTextAt(Response: JsonObject; KeyName: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        Assert.IsTrue(Response.Get(KeyName, Token), 'Missing response key: ' + KeyName);
+        exit(Token.AsValue().AsText());
     end;
 
     local procedure Initialize()
