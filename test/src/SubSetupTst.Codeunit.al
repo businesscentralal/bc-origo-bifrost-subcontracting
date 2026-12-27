@@ -1,6 +1,7 @@
 namespace Origo.Bifrost.Subcontracting.Test;
 
 using Microsoft.Foundation.Company;
+using Microsoft.Inventory.Location;
 using Microsoft.Inventory.Requisition;
 using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.Subcontracting;
@@ -22,8 +23,10 @@ codeunit 97334 "Sub Setup Tst ori"
         OriginalLeadTime: DateFormula;
         OriginalAssistedCompleted: Boolean;
         OriginalInfoLine: Boolean;
+        OriginalLegacy: Boolean;
         OriginalsCaptured: Boolean;
         OriginalBatch: Code[10];
+        OriginalManufacturingLocation: Code[10];
         OriginalLocationCode: Code[10];
         OriginalTemplate: Code[10];
         OriginalComponentLocation: Enum "Components at Location";
@@ -174,30 +177,197 @@ codeunit 97334 "Sub Setup Tst ori"
         RestoreCompany();
     end;
 
-    /// <summary>Choosing Company when the company has no location code is a Business Central refusal and leaves setup unchanged.</summary>
+    /// <summary>Company without a company location code is refused before any write, in English and Icelandic.</summary>
     [Test]
-    procedure Configure_CompanyWithoutLocation_BusinessCentralRefusal()
+    procedure Configure_CompanyWithoutLocation_PreconditionFailed()
+    begin
+        Initialize();
+        SetLegacy(false);
+        SetLocations('', '');
+        AssertLocationRefused('Company', 1033, 'Location Code is blank in Company Information', 'Fill in Location Code in Company Information, or send another value.');
+        AssertLocationRefused('Company', 1039, 'Reiturinn Kóði birgðageymslu í Stofngögnum er auður', 'Fylltu út reitinn Kóði birgðageymslu í Stofngögnum eða sendu annað gildi.');
+        RestoreCompany();
+    end;
+
+    /// <summary>Manufacturing without Components at Location is refused before any write, in English and Icelandic.</summary>
+    [Test]
+    procedure Configure_ManufacturingWithoutLocation_PreconditionFailed()
+    begin
+        Initialize();
+        SetLegacy(false);
+        SetLocations('', '');
+        AssertLocationRefused('Manufacturing', 1033, 'Components at Location is blank in Manufacturing Setup', 'Fill in Components at Location in Manufacturing Setup, or send another value.');
+        AssertLocationRefused('Manufacturing', 1039, 'Reiturinn Íhlutir á staðnum í Framleiðslugrunni er auður', 'Fylltu út reitinn Íhlutir á staðnum í Framleiðslugrunni eða sendu annað gildi.');
+        RestoreCompany();
+    end;
+
+    /// <summary>Each source is saved when the location it needs is filled in; Purchase and an omitted value need nothing.</summary>
+    [Test]
+    procedure Configure_LocationSourceConditionMet_Saved()
+    begin
+        Initialize();
+        SetLegacy(false);
+        SetLocations('', '');
+        AssertLocationSaved('Purchase');
+        Assert.IsTrue(RunText('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG"}').Contains('"status":"Success"'), 'An omitted source needs no location.');
+        SetLocations(TestLocationCode(), '');
+        AssertLocationSaved('Company');
+        SetLocations('', TestLocationCode());
+        AssertLocationSaved('Manufacturing');
+        RestoreCompany();
+    end;
+
+    /// <summary>With Legacy Subcontracting on, Business Central checks neither source, so the calls keep working.</summary>
+    [Test]
+    procedure Configure_LegacyOnBlankLocations_Saved()
+    begin
+        Initialize();
+        if not SetLegacy(true) then begin
+            RestoreCompany();
+            exit;
+        end;
+        SetLocations('', '');
+        AssertLocationSaved('Company');
+        AssertLocationSaved('Manufacturing');
+        RestoreCompany();
+    end;
+
+    /// <summary>A caller without write permission is refused for permission before the location is checked.</summary>
+    [Test]
+    procedure Configure_NoSetupWriteBlankLocation_PermissionDenied()
+    var
+        Runner: Codeunit "Sub Setup Run ori";
+        Ran: Boolean;
+    begin
+        Initialize();
+        SetLegacy(false);
+        SetLocations('', '');
+        Runner.SetRequest(LocationRequest('Company'));
+        LibraryLowerPermissions.SetExactPermissionSet('D365 Read');
+        LibraryLowerPermissions.AddPermissionSet('BIFROST Subc ori');
+        LibraryLowerPermissions.AddPermissionSet('Subc Tst Run ori');
+        Ran := Runner.Run();
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        Assert.IsTrue(Ran, 'The permission refusal must come back as a response: ' + GetLastErrorText());
+        Assert.IsTrue(Runner.GetResponse().Contains('PermissionDenied'), 'The refusal code should be PermissionDenied: ' + Runner.GetResponse());
+        RestoreCompany();
+    end;
+
+    local procedure LocationRequest(Source: Text): Text
+    begin
+        exit(StrSubstNo('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","defaultComponentLocation":"%1"}', Source));
+    end;
+
+    local procedure AssertLocationRefused(Source: Text; LanguageId: Integer; ErrorStart: Text; NextStep: Text)
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+        Before: Enum "Components at Location";
+        TemplateBefore: Code[10];
+        Response: JsonObject;
+        ResponseText: Text;
+    begin
+        TemplateBefore := CurrentTemplate();
+        ManufacturingSetup.Get();
+        Before := ManufacturingSetup."Subc. Default Comp. Location";
+        ResponseText := RunInLanguage(LocationRequest(Source), LanguageId);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
+        Assert.AreEqual('Error', StatusOf(Response), ResponseText);
+        Assert.AreEqual('PreconditionFailed', TextOf(Response, 'code'), ResponseText);
+        Assert.AreEqual('defaultComponentLocation', TextOf(Response, 'parameter'), ResponseText);
+        Assert.AreEqual(Source, TextOf(Response, 'received'), ResponseText);
+        Assert.AreEqual(NextStep, TextOf(Response, 'nextStep'), ResponseText);
+        Assert.IsTrue(ResponseText.Contains(ErrorStart), ResponseText);
+        Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'A refused call must not save the template.');
+        ManufacturingSetup.Get();
+        Assert.AreEqual(Before, ManufacturingSetup."Subc. Default Comp. Location", 'A refused call must not save the source.');
+    end;
+
+    local procedure RunInLanguage(RequestText: Text; LanguageId: Integer) ResponseText: Text
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        PreviousLanguage: Integer;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        Commit();
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        RequestContent.AddText(RequestText);
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.Setup.Configure", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, LanguageId, MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        GlobalLanguage(PreviousLanguage);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+    end;
+
+    local procedure AssertLocationSaved(Source: Text)
+    var
+        Response: JsonObject;
+        ResponseText: Text;
+    begin
+        ResponseText := RunText(LocationRequest(Source));
+        Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
+        Assert.AreEqual('Success', StatusOf(Response), Source + ': ' + ResponseText);
+        Assert.AreEqual(Source, TextOf(Response, 'defaultComponentLocation'), ResponseText);
+    end;
+
+    local procedure TextOf(Response: JsonObject; KeyName: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        if Response.Get(KeyName, Token) then
+            exit(Token.AsValue().AsText());
+    end;
+
+    local procedure TestLocationCode(): Code[10]
+    var
+        Location: Record Location;
+    begin
+        Location.SetRange("Use As In-Transit", false);
+        Location.FindFirst();
+        exit(Location.Code);
+    end;
+
+    local procedure SetLocations(CompanyLocation: Code[10]; ManufacturingLocation: Code[10])
     var
         CompanyInformation: Record "Company Information";
-        Runner: Codeunit "Sub Setup Run ori";
-        TemplateBefore: Code[10];
+        ManufacturingSetup: Record "Manufacturing Setup";
     begin
-        // [GIVEN] The company location code is blank, so the Company component source fails its check.
-        Initialize();
-        TemplateBefore := CurrentTemplate();
         CompanyInformation.Get();
-        CompanyInformation."Location Code" := '';
+        CompanyInformation."Location Code" := CompanyLocation;
         CompanyInformation.Modify();
+        ManufacturingSetup.Get();
+        ManufacturingSetup."Components at Location" := ManufacturingLocation;
+        ManufacturingSetup.Modify();
         Commit();
-        Runner.SetRequest('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","defaultComponentLocation":"Company"}');
-        // [WHEN] Setup is asked to use Company as the component location source.
-        Assert.IsTrue(Runner.Run(), 'A Business Central error must come back as a refusal.');
-        // [THEN] The refusal names Business Central and Manufacturing Setup is unchanged.
-        RestoreCompanyLocation();
-        Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected an error response: ' + Runner.GetResponse());
-        Assert.IsTrue(Runner.GetResponse().Contains('BusinessCentralError'), 'The refusal code should be BusinessCentralError: ' + Runner.GetResponse());
-        Assert.AreEqual(TemplateBefore, CurrentTemplate(), 'A Business Central refusal must not change Manufacturing Setup.');
-        RestoreCompany();
+    end;
+
+    // The switch is obsolete at Microsoft, so it is set by field name. False means the field does not exist.
+    local procedure SetLegacy(Value: Boolean): Boolean
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+        SetupRef: RecordRef;
+        LegacyField: FieldRef;
+        Index: Integer;
+    begin
+        ManufacturingSetup.Get();
+        SetupRef.GetTable(ManufacturingSetup);
+        for Index := 1 to SetupRef.FieldCount() do begin
+            LegacyField := SetupRef.FieldIndex(Index);
+            if LegacyField.Name() = 'Legacy Subcontracting' then begin
+                LegacyField.Value(Value);
+                SetupRef.Modify();
+                Commit();
+                exit(true);
+            end;
+        end;
+        exit(false);
     end;
 
     /// <summary>A user who cannot change Manufacturing Setup is refused with PermissionDenied.</summary>
@@ -288,6 +458,8 @@ codeunit 97334 "Sub Setup Tst ori"
             exit;
         ManufacturingSetup.Get();
         OriginalTemplate := ManufacturingSetup."Subcontracting Template Name";
+        OriginalManufacturingLocation := ManufacturingSetup."Components at Location";
+        OriginalLegacy := LegacyIsOn();
         OriginalBatch := ManufacturingSetup."Subcontracting Batch Name";
         OriginalInfoLine := ManufacturingSetup."Create Prod. Order Info Line";
         OriginalDirectCost := ManufacturingSetup."Component Direct Unit Cost";
@@ -298,6 +470,24 @@ codeunit 97334 "Sub Setup Tst ori"
         CompanyInformation.Get();
         OriginalLocationCode := CompanyInformation."Location Code";
         OriginalsCaptured := true;
+    end;
+
+    local procedure LegacyIsOn(): Boolean
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+        SetupRef: RecordRef;
+        LegacyField: FieldRef;
+        Index: Integer;
+        Result: Boolean;
+    begin
+        ManufacturingSetup.Get();
+        SetupRef.GetTable(ManufacturingSetup);
+        for Index := 1 to SetupRef.FieldCount() do begin
+            LegacyField := SetupRef.FieldIndex(Index);
+            if LegacyField.Name() = 'Legacy Subcontracting' then
+                Result := LegacyField.Value();
+        end;
+        exit(Result);
     end;
 
     local procedure RestoreAssistedSetup()
@@ -319,7 +509,9 @@ codeunit 97334 "Sub Setup Tst ori"
         if not OriginalsCaptured then
             exit;
         RestoreCompanyLocation();
+        SetLegacy(OriginalLegacy);
         ManufacturingSetup.Get();
+        ManufacturingSetup."Components at Location" := OriginalManufacturingLocation;
         ManufacturingSetup."Subcontracting Template Name" := OriginalTemplate;
         ManufacturingSetup."Subcontracting Batch Name" := OriginalBatch;
         ManufacturingSetup."Create Prod. Order Info Line" := OriginalInfoLine;
@@ -475,7 +667,7 @@ codeunit 97334 "Sub Setup Tst ori"
         AssertConfigureRefused('{"worksheetTemplateName":"12345678901","journalBatchName":"S17CFG"}', 'InvalidParameterFormat', 'worksheetTemplateName', CorrectNextStep(LanguageId), LanguageId);
         AssertConfigureRefused('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","defaultComponentLocation":"1234567890123456789012345678901"}', 'InvalidParameterFormat', 'defaultComponentLocation', CorrectNextStep(LanguageId), LanguageId);
         // [WHEN] The template name is a number. [THEN] It is read as text, as before.
-        Assert.AreEqual('RecordNotFound', TextOf(RunInLanguage('{"worksheetTemplateName":987654321,"journalBatchName":"S17CFG"}', LanguageId), 'code'), 'A number is read as its text.');
+        Assert.AreEqual('RecordNotFound', TextOf(ConfigureInLanguage('{"worksheetTemplateName":987654321,"journalBatchName":"S17CFG"}', LanguageId), 'code'), 'A number is read as its text.');
         RestoreCompany();
     end;
 
@@ -493,7 +685,7 @@ codeunit 97334 "Sub Setup Tst ori"
         SetupBefore: Text;
     begin
         SetupBefore := SetupSnapshot();
-        Response := RunInLanguage(RequestText, LanguageId);
+        Response := ConfigureInLanguage(RequestText, LanguageId);
         AssertRefusal(Response, ExpectedCode, KeyName, ExpectedNextStep);
         Assert.AreEqual(SetupBefore, SetupSnapshot(), 'A refusal must not change Manufacturing Setup or the assisted setup.');
     end;
@@ -544,15 +736,7 @@ codeunit 97334 "Sub Setup Tst ori"
         exit('A string');
     end;
 
-    local procedure TextOf(Response: JsonObject; KeyName: Text): Text
-    var
-        Token: JsonToken;
-    begin
-        if Response.Get(KeyName, Token) then
-            exit(Token.AsValue().AsText());
-    end;
-
-    local procedure RunInLanguage(RequestText: Text; LanguageId: Integer) Response: JsonObject
+    local procedure ConfigureInLanguage(RequestText: Text; LanguageId: Integer) Response: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
         ResponseBlob: Codeunit "Temp Blob";

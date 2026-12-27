@@ -1,5 +1,6 @@
 namespace Origo.Bifrost.Subcontracting;
 
+using Microsoft.Foundation.Company;
 using Microsoft.Inventory.Requisition;
 using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.Subcontracting;
@@ -40,6 +41,12 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         NextStepLocationTxt: Label 'Send Purchase, Company or Manufacturing.', Comment = 'is-IS=Sendu Purchase, Company eða Manufacturing.';
         NextStepFormulaTxt: Label 'Send a date formula such as 2D.', Comment = 'is-IS=Sendu dagsetningarformúlu eins og 2D.';
         ExpectedStringTxt: Label 'A string', Comment = 'is-IS=Strengur';
+        CompanyLocationErr: Label 'Location Code is blank in Company Information, so defaultComponentLocation Company cannot be saved.', Comment = 'is-IS=Reiturinn Kóði birgðageymslu í Stofngögnum er auður, því er ekki hægt að vista defaultComponentLocation með gildinu Company.';
+        CompanyLocationExpectedTxt: Label 'Location Code in Company Information', Comment = 'is-IS=Kóði birgðageymslu í Stofngögnum';
+        NextStepCompanyLocationTxt: Label 'Fill in Location Code in Company Information, or send another value.', Comment = 'is-IS=Fylltu út reitinn Kóði birgðageymslu í Stofngögnum eða sendu annað gildi.';
+        ManufacturingLocationErr: Label 'Components at Location is blank in Manufacturing Setup, so defaultComponentLocation Manufacturing cannot be saved.', Comment = 'is-IS=Reiturinn Íhlutir á staðnum í Framleiðslugrunni er auður, því er ekki hægt að vista defaultComponentLocation með gildinu Manufacturing.';
+        ManufacturingLocationExpectedTxt: Label 'Components at Location in Manufacturing Setup', Comment = 'is-IS=Íhlutir á staðnum í Framleiðslugrunni';
+        NextStepManufacturingLocationTxt: Label 'Fill in Components at Location in Manufacturing Setup, or send another value.', Comment = 'is-IS=Fylltu út reitinn Íhlutir á staðnum í Framleiðslugrunni eða sendu annað gildi.';
         DescriptionLbl: Label 'Saves the subcontracting worksheet template and batch on Manufacturing Setup and completes the Subcontracting assisted setup.', MaxLength = 250, Comment = 'is-IS=Vistar sniðmát og hóp undirverktakavinnublaðs á framleiðsluuppsetningu og lýkur aðstoðaðri uppsetningu undirverktaka.';
 
     /// <summary>Reports that subcontracting setup is available.</summary>
@@ -110,7 +117,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         Parameters.Add(ContractMgt.Parameter('createProdOrderInfoLine', 'boolean', false, 'Optional. Whether subcontracting purchase orders include a production order information line.'));
         Parameters.Add(ContractMgt.Parameter('componentDirectUnitCost', 'string', false, 'Optional. Standard or Prod. Order Component.'));
         Parameters.Add(ContractMgt.Parameter('componentTransferLeadTime', 'string', false, 'Optional date formula for the component transfer lead time, such as 2D.'));
-        Parameters.Add(ContractMgt.Parameter('defaultComponentLocation', 'string', false, 'Optional source of the default component location: Purchase, Company or Manufacturing.'));
+        Parameters.Add(ContractMgt.Parameter('defaultComponentLocation', 'string', false, 'Optional source of the default component location: Purchase, Company or Manufacturing. Purchase needs nothing. Company needs Location Code in Company Information and Manufacturing needs Components at Location in Manufacturing Setup, unless Legacy Subcontracting is on.'));
         exit(true);
     end;
 
@@ -177,8 +184,9 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or a boolean, cost, location or date formula is not valid.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Manufacturing Setup, the worksheet template or the batch does not exist.', 'Check the company setup and the template and batch names.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet.', 'Choose a subcontracting template.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'defaultComponentLocation is Company and Location Code in Company Information is blank, or it is Manufacturing and Components at Location in Manufacturing Setup is blank, while Legacy Subcontracting is off.', 'Fill in the named field or send another value. Manufacturing Setup is unchanged.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller cannot change Manufacturing Setup.', 'Ask an administrator for that permission in addition to BIFROST Subc ori.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused a setup value, for example Company when the company has no location code.', 'Fix the condition Business Central named. Manufacturing Setup is unchanged.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused a setup value.', 'Fix the condition Business Central named. Manufacturing Setup is unchanged.'));
         exit(true);
     end;
 
@@ -195,6 +203,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         Preconditions.Add('Manufacturing Setup exists for the company.');
         Preconditions.Add('worksheetTemplateName is a subcontracting requisition template and journalBatchName is a batch of that template.');
         Preconditions.Add('The caller can modify Manufacturing Setup.');
+        Preconditions.Add('When Legacy Subcontracting is off, defaultComponentLocation Company needs Location Code in Company Information and Manufacturing needs Components at Location in Manufacturing Setup.');
         Effect.Add('preconditions', Preconditions);
         exit(true);
     end;
@@ -347,7 +356,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
             exit;
         end;
 
-        ManufacturingSetup.SetLoadFields("Subcontracting Template Name", "Subcontracting Batch Name", "Create Prod. Order Info Line", "Component Direct Unit Cost", "Subc. Comp. Transfer Lead Time", "Subc. Default Comp. Location");
+        ManufacturingSetup.SetLoadFields("Subcontracting Template Name", "Subcontracting Batch Name", "Create Prod. Order Info Line", "Component Direct Unit Cost", "Subc. Comp. Transfer Lead Time", "Subc. Default Comp. Location", "Components at Location");
         if not ManufacturingSetup.Get() then begin
             Argument.RespondWithError("Bifrost Error Code ori"::RecordNotFound, SetupMissingErr, '', '', 'Manufacturing Setup', NextStepTemplateTxt);
             exit;
@@ -373,6 +382,10 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
             exit;
         end;
 
+        if HasLocation then
+            if not CheckLocationSource(Argument, ManufacturingSetup, ComponentLocation, LocationText) then
+                exit;
+
         ManufacturingSetup.Validate("Subcontracting Template Name", TemplateName);
         ManufacturingSetup.Validate("Subcontracting Batch Name", BatchName);
         if HasInfoLine then
@@ -387,6 +400,36 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
 
         FinishAssistedSetup();
         WriteResponse(Argument, ManufacturingSetup);
+    end;
+
+    local procedure CheckLocationSource(var Argument: Record "Message Argument ori"; ManufacturingSetup: Record "Manufacturing Setup"; ComponentLocation: Enum "Components at Location"; LocationText: Text): Boolean
+    var
+        CompanyInformation: Record "Company Information";
+        AppStatus: Codeunit "Sub App Status ori";
+        LegacyKnown: Boolean;
+        LegacyOff: Boolean;
+    begin
+        // Business Central only checks the source of the component location when Legacy Subcontracting is off or gone.
+        AppStatus.ReadLegacy(ManufacturingSetup, LegacyKnown, LegacyOff);
+        if LegacyKnown and not LegacyOff then
+            exit(true);
+        case ComponentLocation of
+            Enum::"Components at Location"::Company:
+                begin
+                    CompanyInformation.SetLoadFields("Location Code");
+                    CompanyInformation.Get();
+                    if CompanyInformation."Location Code" = '' then begin
+                        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, CompanyLocationErr, 'defaultComponentLocation', CopyStr(LocationText, 1, 80), CompanyLocationExpectedTxt, NextStepCompanyLocationTxt);
+                        exit(false);
+                    end;
+                end;
+            Enum::"Components at Location"::Manufacturing:
+                if ManufacturingSetup."Components at Location" = '' then begin
+                    Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, ManufacturingLocationErr, 'defaultComponentLocation', CopyStr(LocationText, 1, 80), ManufacturingLocationExpectedTxt, NextStepManufacturingLocationTxt);
+                    exit(false);
+                end;
+        end;
+        exit(true);
     end;
 
     local procedure CanConfigure(): Boolean

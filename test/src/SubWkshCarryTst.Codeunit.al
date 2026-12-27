@@ -417,6 +417,58 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         CheckCarryOutJsonTypes(1039);
     end;
 
+    /// <summary>Issue #73 AC1: a missing integer line points to existing worksheet lines in both languages.</summary>
+    [Test]
+    procedure Scenario_AC01_MissingLine_OffersExistingLine()
+    begin
+        AssertLineRefusal('999', 'RecordNotFound', '999', 1033, 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.');
+        AssertLineRefusal('999', 'RecordNotFound', '999', 1039, 'Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.');
+    end;
+
+    /// <summary>Issue #73 AC2: malformed line numbers retain whole-number recovery in both languages.</summary>
+    [Test]
+    procedure Scenario_AC02_InvalidLine_KeepsWholeNumberAdvice()
+    begin
+        AssertLineRefusal('"abc"', 'InvalidParameterFormat', 'abc', 1033, 'Send the worksheet line number as a whole number.');
+        AssertLineRefusal('"abc"', 'InvalidParameterFormat', 'abc', 1039, 'Sendu línunúmer vinnublaðsins sem heiltölu.');
+    end;
+
+    local procedure AssertLineRefusal(LineToken: Text; ExpectedCode: Text; ExpectedReceived: Text; LanguageId: Integer; ExpectedNextStep: Text)
+    var
+        ProductionOrder: Record "Production Order";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        RequisitionLine: Record "Requisition Line";
+        Vendor: Record Vendor;
+        Response: JsonObject;
+        HeadersBefore: Integer;
+        LinesBefore: Integer;
+        WorksheetLinesBefore: Integer;
+    begin
+        // [GIVEN] An accepted line exists, but line 999 does not. Story #4 + #73 regression.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 2);
+        Assert.IsFalse(RequisitionLine.Get(TemplateName, BatchName, 999), 'The missing-line fixture must not exist.');
+        HeadersBefore := PurchaseHeader.Count();
+        LinesBefore := PurchaseLine.Count();
+        WorksheetLinesBefore := RequisitionLine.Count();
+        // [WHEN] The public dispatcher receives a missing or malformed line selector.
+        Response := RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","lineNo":%3}', TemplateName, BatchName, LineToken), LanguageId);
+        // [THEN] Only the appropriate recovery step is returned, without carrying out the accepted line.
+        Assert.AreEqual('Error', TextOf(Response, 'status'), 'The selector is refused.');
+        Assert.AreEqual(ExpectedCode, TextOf(Response, 'code'), 'The refusal code is unchanged.');
+        Assert.AreEqual('lineNo', TextOf(Response, 'parameter'), 'The refusal identifies lineNo.');
+        Assert.AreEqual(ExpectedReceived, TextOf(Response, 'received'), 'The refused value is preserved.');
+        Assert.AreNotEqual('', TextOf(Response, 'expected'), 'The refusal explains the expected value.');
+        Assert.AreEqual(ExpectedNextStep, TextOf(Response, 'nextStep'), 'Recovery matches the selector and request language.');
+        Assert.AreEqual(HeadersBefore, PurchaseHeader.Count(), 'No purchase header is created.');
+        Assert.AreEqual(LinesBefore, PurchaseLine.Count(), 'No purchase line is created.');
+        Assert.AreEqual(WorksheetLinesBefore, RequisitionLine.Count(), 'No worksheet line is removed.');
+        AssertLineUnchanged(ProductionOrder."No.", Vendor."No.", 2);
+        ClearBatch();
+    end;
+
     local procedure AssertRefusalAndRetry(LanguageId: Integer; ExpectedBlock: Text; ExpectedNextStep: Text)
     var
         ProductionOrder: Record "Production Order";

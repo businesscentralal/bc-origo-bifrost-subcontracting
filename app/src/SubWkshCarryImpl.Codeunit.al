@@ -32,6 +32,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         NextStepCorrectTxt: Label 'Correct the value of this key and call again.', Comment = 'is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.';
         NextStepTemplateTxt: Label 'Send the name of a subcontracting worksheet template and its batch.', Comment = 'is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.';
         NextStepLineTxt: Label 'Send the worksheet line number as a whole number.', Comment = 'is-IS=Sendu línunúmer vinnublaðsins sem heiltölu.';
+        NextStepExistingLineTxt: Label 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.', Comment = 'is-IS=Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.';
         NextStepAcceptTxt: Label 'Accept the worksheet lines, then call again.', Comment = 'is-IS=Samþykktu vinnublaðslínurnar og kallaðu svo aftur.';
         NextStepUnblockTxt: Label 'Unblock vendor %1, then send the same request again. Nothing was changed.', Comment = '%1 = vendor number, or several vendor numbers separated by commas||is-IS=Opnaðu fyrir lánardrottin %1 og sendu svo sömu beiðni aftur. Engu var breytt.';
         ExpectedTemplateTxt: Label 'A requisition worksheet template.', Comment = 'is-IS=Beiðnisniðmát.';
@@ -158,7 +159,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'worksheetTemplateName or journalBatchName is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or lineNo is not a whole number.', 'Send valid values.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The worksheet template, batch or line does not exist.', 'Check the template, batch and line number.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The worksheet template, batch or line does not exist.', 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet, the batch has lines but none are accepted, or a vendor on an accepted line that creates a new order (or its pay-to vendor) has Blocked = All or Privacy Blocked. The error lists every blocked vendor.', 'Choose a subcontracting template, accept the lines, or unblock the listed vendors, then send the same request again. Nothing is changed.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the carry-out, for example because a posting group is missing.', 'Fix the condition Business Central named. Purchase orders finished before the error can remain, so check the worksheet and the purchase orders before you call again.'));
         exit(true);
@@ -323,7 +324,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         end;
         if HasLineNo then
             if not WorksheetLineExists(TemplateName, BatchName, LineNo) then begin
-                Argument.RespondWithError("Bifrost Error Code ori"::RecordNotFound, StrSubstNo(LineMissingErr, LineNo, BatchName, TemplateName), 'lineNo', Format(LineNo, 0, 9), ExpectedLineTxt, NextStepLineTxt);
+                Argument.RespondWithError("Bifrost Error Code ori"::RecordNotFound, StrSubstNo(LineMissingErr, LineNo, BatchName, TemplateName), 'lineNo', Format(LineNo, 0, 9), ExpectedLineTxt, NextStepExistingLineTxt);
                 exit;
             end;
 
