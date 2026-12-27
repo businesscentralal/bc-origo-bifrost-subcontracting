@@ -11,6 +11,7 @@ using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Vendor;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>
 /// Tests Subcontracting.Worksheet.CarryOut through the Foundation dispatcher on self-created data.
@@ -99,9 +100,9 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         Assert.AreEqual(LinesBefore, RequisitionLine.Count(), 'An unknown key must not change the batch.');
     end;
 
-    /// <summary>Business Central's blocked-vendor error is a refusal and leaves the worksheet line.</summary>
+    /// <summary>A blocked vendor is refused before the report runs and leaves the worksheet line.</summary>
     [Test]
-    procedure CarryOut_BlockedVendor_BusinessCentralRefusal()
+    procedure CarryOut_BlockedVendor_Refused()
     var
         ProductionOrder: Record "Production Order";
         Vendor: Record Vendor;
@@ -124,16 +125,243 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         Runner.SetRequest(BatchRequest());
         Commit();
         // [WHEN] The standard report is asked to carry out that line on the committing dispatch path.
-        Assert.IsTrue(Runner.Run(), 'A Business Central error must come back as a refusal.');
+        Assert.IsTrue(Runner.Run(), 'A blocked vendor must come back as a refusal.');
         Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected an error response: ' + Runner.GetResponse());
-        Assert.IsTrue(Runner.GetResponse().Contains('BusinessCentralError'), 'The refusal code should be BusinessCentralError: ' + Runner.GetResponse());
+        Assert.IsTrue(Runner.GetResponse().Contains('PreconditionFailed'), 'The refusal code should be PreconditionFailed: ' + Runner.GetResponse());
         // [THEN] The refusal leaves the worksheet line and creates no purchase order.
-        Assert.AreEqual(LinesBefore, RequisitionLine.Count(), 'A Business Central refusal must not remove the worksheet line.');
-        Assert.IsTrue(PurchaseLine.IsEmpty(), 'A Business Central refusal must not leave a purchase order.');
+        Assert.AreEqual(LinesBefore, RequisitionLine.Count(), 'The refusal must not remove the worksheet line.');
+        Assert.IsTrue(PurchaseLine.IsEmpty(), 'The refusal must not leave a purchase order.');
         // The refusal is committed so the runner can see it. Clear it so the next test's calculate report can validate vendors.
         Vendor.Blocked := Vendor.Blocked::" ";
         Vendor.Modify();
         RequisitionLine.DeleteAll();
+    end;
+
+    /// <summary>In each language a blocked vendor is refused with a next step, and the same request then creates one order once.</summary>
+    [Test]
+    procedure CarryOut_BlockedVendor_RetryCreatesOneOrder()
+    begin
+        AssertRefusalAndRetry(1033, 'Blocked: All', 'Unblock vendor %1, then send the same request again. Nothing was changed.');
+        AssertRefusalAndRetry(1039, 'Lokaður: Allt', 'Opnaðu fyrir lánardrottin %1 og sendu svo sömu beiðni aftur. Engu var breytt.');
+    end;
+
+    /// <summary>One blocked vendor refuses the whole batch, so the eligible vendor gets no order either.</summary>
+    [Test]
+    procedure CarryOut_MixedVendors_NothingCreated()
+    var
+        EligibleOrder: Record "Production Order";
+        BlockedOrder: Record "Production Order";
+        EligibleVendor: Record Vendor;
+        BlockedVendor: Record Vendor;
+        Response: JsonObject;
+    begin
+        // [GIVEN] Two accepted lines in one batch. The first vendor is eligible and the second is blocked.
+        Initialize();
+        ClearBatch();
+        CreateTwoAcceptedLines(EligibleOrder, EligibleVendor, 2, BlockedOrder, BlockedVendor, 3);
+        SetBlocked(BlockedVendor, BlockedVendor.Blocked::All, false);
+        // [WHEN] The batch is carried out.
+        Response := RunInLanguage(BatchRequest(), 1033);
+        // [THEN] The refusal names only the blocked vendor, and neither production order got a purchase order.
+        AssertBlockedRefusal(Response, 'journalBatchName', BatchName, BlockedVendor."No.");
+        Assert.IsFalse(TextOf(Response, 'error').Contains(EligibleVendor."No."), 'The eligible vendor is not named.');
+        AssertLineUnchanged(EligibleOrder."No.", EligibleVendor."No.", 2);
+        AssertLineUnchanged(BlockedOrder."No.", BlockedVendor."No.", 3);
+        SetBlocked(BlockedVendor, BlockedVendor.Blocked::" ", false);
+        ClearBatch();
+    end;
+
+    /// <summary>All blocked vendors are listed in one refusal, each with its own block.</summary>
+    [Test]
+    procedure CarryOut_SeveralBlockedVendors_AllListed()
+    var
+        FirstOrder: Record "Production Order";
+        SecondOrder: Record "Production Order";
+        FirstVendor: Record Vendor;
+        SecondVendor: Record Vendor;
+        Response: JsonObject;
+    begin
+        // [GIVEN] One vendor blocked with All and one that is privacy blocked.
+        Initialize();
+        ClearBatch();
+        CreateTwoAcceptedLines(FirstOrder, FirstVendor, 1, SecondOrder, SecondVendor, 1);
+        SetBlocked(FirstVendor, FirstVendor.Blocked::All, false);
+        SetBlocked(SecondVendor, SecondVendor.Blocked::" ", true);
+        // [WHEN] The batch is carried out in each language.
+        // [THEN] Both vendors are in the error and in the next step.
+        Response := RunInLanguage(BatchRequest(), 1033);
+        AssertBlockedRefusal(Response, 'journalBatchName', BatchName, FirstVendor."No." + ', ' + SecondVendor."No.");
+        Assert.IsTrue(TextOf(Response, 'error').Contains(FirstVendor."No." + ' (Blocked: All)'), TextOf(Response, 'error'));
+        Assert.IsTrue(TextOf(Response, 'error').Contains(SecondVendor."No." + ' (Privacy Blocked)'), TextOf(Response, 'error'));
+        Response := RunInLanguage(BatchRequest(), 1039);
+        AssertBlockedRefusal(Response, 'journalBatchName', BatchName, FirstVendor."No." + ', ' + SecondVendor."No.");
+        Assert.IsTrue(TextOf(Response, 'error').Contains(SecondVendor."No." + ' (Lokað fyrir vegna persónuverndar)'), TextOf(Response, 'error'));
+        AssertLineUnchanged(FirstOrder."No.", FirstVendor."No.", 1);
+        AssertLineUnchanged(SecondOrder."No.", SecondVendor."No.", 1);
+        SetBlocked(FirstVendor, FirstVendor.Blocked::" ", false);
+        SetBlocked(SecondVendor, SecondVendor.Blocked::" ", false);
+        ClearBatch();
+    end;
+
+    /// <summary>A blocked pay-to vendor is refused, because the purchase header checks that vendor too.</summary>
+    [Test]
+    procedure CarryOut_BlockedPayToVendor_Refused()
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        PayToVendor: Record Vendor;
+        Response: JsonObject;
+    begin
+        // [GIVEN] An eligible subcontractor whose pay-to vendor is blocked.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 2);
+        LibraryPurchase.CreateVendor(PayToVendor);
+        SetBlocked(PayToVendor, PayToVendor.Blocked::All, false);
+        Vendor."Pay-to Vendor No." := PayToVendor."No.";
+        Vendor.Modify();
+        // [WHEN] The batch is carried out.
+        Response := RunInLanguage(BatchRequest(), 1033);
+        // [THEN] The refusal names the pay-to vendor.
+        AssertBlockedRefusal(Response, 'journalBatchName', BatchName, PayToVendor."No.");
+        AssertLineUnchanged(ProductionOrder."No.", Vendor."No.", 2);
+        SetBlocked(PayToVendor, PayToVendor.Blocked::" ", false);
+        ClearBatch();
+    end;
+
+    /// <summary>A vendor blocked for payment only still gets its order.</summary>
+    [Test]
+    procedure CarryOut_PaymentBlockedVendor_CreatesOrder()
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        Response: JsonObject;
+    begin
+        // [GIVEN] A vendor with Blocked = Payment, which Business Central accepts on purchase documents.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 2);
+        SetBlocked(Vendor, Vendor.Blocked::Payment, false);
+        // [WHEN] The batch is carried out.
+        Response := RunInLanguage(BatchRequest(), 1033);
+        // [THEN] One purchase order is created.
+        AssertCarriedOut(Response, 1, 1);
+        Assert.AreEqual(1, OrderCount(ProductionOrder."No.", Vendor."No."), 'One order for the payment-blocked vendor.');
+        SetBlocked(Vendor, Vendor.Blocked::" ", false);
+    end;
+
+    /// <summary>With lineNo only that line's vendor counts, and the refusal points at lineNo.</summary>
+    [Test]
+    procedure CarryOut_LineNo_ChecksOnlyThatLine()
+    var
+        EligibleOrder: Record "Production Order";
+        BlockedOrder: Record "Production Order";
+        EligibleVendor: Record Vendor;
+        BlockedVendor: Record Vendor;
+        RequisitionLine: Record "Requisition Line";
+        Response: JsonObject;
+    begin
+        // [GIVEN] One eligible and one blocked vendor in the same batch.
+        Initialize();
+        ClearBatch();
+        CreateTwoAcceptedLines(EligibleOrder, EligibleVendor, 2, BlockedOrder, BlockedVendor, 3);
+        SetBlocked(BlockedVendor, BlockedVendor.Blocked::All, false);
+        // [WHEN] The blocked vendor's line is sent. [THEN] lineNo is the refused parameter.
+        FindLine(RequisitionLine, BlockedOrder."No.");
+        Response := RunInLanguage(LineRequest(RequisitionLine."Line No."), 1033);
+        AssertBlockedRefusal(Response, 'lineNo', Format(RequisitionLine."Line No.", 0, 9), BlockedVendor."No.");
+        // [WHEN] The eligible vendor's line is sent. [THEN] It is carried out and the blocked line stays.
+        FindLine(RequisitionLine, EligibleOrder."No.");
+        Response := RunInLanguage(LineRequest(RequisitionLine."Line No."), 1033);
+        AssertCarriedOut(Response, 1, 1);
+        Assert.AreEqual(1, OrderCount(EligibleOrder."No.", EligibleVendor."No."), 'One order for the eligible vendor.');
+        AssertLineUnchanged(BlockedOrder."No.", BlockedVendor."No.", 3);
+        SetBlocked(BlockedVendor, BlockedVendor.Blocked::" ", false);
+        ClearBatch();
+    end;
+
+    /// <summary>The refusal returns the batch name and line number as the caller sent them, not the normalized values.</summary>
+    [Test]
+    procedure CarryOut_BlockedVendor_ReceivedAsSent()
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        RequisitionLine: Record "Requisition Line";
+        SentLineNo: Text;
+        SentName: Text;
+    begin
+        // [GIVEN] An accepted line for a blocked vendor.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 2);
+        SetBlocked(Vendor, Vendor.Blocked::All, false);
+        FindLine(RequisitionLine, ProductionOrder."No.");
+        SentName := LowerCase(BatchName);
+        SentLineNo := '0' + Format(RequisitionLine."Line No.", 0, 9);
+        Assert.AreNotEqual(Format(BatchName), SentName, 'The batch name must contain letters.');
+        // [WHEN] The names are sent in lowercase. [THEN] The lowercase batch name comes back in each language.
+        AssertBlockedRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2"}', LowerCase(TemplateName), SentName), 1033), 'journalBatchName', SentName, Vendor."No.");
+        AssertBlockedRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2"}', LowerCase(TemplateName), SentName), 1039), 'journalBatchName', SentName, Vendor."No.");
+        // [WHEN] The line number is sent as text with a leading zero. [THEN] That text comes back.
+        AssertBlockedRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","lineNo":"%3"}', TemplateName, BatchName, SentLineNo), 1033), 'lineNo', SentLineNo, Vendor."No.");
+        AssertLineUnchanged(ProductionOrder."No.", Vendor."No.", 2);
+        SetBlocked(Vendor, Vendor.Blocked::" ", false);
+        ClearBatch();
+    end;
+
+    /// <summary>A line that is not accepted does not count, so its blocked vendor does not stop the batch.</summary>
+    [Test]
+    procedure CarryOut_UnacceptedBlockedLine_Ignored()
+    var
+        EligibleOrder: Record "Production Order";
+        BlockedOrder: Record "Production Order";
+        EligibleVendor: Record Vendor;
+        BlockedVendor: Record Vendor;
+        RequisitionLine: Record "Requisition Line";
+        Response: JsonObject;
+    begin
+        // [GIVEN] An accepted line, and a line for a blocked vendor that is not accepted.
+        Initialize();
+        ClearBatch();
+        CreateTwoAcceptedLines(EligibleOrder, EligibleVendor, 2, BlockedOrder, BlockedVendor, 3);
+        FindLine(RequisitionLine, BlockedOrder."No.");
+        RequisitionLine."Accept Action Message" := false;
+        RequisitionLine.Modify();
+        SetBlocked(BlockedVendor, BlockedVendor.Blocked::All, false);
+        // [WHEN] The batch is carried out.
+        Response := RunInLanguage(BatchRequest(), 1033);
+        // [THEN] The accepted line becomes an order and the other line stays.
+        AssertCarriedOut(Response, 1, 1);
+        Assert.AreEqual(1, OrderCount(EligibleOrder."No.", EligibleVendor."No."), 'One order for the eligible vendor.');
+        FindLine(RequisitionLine, BlockedOrder."No.");
+        SetBlocked(BlockedVendor, BlockedVendor.Blocked::" ", false);
+        ClearBatch();
+    end;
+
+    /// <summary>A Cancel line creates no order, so the blocked-vendor check leaves it to the report.</summary>
+    [Test]
+    procedure CarryOut_CancelLine_NotCheckedForBlock()
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        RequisitionLine: Record "Requisition Line";
+        Response: JsonObject;
+    begin
+        // [GIVEN] An accepted Cancel line for a blocked vendor.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 2);
+        FindLine(RequisitionLine, ProductionOrder."No.");
+        RequisitionLine."Action Message" := RequisitionLine."Action Message"::Cancel;
+        RequisitionLine.Modify();
+        SetBlocked(Vendor, Vendor.Blocked::All, false);
+        // [WHEN] The batch is carried out.
+        Response := RunInLanguage(BatchRequest(), 1033);
+        // [THEN] Whatever the report answers, it is not the blocked-vendor refusal, and no order is created.
+        Assert.AreNotEqual('PreconditionFailed', TextOf(Response, 'code'), 'A Cancel line is not checked for blocked vendors.');
+        Assert.AreEqual(0, OrderCount(ProductionOrder."No.", Vendor."No."), 'A Cancel line creates no order.');
+        SetBlocked(Vendor, Vendor.Blocked::" ", false);
+        ClearBatch();
     end;
 
     /// <summary>A user without the Bifrost permission set is refused.</summary>
@@ -175,6 +403,113 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         Assert.AreEqual(LinesBefore, RequisitionLine.Count(), 'A permission refusal must not change the batch.');
     end;
 
+    local procedure AssertRefusalAndRetry(LanguageId: Integer; ExpectedBlock: Text; ExpectedNextStep: Text)
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        Response: JsonObject;
+    begin
+        // [GIVEN] One accepted line whose vendor is blocked.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 5);
+        SetBlocked(Vendor, Vendor.Blocked::All, false);
+        // [WHEN] The batch is carried out. [THEN] The refusal is in the request language and nothing changed.
+        Response := RunInLanguage(BatchRequest(), LanguageId);
+        AssertBlockedRefusal(Response, 'journalBatchName', BatchName, Vendor."No.");
+        Assert.IsTrue(TextOf(Response, 'error').Contains(Vendor."No." + ' (' + ExpectedBlock + ')'), TextOf(Response, 'error'));
+        Assert.AreEqual(StrSubstNo(ExpectedNextStep, Vendor."No."), TextOf(Response, 'nextStep'), 'Next step in the request language.');
+        AssertLineUnchanged(ProductionOrder."No.", Vendor."No.", 5);
+        // [WHEN] The vendor is unblocked and the same request is sent. [THEN] It creates exactly one order.
+        SetBlocked(Vendor, Vendor.Blocked::" ", false);
+        AssertCarriedOut(RunInLanguage(BatchRequest(), LanguageId), 1, 1);
+        Assert.AreEqual(1, OrderCount(ProductionOrder."No.", Vendor."No."), 'The retry creates one order.');
+        // [WHEN] The request is sent once more. [THEN] It succeeds without another order.
+        AssertCarriedOut(RunInLanguage(BatchRequest(), LanguageId), 0, 0);
+        Assert.AreEqual(1, OrderCount(ProductionOrder."No.", Vendor."No."), 'The replay creates no second order.');
+    end;
+
+    local procedure AssertBlockedRefusal(Response: JsonObject; ExpectedParameter: Text; ExpectedReceived: Text; ExpectedVendorNos: Text)
+    begin
+        Assert.AreEqual('Error', TextOf(Response, 'status'), 'A blocked vendor is refused.');
+        Assert.AreEqual('PreconditionFailed', TextOf(Response, 'code'), 'Refusal code.');
+        Assert.AreEqual(ExpectedParameter, TextOf(Response, 'parameter'), 'Refused parameter.');
+        Assert.AreEqual(ExpectedReceived, TextOf(Response, 'received'), 'Received value.');
+        Assert.AreNotEqual('', TextOf(Response, 'expected'), 'The refusal says what is expected.');
+        Assert.IsTrue(TextOf(Response, 'nextStep').Contains(' ' + ExpectedVendorNos), 'The next step lists the blocked vendors: ' + TextOf(Response, 'nextStep'));
+    end;
+
+    local procedure AssertCarriedOut(Response: JsonObject; ExpectedLines: Integer; ExpectedOrders: Integer)
+    var
+        ResponseText: Text;
+    begin
+        Response.WriteTo(ResponseText);
+        Assert.AreEqual('Success', TextOf(Response, 'status'), ResponseText);
+        Assert.AreEqual(Format(ExpectedLines), TextOf(Response, 'linesCarriedOut'), 'Lines carried out.');
+        Assert.AreEqual(Format(ExpectedOrders), TextOf(Response, 'purchaseOrdersCreated'), 'Purchase orders created.');
+    end;
+
+    local procedure AssertLineUnchanged(ProdOrderNo: Code[20]; VendorNo: Code[20]; ExpectedQuantity: Decimal)
+    var
+        PurchaseLine: Record "Purchase Line";
+        RequisitionLine: Record "Requisition Line";
+    begin
+        FindLine(RequisitionLine, ProdOrderNo);
+        Assert.AreEqual(1, RequisitionLine.Count(), 'The worksheet line stays.');
+        Assert.IsTrue(RequisitionLine."Accept Action Message", 'The worksheet line is still accepted.');
+        Assert.AreEqual(ExpectedQuantity, RequisitionLine.Quantity, 'The quantity is unchanged.');
+        Assert.AreEqual(VendorNo, RequisitionLine."Vendor No.", 'The vendor is unchanged.');
+        PurchaseLine.SetRange("Prod. Order No.", ProdOrderNo);
+        Assert.IsTrue(PurchaseLine.IsEmpty(), 'No purchase line is created.');
+    end;
+
+    local procedure FindLine(var RequisitionLine: Record "Requisition Line"; ProdOrderNo: Code[20])
+    begin
+        RequisitionLine.Reset();
+        RequisitionLine.SetRange("Worksheet Template Name", TemplateName);
+        RequisitionLine.SetRange("Journal Batch Name", BatchName);
+        RequisitionLine.SetRange("Prod. Order No.", ProdOrderNo);
+        RequisitionLine.FindFirst();
+    end;
+
+    local procedure OrderCount(ProdOrderNo: Code[20]; VendorNo: Code[20]): Integer
+    var
+        PurchaseLine: Record "Purchase Line";
+        OrderNos: List of [Code[20]];
+    begin
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange("Prod. Order No.", ProdOrderNo);
+        PurchaseLine.SetRange("Buy-from Vendor No.", VendorNo);
+        if PurchaseLine.FindSet() then
+            repeat
+                if not OrderNos.Contains(PurchaseLine."Document No.") then
+                    OrderNos.Add(PurchaseLine."Document No.");
+            until PurchaseLine.Next() = 0;
+        exit(OrderNos.Count());
+    end;
+
+    local procedure SetBlocked(var Vendor: Record Vendor; NewBlocked: Enum "Vendor Blocked"; PrivacyBlocked: Boolean)
+    begin
+        Vendor.Get(Vendor."No.");
+        Vendor.Blocked := NewBlocked;
+        Vendor."Privacy Blocked" := PrivacyBlocked;
+        Vendor.Modify();
+    end;
+
+    local procedure ClearBatch()
+    var
+        RequisitionLine: Record "Requisition Line";
+    begin
+        RequisitionLine.SetRange("Worksheet Template Name", TemplateName);
+        RequisitionLine.SetRange("Journal Batch Name", BatchName);
+        RequisitionLine.DeleteAll();
+    end;
+
+    local procedure LineRequest(LineNo: Integer): Text
+    begin
+        exit(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","lineNo":%3}', TemplateName, BatchName, Format(LineNo, 0, 9)));
+    end;
+
     local procedure BatchRequest(): Text
     begin
         exit(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2"}', TemplateName, BatchName));
@@ -208,11 +543,34 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
 
     local procedure CreateAcceptedLine(var ProductionOrder: Record "Production Order"; var Vendor: Record Vendor; Quantity: Decimal)
     var
-        Item: Record Item;
         WorkCenter: Record "Work Center";
+    begin
+        CreateSubcontractedOrder(ProductionOrder, Vendor, WorkCenter, Quantity);
+        // The report's work-center dataitem otherwise walks every subcontract work center in the company.
+        WorkCenter.SetRecFilter();
+        CalculateWorksheet(WorkCenter);
+        AcceptLine(ProductionOrder."No.");
+    end;
+
+    local procedure CreateTwoAcceptedLines(var FirstOrder: Record "Production Order"; var FirstVendor: Record Vendor; FirstQuantity: Decimal; var SecondOrder: Record "Production Order"; var SecondVendor: Record Vendor; SecondQuantity: Decimal)
+    var
+        FirstWorkCenter: Record "Work Center";
+        SecondWorkCenter: Record "Work Center";
+        WorkCenter: Record "Work Center";
+    begin
+        CreateSubcontractedOrder(FirstOrder, FirstVendor, FirstWorkCenter, FirstQuantity);
+        CreateSubcontractedOrder(SecondOrder, SecondVendor, SecondWorkCenter, SecondQuantity);
+        // The report empties the batch each time it runs, so both work centers are calculated in one run.
+        WorkCenter.SetFilter("No.", '%1|%2', FirstWorkCenter."No.", SecondWorkCenter."No.");
+        CalculateWorksheet(WorkCenter);
+        AcceptLine(FirstOrder."No.");
+        AcceptLine(SecondOrder."No.");
+    end;
+
+    local procedure CreateSubcontractedOrder(var ProductionOrder: Record "Production Order"; var Vendor: Record Vendor; var WorkCenter: Record "Work Center"; Quantity: Decimal)
+    var
+        Item: Record Item;
         RoutingHeader: Record "Routing Header";
-        RequisitionLine: Record "Requisition Line";
-        CalculateSubcontracts: Report "Subc. Calculate Subcontracts";
     begin
         LibraryPurchase.CreateVendor(Vendor);
         LibraryManufacturing.CreateWorkCenterWithCalendar(WorkCenter);
@@ -224,19 +582,27 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         LibraryManufacturing.CreateRoutingforWorkCenter(RoutingHeader, Item, WorkCenter."No.");
         LibraryManufacturing.CreateAndRefreshProductionOrder(
             ProductionOrder, Enum::"Production Order Status"::Released, Enum::"Prod. Order Source Type"::Item, Item."No.", Quantity);
+    end;
+
+    local procedure CalculateWorksheet(var WorkCenter: Record "Work Center")
+    var
+        RequisitionLine: Record "Requisition Line";
+        CalculateSubcontracts: Report "Subc. Calculate Subcontracts";
+    begin
         RequisitionLine.Init();
         RequisitionLine."Worksheet Template Name" := TemplateName;
         RequisitionLine."Journal Batch Name" := BatchName;
-        // The report's work-center dataitem otherwise walks every subcontract work center in the company.
-        WorkCenter.SetRecFilter();
         CalculateSubcontracts.SetTableView(WorkCenter);
         CalculateSubcontracts.SetWkShLine(RequisitionLine);
         CalculateSubcontracts.UseRequestPage(false);
         CalculateSubcontracts.Run();
-        RequisitionLine.SetRange("Worksheet Template Name", TemplateName);
-        RequisitionLine.SetRange("Journal Batch Name", BatchName);
-        RequisitionLine.SetRange("Prod. Order No.", ProductionOrder."No.");
-        RequisitionLine.FindFirst();
+    end;
+
+    local procedure AcceptLine(ProdOrderNo: Code[20])
+    var
+        RequisitionLine: Record "Requisition Line";
+    begin
+        FindLine(RequisitionLine, ProdOrderNo);
         RequisitionLine.Validate("Accept Action Message", true);
         RequisitionLine.Modify(true);
     end;
@@ -251,6 +617,41 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         RequestContent.AddText(RequestText);
         Dispatcher.Execute(Enum::"Message Type ori"::"Subcontracting.Worksheet.CarryOut", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, ResponseContent, ResponseContentType, false);
         ResponseContent.GetSubText(ResponseText, 1, 8192);
+    end;
+
+    local procedure RunInLanguage(RequestText: Text; LanguageId: Integer) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseText: Text;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        PreviousLanguage: Integer;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        // The handler isolates the report with Codeunit.Run, so the fixture must be committed first.
+        Commit();
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        RequestContent.AddText(RequestText);
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.Worksheet.CarryOut", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, LanguageId, MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        GlobalLanguage(PreviousLanguage);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
+    end;
+
+    local procedure TextOf(Response: JsonObject; KeyName: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        if Response.Get(KeyName, Token) then
+            exit(Token.AsValue().AsText());
     end;
 
     local procedure StatusOf(Response: JsonObject): Text
