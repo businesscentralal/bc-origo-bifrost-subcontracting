@@ -1311,6 +1311,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Samþykktu vinnublaðslínurnar og kallaðu svo aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepAcceptTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 4005485452" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.</source>
+          <target>Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepExistingLineTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 4207188125" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the worksheet line number as a whole number.</source>
           <target>Sendu línunúmer vinnublaðsins sem heiltölu.</target>
