@@ -18,6 +18,7 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
         ContractMgt: Codeunit "Msg Contract Mgt ori";
         MissingKeyErr: Label 'Provide %1.', Comment = '%1 = request key||is-IS=Tilgreindu %1.';
         TooLongErr: Label '%1 is longer than the %2 characters Business Central allows.', Comment = '%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.';
+        NotTextErr: Label '%1 must be a text value.', Comment = '%1 = request key||is-IS=%1 verður að vera textagildi.';
         UnknownKeyErr: Label 'Unknown request key %1.', Comment = '%1 = request key||is-IS=Óþekktur beiðnilykill %1.';
         InvalidDateErr: Label '%1 must be a date in yyyy-mm-dd form.', Comment = '%1 = request key||is-IS=%1 verður að vera dagsetning á forminu yyyy-mm-dd.';
         InvalidNumberErr: Label '%1 must be a number.', Comment = '%1 = request key||is-IS=%1 verður að vera tala.';
@@ -32,12 +33,14 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
         PermissionExpectedTxt: Label 'read permission on production orders and lines and read and insert permission on Subcontractor WIP Ledger Entries', Comment = 'is-IS=lesheimild á framleiðslupantanir og línur og les- og innsetningarheimild á WIP-færslur undirverktaka';
         AtMostTxt: Label 'At most %1 characters', Comment = '%1 = max length||is-IS=Mest %1 stafir';
         NextStepProvideTxt: Label 'Send the key in data and call again.', Comment = 'is-IS=Sendu lykilinn í data og kallaðu aftur.';
+        NextStepCorrectTxt: Label 'Correct the value of this key and call again.', Comment = 'is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.';
         NextStepProdOrderTxt: Label 'Send the number of a released production order that has WIP ledger entries.', Comment = 'is-IS=Sendu númer útgefinnar framleiðslupöntunar sem hefur WIP-færslur.';
         NextStepDateTxt: Label 'Send the date as yyyy-mm-dd.', Comment = 'is-IS=Sendu dagsetninguna sem yyyy-mm-dd.';
         NextStepNumberTxt: Label 'Send a number, for example 3 or 2.5.', Comment = 'is-IS=Sendu tölu, til dæmis 3 eða 2.5.';
         NextStepBooleanTxt: Label 'Send true or false.', Comment = 'is-IS=Sendu true eða false.';
         NextStepNarrowTxt: Label 'Add prodOrderLineNo, operationNo, locationCode or inTransit so that exactly one WIP quantity matches.', Comment = 'is-IS=Bættu við prodOrderLineNo, operationNo, locationCode eða inTransit þannig að nákvæmlega ein WIP-magntala passi.';
         NextStepQuantityTxt: Label 'Send a quantity between 0 and the production order line quantity.', Comment = 'is-IS=Sendu magn á bilinu 0 til magns framleiðslupöntunarlínunnar.';
+        ExpectedStringTxt: Label 'A string', Comment = 'is-IS=Strengur';
         DescriptionLbl: Label 'Sets a new WIP quantity for a released production order or one routing operation and creates the adjustment WIP ledger entry.', MaxLength = 250, Comment = 'is-IS=Setur nýtt WIP-magn fyrir útgefna framleiðslupöntun eða eina leiðaraðgerð og býr til leiðréttingarfærslu í WIP-bókinni.';
 
     /// <summary>Reports that WIP adjustment is available.</summary>
@@ -134,7 +137,7 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'prodOrderNo or newQuantityBase is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a number, boolean or date is malformed, or newQuantityBase is negative.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, a number, boolean or date is malformed, or newQuantityBase is negative.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The released production order does not exist.', 'Check the production order number.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'There are no WIP ledger entries for the source, the request matches more than one WIP quantity, or newQuantityBase exceeds the production order line quantity (base).', 'Narrow the request or send a quantity within the line quantity.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller cannot read production orders and lines or cannot read and insert Subcontractor WIP Ledger Entries.', 'Ask an administrator for a permission set that grants them, for example Subcontract. - Edit, in addition to BIFROST Subc ori.'));
@@ -461,10 +464,14 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
         Token: JsonToken;
         Value: Text;
     begin
-        if not RequestJson.Get(KeyName, Token) or not Token.IsValue() then begin
+        if not RequestJson.Get(KeyName, Token) then begin
             if Required then
                 Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A non-empty string', NextStepProvideTxt);
             exit(not Required);
+        end;
+        if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
         end;
         Value := Token.AsValue().AsText();
         if (Value = '') and Required then begin
@@ -472,7 +479,7 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
             exit(false);
         end;
         if StrLen(Value) > MaxLength then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepCorrectTxt);
             exit(false);
         end;
         Result := Value;
@@ -483,10 +490,14 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
     var
         Token: JsonToken;
     begin
-        if not RequestJson.Get(KeyName, Token) or not Token.IsValue() then begin
+        if not RequestJson.Get(KeyName, Token) then begin
             if Required then
                 Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A number', NextStepProvideTxt);
             exit(not Required);
+        end;
+        if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(InvalidNumberErr, KeyName), KeyName, '', 'A number', NextStepNumberTxt);
+            exit(false);
         end;
         if Evaluate(Result, Token.AsValue().AsText(), 9) then
             exit(true);

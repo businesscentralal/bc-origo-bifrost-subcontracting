@@ -7,6 +7,7 @@ using Microsoft.Manufacturing.Subcontracting;
 using Origo.Bifrost;
 using System.Environment.Configuration;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>
 /// Tests Subcontracting.Setup.Configure through the Foundation dispatcher on self-created data.
@@ -226,6 +227,45 @@ codeunit 97334 "Sub Setup Tst ori"
         RestoreCompany();
     end;
 
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in English.</summary>
+    [Test]
+    procedure Configure_WrongJsonType_Refused_English()
+    begin
+        CheckConfigureJsonTypes(1033);
+    end;
+
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure Configure_WrongJsonType_Refused_Icelandic()
+    begin
+        CheckConfigureJsonTypes(1039);
+    end;
+
+    /// <summary>A caller who cannot change Manufacturing Setup gets the same wrong-type refusal.</summary>
+    [Test]
+    procedure Configure_WrongJsonType_LowerPermissions_Refused()
+    var
+        Runner: Codeunit "Sub Setup Run ori";
+        SetupBefore: Text;
+        Ran: Boolean;
+    begin
+        // [GIVEN] Read access and BIFROST Subc ori only.
+        Initialize();
+        SetupBefore := SetupSnapshot();
+        Runner.SetRequest('{"worksheetTemplateName":{"invalidShape":true},"journalBatchName":"S17CFG"}');
+        LibraryLowerPermissions.SetExactPermissionSet('D365 Read');
+        LibraryLowerPermissions.AddPermissionSet('BIFROST Subc ori');
+        LibraryLowerPermissions.AddPermissionSet('Subc Tst Run ori');
+        // [WHEN] The template name is an object.
+        Ran := Runner.Run();
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        // [THEN] The value is refused as malformed and setup is unchanged.
+        Assert.IsTrue(Ran, 'The refusal must come back as a response: ' + GetLastErrorText());
+        Assert.IsTrue(Runner.GetResponse().Contains('InvalidParameterFormat'), Runner.GetResponse());
+        Assert.AreEqual(SetupBefore, SetupSnapshot(), 'A refusal must not change Manufacturing Setup.');
+        RestoreCompany();
+    end;
+
     local procedure FullRequest(): Text
     begin
         exit('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","createProdOrderInfoLine":true,"componentDirectUnitCost":"Prod. Order Component","componentTransferLeadTime":"2D","defaultComponentLocation":"Purchase"}');
@@ -414,5 +454,128 @@ codeunit 97334 "Sub Setup Tst ori"
     begin
         if Response.Get('status', Token) then
             exit(Token.AsValue().AsText());
+    end;
+
+    local procedure CheckConfigureJsonTypes(LanguageId: Integer)
+    begin
+        // [GIVEN] A subcontracting worksheet template and batch, and the company's current setup.
+        Initialize();
+        // [WHEN] The template name is an object or an array. [THEN] The value is refused as malformed.
+        AssertNotText('{"worksheetTemplateName":{"invalidShape":true},"journalBatchName":"S17CFG"}', 'worksheetTemplateName', LanguageId);
+        AssertNotText('{"worksheetTemplateName":["S17CFG"],"journalBatchName":"S17CFG"}', 'worksheetTemplateName', LanguageId);
+        AssertNotText('{"worksheetTemplateName":"S17CFG","journalBatchName":{}}', 'journalBatchName', LanguageId);
+        // [WHEN] An optional text key is an object. [THEN] That key is refused.
+        AssertNotText('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","componentDirectUnitCost":{}}', 'componentDirectUnitCost', LanguageId);
+        AssertNotText('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","componentTransferLeadTime":{}}', 'componentTransferLeadTime', LanguageId);
+        AssertNotText('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","defaultComponentLocation":{}}', 'defaultComponentLocation', LanguageId);
+        // [WHEN] The template name is absent or empty. [THEN] It is still a missing key.
+        AssertConfigureRefused('{"journalBatchName":"S17CFG"}', 'MissingParameter', 'worksheetTemplateName', MissingNextStep(LanguageId), LanguageId);
+        AssertConfigureRefused('{"worksheetTemplateName":"","journalBatchName":"S17CFG"}', 'MissingParameter', 'worksheetTemplateName', MissingNextStep(LanguageId), LanguageId);
+        // [WHEN] A value is too long. [THEN] The next step asks for a correction.
+        AssertConfigureRefused('{"worksheetTemplateName":"12345678901","journalBatchName":"S17CFG"}', 'InvalidParameterFormat', 'worksheetTemplateName', CorrectNextStep(LanguageId), LanguageId);
+        AssertConfigureRefused('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","defaultComponentLocation":"1234567890123456789012345678901"}', 'InvalidParameterFormat', 'defaultComponentLocation', CorrectNextStep(LanguageId), LanguageId);
+        // [WHEN] The template name is a number. [THEN] It is read as text, as before.
+        Assert.AreEqual('RecordNotFound', TextOf(RunInLanguage('{"worksheetTemplateName":987654321,"journalBatchName":"S17CFG"}', LanguageId), 'code'), 'A number is read as its text.');
+        RestoreCompany();
+    end;
+
+    local procedure AssertNotText(RequestText: Text; KeyName: Text; LanguageId: Integer)
+    var
+        Response: JsonObject;
+    begin
+        Response := AssertConfigureRefused(RequestText, 'InvalidParameterFormat', KeyName, CorrectNextStep(LanguageId), LanguageId);
+        Assert.AreEqual(NotTextMessage(KeyName, LanguageId), TextOf(Response, 'error'), 'The message names the wrong type.');
+        Assert.AreEqual(ExpectedString(LanguageId), TextOf(Response, 'expected'), 'The refusal says what is expected.');
+    end;
+
+    local procedure AssertConfigureRefused(RequestText: Text; ExpectedCode: Text; KeyName: Text; ExpectedNextStep: Text; LanguageId: Integer) Response: JsonObject
+    var
+        SetupBefore: Text;
+    begin
+        SetupBefore := SetupSnapshot();
+        Response := RunInLanguage(RequestText, LanguageId);
+        AssertRefusal(Response, ExpectedCode, KeyName, ExpectedNextStep);
+        Assert.AreEqual(SetupBefore, SetupSnapshot(), 'A refusal must not change Manufacturing Setup or the assisted setup.');
+    end;
+
+    local procedure SetupSnapshot(): Text
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+    begin
+        ManufacturingSetup.Get();
+        exit(StrSubstNo('%1|%2|%3|%4|%5|%6|%7', ManufacturingSetup."Subcontracting Template Name", ManufacturingSetup."Subcontracting Batch Name",
+            ManufacturingSetup."Create Prod. Order Info Line", ManufacturingSetup."Component Direct Unit Cost", ManufacturingSetup."Subc. Comp. Transfer Lead Time",
+            ManufacturingSetup."Subc. Default Comp. Location", AssistedSetupCompleted()));
+    end;
+
+    local procedure CorrectNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Leiðréttu gildi þessa lykils og kallaðu aftur.');
+        exit('Correct the value of this key and call again.');
+    end;
+
+    local procedure MissingNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Sendu lykilinn í data og kallaðu aftur.');
+        exit('Send the key in data and call again.');
+    end;
+
+    local procedure NotTextMessage(KeyName: Text; LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit(KeyName + ' verður að vera textagildi.');
+        exit(KeyName + ' must be a text value.');
+    end;
+
+    local procedure AssertRefusal(Response: JsonObject; ExpectedCode: Text; ExpectedParameter: Text; ExpectedNextStep: Text)
+    begin
+        Assert.AreEqual('Error', TextOf(Response, 'status'), Format(Response));
+        Assert.AreEqual(ExpectedCode, TextOf(Response, 'code'), Format(Response));
+        Assert.AreEqual(ExpectedParameter, TextOf(Response, 'parameter'), Format(Response));
+        Assert.AreEqual(ExpectedNextStep, TextOf(Response, 'nextStep'), Format(Response));
+    end;
+
+    local procedure ExpectedString(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Strengur');
+        exit('A string');
+    end;
+
+    local procedure TextOf(Response: JsonObject; KeyName: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        if Response.Get(KeyName, Token) then
+            exit(Token.AsValue().AsText());
+    end;
+
+    local procedure RunInLanguage(RequestText: Text; LanguageId: Integer) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseText: Text;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        PreviousLanguage: Integer;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        // The handler runs in Codeunit.Run, so the fixture must be committed first.
+        Commit();
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        RequestContent.AddText(RequestText);
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.Setup.Configure", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, LanguageId, MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        GlobalLanguage(PreviousLanguage);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
     end;
 }

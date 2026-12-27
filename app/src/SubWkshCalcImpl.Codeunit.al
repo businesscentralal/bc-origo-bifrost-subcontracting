@@ -17,6 +17,7 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
         ContractMgt: Codeunit "Msg Contract Mgt ori";
         MissingKeyErr: Label 'Provide %1.', Comment = '%1 = request key||is-IS=Tilgreindu %1.';
         TooLongErr: Label '%1 is longer than the %2 characters Business Central allows.', Comment = '%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.';
+        NotTextErr: Label '%1 must be a text value.', Comment = '%1 = request key||is-IS=%1 verður að vera textagildi.';
         UnknownKeyErr: Label 'Unknown request key %1.', Comment = '%1 = request key||is-IS=Óþekktur beiðnilykill %1.';
         InvalidDateErr: Label '%1 must be a date in yyyy-mm-dd form.', Comment = '%1 = request key||is-IS=%1 verður að vera dagsetning á forminu yyyy-mm-dd.';
         TemplateMissingErr: Label 'Requisition worksheet template %1 was not found.', Comment = '%1 = template name||is-IS=Beiðnisniðmát %1 fannst ekki.';
@@ -27,8 +28,10 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
         PermissionExpectedTxt: Label 'write permission on requisition lines and read permission on production routing lines', Comment = 'is-IS=skrifheimild á beiðnalínur og lesheimild á leiðarlínur framleiðslu';
         AtMostTxt: Label 'At most %1 characters', Comment = '%1 = max length||is-IS=Mest %1 stafir';
         NextStepProvideTxt: Label 'Send the key in data and call again.', Comment = 'is-IS=Sendu lykilinn í data og kallaðu aftur.';
+        NextStepCorrectTxt: Label 'Correct the value of this key and call again.', Comment = 'is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.';
         NextStepTemplateTxt: Label 'Send the name of a subcontracting worksheet template and its batch.', Comment = 'is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.';
         NextStepDateTxt: Label 'Send the date as yyyy-mm-dd.', Comment = 'is-IS=Sendu dagsetninguna sem yyyy-mm-dd.';
+        ExpectedStringTxt: Label 'A string', Comment = 'is-IS=Strengur';
         DescriptionLbl: Label 'Fills one subcontracting worksheet batch with proposed requisition lines from released production routing lines at external work centers.', MaxLength = 250, Comment = 'is-IS=Fyllir einn hóp undirverktakavinnublaðs með fyrirhuguðum beiðnalínum úr útgefnum leiðarlínum framleiðslu á ytri vinnustöðvum.';
 
     /// <summary>Reports that worksheet calculation is available.</summary>
@@ -138,7 +141,7 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'worksheetTemplateName or journalBatchName is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long or startingDate is not yyyy-mm-dd.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or startingDate is not yyyy-mm-dd.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The worksheet template or batch does not exist.', 'Check the template and batch names.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet.', 'Choose a subcontracting template.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller cannot write requisition lines or read production routing lines.', 'Ask an administrator for a permission set that edits requisition lines and reads production routing lines, in addition to BIFROST Subc ori.'));
@@ -403,10 +406,14 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
         Token: JsonToken;
         Value: Text;
     begin
-        if not RequestJson.Get(KeyName, Token) or not Token.IsValue() then begin
+        if not RequestJson.Get(KeyName, Token) then begin
             if Required then
                 Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A non-empty string', NextStepProvideTxt);
             exit(not Required);
+        end;
+        if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
         end;
         Value := Token.AsValue().AsText();
         if (Value = '') and Required then begin
@@ -414,7 +421,7 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
             exit(false);
         end;
         if StrLen(Value) > MaxLength then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepCorrectTxt);
             exit(false);
         end;
         Result := Value;

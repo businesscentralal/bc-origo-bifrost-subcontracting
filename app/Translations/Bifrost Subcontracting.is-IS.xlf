@@ -567,6 +567,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Vistar sniðmát og hóp undirverktakavinnublaðs á framleiðsluuppsetningu og lýkur aðstoðaðri uppsetningu undirverktaka.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 649180957" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A string</source>
+          <target>Strengur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType ExpectedStringTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1304386825 - NamedType 3769622284" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be true or false.</source>
           <target>%1 verður að vera true eða false.</target>
@@ -602,6 +608,12 @@
           <target>Sendu true eða false.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu true eða false.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepBooleanTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 4274118669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the value of this key and call again.</source>
+          <target>Leiðréttu gildi þessa lykils og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NextStepCorrectTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1304386825 - NamedType 4016028618" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send Standard or Prod. Order Component.</source>
@@ -650,6 +662,12 @@
           <target>Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</target>
           <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NotSubcontractingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a text value.</source>
+          <target>%1 verður að vera textagildi.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera textagildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType NotTextErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1304386825 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
           <source>write permission on Manufacturing Setup</source>
@@ -717,6 +735,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = production order line quantity (base)||is-IS=Nýtt magn (grunneining) má ekki vera meira en magn framleiðslupöntunarlínu, %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType ExceedsErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 649180957" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A string</source>
+          <target>Strengur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType ExpectedStringTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 710848307 - NamedType 3769622284" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be true or false.</source>
           <target>%1 verður að vera true eða false.</target>
@@ -752,6 +776,12 @@
           <target>Sendu true eða false.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu true eða false.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepBooleanTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 4274118669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the value of this key and call again.</source>
+          <target>Leiðréttu gildi þessa lykils og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NextStepCorrectTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 710848307 - NamedType 1304413923" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the date as yyyy-mm-dd.</source>
@@ -806,6 +836,12 @@
           <target>Engar WIP-magntölur eru til að leiðrétta, því engar færslur eru til fyrir tilgreindan uppruna.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Engar WIP-magntölur eru til að leiðrétta, því engar færslur eru til fyrir tilgreindan uppruna.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NothingToAdjustErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 710848307 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a text value.</source>
+          <target>%1 verður að vera textagildi.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera textagildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType NotTextErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 710848307 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
           <source>read permission on production orders and lines and read and insert permission on Subcontractor WIP Ledger Entries</source>
@@ -915,6 +951,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Fyllir einn hóp undirverktakavinnublaðs með fyrirhuguðum beiðnalínum úr útgefnum leiðarlínum framleiðslu á ytri vinnustöðvum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1096157958 - NamedType 649180957" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A string</source>
+          <target>Strengur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType ExpectedStringTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1096157958 - NamedType 1432801292" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 must be a date in yyyy-mm-dd form.</source>
           <target>%1 verður að vera dagsetning á forminu yyyy-mm-dd.</target>
@@ -926,6 +968,12 @@
           <target>Tilgreindu %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Tilgreindu %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType MissingKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1096157958 - NamedType 4274118669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the value of this key and call again.</source>
+          <target>Leiðréttu gildi þessa lykils og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NextStepCorrectTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1096157958 - NamedType 1304413923" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the date as yyyy-mm-dd.</source>
@@ -962,6 +1010,12 @@
           <target>Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</target>
           <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NotSubcontractingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1096157958 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a text value.</source>
+          <target>%1 verður að vera textagildi.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera textagildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType NotTextErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1096157958 - NamedType 870608751" size-unit="char" translate="yes" xml:space="preserve">
           <source>write permission on requisition lines and read permission on production routing lines</source>
@@ -1293,6 +1347,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Jákvæð heiltala.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedPositiveWholeTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 649180957" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A string</source>
+          <target>Strengur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Strengur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType ExpectedStringTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 2262948516" size-unit="char" translate="yes" xml:space="preserve">
           <source>A subcontracting worksheet template.</source>
           <target>Undirverktakasniðmát.</target>
@@ -1328,6 +1388,12 @@
           <target>Samþykktu vinnublaðslínurnar og kallaðu svo aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Samþykktu vinnublaðslínurnar og kallaðu svo aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepAcceptTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 4274118669" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the value of this key and call again.</source>
+          <target>Leiðréttu gildi þessa lykils og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NextStepCorrectTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 4207188125" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the worksheet line number as a whole number.</source>
@@ -1370,6 +1436,12 @@
           <target>Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</target>
           <note from="Developer" annotates="general" priority="2">%1 = template name||is-IS=Vinnublaðssniðmát %1 er ekki undirverktakavinnublað.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NotSubcontractingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 452890848 - NamedType 2541541399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be a text value.</source>
+          <target>%1 verður að vera textagildi.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=%1 verður að vera textagildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType NotTextErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 452890848 - NamedType 1902290539" size-unit="char" translate="yes" xml:space="preserve">
           <source>Carry-out denied: missing 'BIFROST Subc ori' permission set.</source>

@@ -5,6 +5,7 @@ using Microsoft.Manufacturing.Document;
 using Microsoft.Manufacturing.Subcontracting;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>
 /// Tests Subcontracting.WIPLedger.Adjust through the Foundation dispatcher on self-created data,
@@ -274,6 +275,20 @@ codeunit 97316 "Sub WIP Adj Tst ori"
         WIPAdjustment.OK().Invoke();
     end;
 
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in English.</summary>
+    [Test]
+    procedure Adjust_WrongJsonType_Refused_English()
+    begin
+        CheckAdjustJsonTypes(1033);
+    end;
+
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure Adjust_WrongJsonType_Refused_Icelandic()
+    begin
+        CheckAdjustJsonTypes(1039);
+    end;
+
     local procedure CompareWithPage(CurrentQty: Decimal; TargetQty: Decimal)
     var
         PageOrder: Record "Production Order";
@@ -448,5 +463,132 @@ codeunit 97316 "Sub WIP Adj Tst ori"
     begin
         if Response.Get(KeyName, Token) then
             exit(Token.AsValue().AsInteger());
+    end;
+
+    local procedure CheckAdjustJsonTypes(LanguageId: Integer)
+    var
+        ProductionOrder: Record "Production Order";
+        OptionalKey: Text;
+        InvalidRequest: Text;
+    begin
+        // [GIVEN] A released production order of 10 with 6 in WIP.
+        CreateOrderWithWIP(ProductionOrder, 10, 6);
+        // [WHEN] The production order number is an object or an array. [THEN] The value is refused as malformed.
+        AssertNotText(ProductionOrder, '{"prodOrderNo":{"invalidShape":true},"operationNo":"10","newQuantityBase":4}', 'prodOrderNo', LanguageId);
+        AssertNotText(ProductionOrder, StrSubstNo('{"prodOrderNo":["%1"],"operationNo":"10","newQuantityBase":4}', ProductionOrder."No."), 'prodOrderNo', LanguageId);
+        // [WHEN] An optional text key is an object or an array. [THEN] That key is refused instead of ignored.
+        foreach OptionalKey in 'operationNo,locationCode,documentNo'.Split(',') do begin
+            InvalidRequest := StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":4,"%2":', ProductionOrder."No.", OptionalKey);
+            AssertNotText(ProductionOrder, InvalidRequest + '{}}', OptionalKey, LanguageId);
+            AssertNotText(ProductionOrder, InvalidRequest + '[]}', OptionalKey, LanguageId);
+        end;
+        // [WHEN] A number key is an object or an array. [THEN] It is refused with the number guidance.
+        AssertNotNumber(ProductionOrder, StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":{}}', ProductionOrder."No."), 'newQuantityBase', LanguageId);
+        AssertNotNumber(ProductionOrder, StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":[4]}', ProductionOrder."No."), 'newQuantityBase', LanguageId);
+        AssertNotNumber(ProductionOrder, StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":4,"prodOrderLineNo":{}}', ProductionOrder."No."), 'prodOrderLineNo', LanguageId);
+        // [WHEN] A required key is absent or empty. [THEN] It is still a missing key.
+        AssertAdjustRefused(ProductionOrder, '{"operationNo":"10","newQuantityBase":4}', 'MissingParameter', 'prodOrderNo', MissingNextStep(LanguageId), LanguageId);
+        AssertAdjustRefused(ProductionOrder, '{"prodOrderNo":"","newQuantityBase":4}', 'MissingParameter', 'prodOrderNo', MissingNextStep(LanguageId), LanguageId);
+        AssertAdjustRefused(ProductionOrder, StrSubstNo('{"prodOrderNo":"%1"}', ProductionOrder."No."), 'MissingParameter', 'newQuantityBase', MissingNextStep(LanguageId), LanguageId);
+        // [WHEN] A value is too long. [THEN] The next step asks for a correction.
+        AssertAdjustRefused(ProductionOrder, '{"prodOrderNo":"123456789012345678901","newQuantityBase":4}', 'InvalidParameterFormat', 'prodOrderNo', CorrectNextStep(LanguageId), LanguageId);
+        // [WHEN] The production order number is a number. [THEN] It is read as text, as before.
+        Assert.AreEqual('RecordNotFound', TextOf(RunInLanguage('{"prodOrderNo":987654321,"newQuantityBase":4}', LanguageId), 'code'), 'A number is read as its text.');
+    end;
+
+    local procedure AssertNotText(ProductionOrder: Record "Production Order"; RequestText: Text; KeyName: Text; LanguageId: Integer)
+    var
+        Response: JsonObject;
+    begin
+        Response := AssertAdjustRefused(ProductionOrder, RequestText, 'InvalidParameterFormat', KeyName, CorrectNextStep(LanguageId), LanguageId);
+        Assert.AreEqual(NotTextMessage(KeyName, LanguageId), TextOf(Response, 'error'), 'The message names the wrong type.');
+        Assert.AreEqual(ExpectedString(LanguageId), TextOf(Response, 'expected'), 'The refusal says what is expected.');
+    end;
+
+    local procedure AssertNotNumber(ProductionOrder: Record "Production Order"; RequestText: Text; KeyName: Text; LanguageId: Integer)
+    var
+        Response: JsonObject;
+        ExpectedMessage: Text;
+        ExpectedNextStep: Text;
+    begin
+        ExpectedMessage := KeyName + ' must be a number.';
+        ExpectedNextStep := 'Send a number, for example 3 or 2.5.';
+        if LanguageId = 1039 then begin
+            ExpectedMessage := KeyName + ' verður að vera tala.';
+            ExpectedNextStep := 'Sendu tölu, til dæmis 3 eða 2.5.';
+        end;
+        Response := AssertAdjustRefused(ProductionOrder, RequestText, 'InvalidParameterFormat', KeyName, ExpectedNextStep, LanguageId);
+        Assert.AreEqual(ExpectedMessage, TextOf(Response, 'error'), 'The message names the wrong type.');
+    end;
+
+    local procedure AssertAdjustRefused(ProductionOrder: Record "Production Order"; RequestText: Text; ExpectedCode: Text; KeyName: Text; ExpectedNextStep: Text; LanguageId: Integer) Response: JsonObject
+    begin
+        Response := RunInLanguage(RequestText, LanguageId);
+        AssertRefusal(Response, ExpectedCode, KeyName, ExpectedNextStep);
+        Assert.AreEqual(1, EntryCount(ProductionOrder), 'A refusal must not insert WIP entries.');
+        Assert.AreEqual(6, CurrentQuantity(ProductionOrder), 'A refusal must not change the WIP quantity.');
+    end;
+
+    local procedure CorrectNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Leiðréttu gildi þessa lykils og kallaðu aftur.');
+        exit('Correct the value of this key and call again.');
+    end;
+
+    local procedure MissingNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Sendu lykilinn í data og kallaðu aftur.');
+        exit('Send the key in data and call again.');
+    end;
+
+    local procedure NotTextMessage(KeyName: Text; LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit(KeyName + ' verður að vera textagildi.');
+        exit(KeyName + ' must be a text value.');
+    end;
+
+    local procedure AssertRefusal(Response: JsonObject; ExpectedCode: Text; ExpectedParameter: Text; ExpectedNextStep: Text)
+    begin
+        Assert.AreEqual('Error', TextOf(Response, 'status'), Format(Response));
+        Assert.AreEqual(ExpectedCode, TextOf(Response, 'code'), Format(Response));
+        Assert.AreEqual(ExpectedParameter, TextOf(Response, 'parameter'), Format(Response));
+        Assert.AreEqual(ExpectedNextStep, TextOf(Response, 'nextStep'), Format(Response));
+    end;
+
+    local procedure ExpectedString(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Strengur');
+        exit('A string');
+    end;
+
+    local procedure RunInLanguage(RequestText: Text; LanguageId: Integer) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseText: Text;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        PreviousLanguage: Integer;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        // The handler runs in Codeunit.Run, so the fixture must be committed first.
+        Commit();
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        RequestContent.AddText(RequestText);
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.WIPLedger.Adjust", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, LanguageId, MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        GlobalLanguage(PreviousLanguage);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
     end;
 }
