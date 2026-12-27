@@ -16,6 +16,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         ContractMgt: Codeunit "Msg Contract Mgt ori";
         MissingKeyErr: Label 'Provide %1.', Comment = '%1 = request key||is-IS=Tilgreindu %1.';
         TooLongErr: Label '%1 is longer than the %2 characters Business Central allows.', Comment = '%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.';
+        NotTextErr: Label '%1 must be a text value.', Comment = '%1 = request key||is-IS=%1 verður að vera textagildi.';
         UnknownKeyErr: Label 'Unknown request key %1.', Comment = '%1 = request key||is-IS=Óþekktur beiðnilykill %1.';
         NotIntegerErr: Label '%1 must be a whole number.', Comment = '%1 = request key||is-IS=%1 verður að vera heiltala.';
         TemplateMissingErr: Label 'Requisition worksheet template %1 was not found.', Comment = '%1 = template name||is-IS=Beiðnisniðmát %1 fannst ekki.';
@@ -28,6 +29,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         PrivacyBlockedTxt: Label 'Privacy Blocked', Comment = 'is-IS=Lokað fyrir vegna persónuverndar';
         AtMostTxt: Label 'At most %1 characters', Comment = '%1 = max length||is-IS=Mest %1 stafir';
         NextStepProvideTxt: Label 'Send the key in data and call again.', Comment = 'is-IS=Sendu lykilinn í data og kallaðu aftur.';
+        NextStepCorrectTxt: Label 'Correct the value of this key and call again.', Comment = 'is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.';
         NextStepTemplateTxt: Label 'Send the name of a subcontracting worksheet template and its batch.', Comment = 'is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.';
         NextStepLineTxt: Label 'Send the worksheet line number as a whole number.', Comment = 'is-IS=Sendu línunúmer vinnublaðsins sem heiltölu.';
         NextStepExistingLineTxt: Label 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.', Comment = 'is-IS=Lestu línur undirverktakavinnublaðsins með Data.Records.Get á Requisition Line og sendu línu sem er til.';
@@ -46,6 +48,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         PermissionDeniedErr: Label 'Carry-out denied: missing ''BIFROST Subc ori'' permission set.', Comment = 'is-IS=Framkvæmd hafnað: vantar ''BIFROST Subc ori'' heimildasamstæðu.';
         PermissionDeniedNextStepTxt: Label 'Ask an administrator to assign BIFROST Subc ori. Nothing was changed.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta BIFROST Subc ori. Engu var breytt.';
         ExpectedPermissionTxt: Label 'BIFROST Subc ori', Locked = true;
+        ExpectedStringTxt: Label 'A string', Comment = 'is-IS=Strengur';
         DescriptionLbl: Label 'Turns accepted lines of one subcontracting worksheet batch into subcontracting purchase orders.', MaxLength = 250, Comment = 'is-IS=Breytir samþykktum línum eins hóps á undirverktakavinnublaði í innkaupapantanir undirverktaka.';
 
     /// <summary>Reports that worksheet carry-out is available.</summary>
@@ -155,7 +158,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller does not have BIFROST Subc ori.', 'Assign BIFROST Subc ori. Nothing is changed.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'worksheetTemplateName or journalBatchName is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long or lineNo is not a whole number.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or lineNo is not a whole number.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The worksheet template, batch or line does not exist.', 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet, the batch has lines but none are accepted, or a vendor on an accepted line that creates a new order (or its pay-to vendor) has Blocked = All or Privacy Blocked. The error lists every blocked vendor.', 'Choose a subcontracting template, accept the lines, or unblock the listed vendors, then send the same request again. Nothing is changed.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the carry-out, for example because a posting group is missing.', 'Fix the condition Business Central named. Purchase orders finished before the error can remain, so check the worksheet and the purchase orders before you call again.'));
@@ -544,10 +547,14 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         Token: JsonToken;
         Value: Text;
     begin
-        if not RequestJson.Get(KeyName, Token) or not Token.IsValue() then begin
+        if not RequestJson.Get(KeyName, Token) then begin
             if Required then
                 Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', ExpectedNonEmptyTxt, NextStepProvideTxt);
             exit(not Required);
+        end;
+        if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
         end;
         Value := Token.AsValue().AsText();
         if (Value = '') and Required then begin
@@ -555,7 +562,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
             exit(false);
         end;
         if StrLen(Value) > MaxLength then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepCorrectTxt);
             exit(false);
         end;
         Result := Value;

@@ -11,6 +11,7 @@ using Microsoft.Purchases.Vendor;
 using Origo.Bifrost;
 using Origo.Bifrost.Subcontracting;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>
 /// Tests Subcontracting.Worksheet.Calculate through the Foundation dispatcher on self-created data.
@@ -231,6 +232,20 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Assert.AreEqual(LinesBefore, RequisitionLine.Count(), 'A permission refusal must not change the batch.');
     end;
 
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in English.</summary>
+    [Test]
+    procedure Calculate_WrongJsonType_Refused_English()
+    begin
+        CheckCalculateJsonTypes(1033);
+    end;
+
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure Calculate_WrongJsonType_Refused_Icelandic()
+    begin
+        CheckCalculateJsonTypes(1039);
+    end;
+
     local procedure BatchRequest(): Text
     begin
         exit(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","prodOrderNo":"%3","workCenterNo":"%4"}', TemplateName, BatchName, ScenarioProductionOrderNo, ScenarioWorkCenterNo));
@@ -308,5 +323,137 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
     begin
         if Response.Get('status', Token) then
             exit(Token.AsValue().AsText());
+    end;
+
+    local procedure CheckCalculateJsonTypes(LanguageId: Integer)
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        OptionalKey: Text;
+    begin
+        // [GIVEN] A batch that holds the proposed line of one released production order.
+        Initialize();
+        CreateScenario(ProductionOrder, Vendor, 6);
+        Assert.AreEqual('Success', TextOf(RunInLanguage(BatchRequest(), LanguageId), 'status'), 'The fixture batch should be calculated.');
+        Assert.AreNotEqual('', BatchSnapshot(), 'The fixture batch should hold a line.');
+        // [WHEN] The template name is an object or an array. [THEN] The value is refused as malformed.
+        AssertNotText(StrSubstNo('{"worksheetTemplateName":{"invalidShape":true},"journalBatchName":"%1"}', BatchName), 'worksheetTemplateName', LanguageId);
+        AssertNotText(StrSubstNo('{"worksheetTemplateName":["%1"],"journalBatchName":"%1"}', BatchName), 'worksheetTemplateName', LanguageId);
+        AssertNotText(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":{}}', TemplateName), 'journalBatchName', LanguageId);
+        // [WHEN] An optional text key is an object or an array. [THEN] That key is refused instead of ignored.
+        foreach OptionalKey in 'workCenterNo,subcontractorNo,prodOrderNo'.Split(',') do begin
+            AssertNotText(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","%3":{}}', TemplateName, BatchName, OptionalKey), OptionalKey, LanguageId);
+            AssertNotText(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","%3":[]}', TemplateName, BatchName, OptionalKey), OptionalKey, LanguageId);
+        end;
+        // [WHEN] The template name is absent or empty. [THEN] It is still a missing key.
+        AssertCalculateRefused(StrSubstNo('{"journalBatchName":"%1"}', BatchName), 'MissingParameter', 'worksheetTemplateName', MissingNextStep(LanguageId), LanguageId);
+        AssertCalculateRefused(StrSubstNo('{"worksheetTemplateName":"","journalBatchName":"%1"}', BatchName), 'MissingParameter', 'worksheetTemplateName', MissingNextStep(LanguageId), LanguageId);
+        // [WHEN] A value is too long. [THEN] The next step asks for a correction.
+        AssertCalculateRefused(StrSubstNo('{"worksheetTemplateName":"12345678901","journalBatchName":"%1"}', BatchName), 'InvalidParameterFormat', 'worksheetTemplateName', CorrectNextStep(LanguageId), LanguageId);
+        // [WHEN] The template name is a number. [THEN] It is read as text, as before.
+        Assert.AreEqual('RecordNotFound', TextOf(RunInLanguage(StrSubstNo('{"worksheetTemplateName":987654321,"journalBatchName":"%1"}', BatchName), LanguageId), 'code'), 'A number is read as its text.');
+    end;
+
+    local procedure AssertNotText(RequestText: Text; KeyName: Text; LanguageId: Integer)
+    var
+        Response: JsonObject;
+    begin
+        Response := AssertCalculateRefused(RequestText, 'InvalidParameterFormat', KeyName, CorrectNextStep(LanguageId), LanguageId);
+        Assert.AreEqual(NotTextMessage(KeyName, LanguageId), TextOf(Response, 'error'), 'The message names the wrong type.');
+        Assert.AreEqual(ExpectedString(LanguageId), TextOf(Response, 'expected'), 'The refusal says what is expected.');
+    end;
+
+    local procedure AssertCalculateRefused(RequestText: Text; ExpectedCode: Text; KeyName: Text; ExpectedNextStep: Text; LanguageId: Integer) Response: JsonObject
+    var
+        BatchBefore: Text;
+    begin
+        BatchBefore := BatchSnapshot();
+        Response := RunInLanguage(RequestText, LanguageId);
+        AssertRefusal(Response, ExpectedCode, KeyName, ExpectedNextStep);
+        Assert.AreEqual(BatchBefore, BatchSnapshot(), 'A refusal must not change the batch.');
+    end;
+
+    local procedure BatchSnapshot() Snapshot: Text
+    var
+        RequisitionLine: Record "Requisition Line";
+    begin
+        RequisitionLine.SetRange("Worksheet Template Name", TemplateName);
+        RequisitionLine.SetRange("Journal Batch Name", BatchName);
+        if RequisitionLine.FindSet() then
+            repeat
+                Snapshot += StrSubstNo('%1|%2|%3|%4|%5|%6;', RequisitionLine."Line No.", RequisitionLine."Prod. Order No.", RequisitionLine."No.",
+                    RequisitionLine."Vendor No.", RequisitionLine."Work Center No.", RequisitionLine.Quantity);
+            until RequisitionLine.Next() = 0;
+    end;
+
+    local procedure CorrectNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Leiðréttu gildi þessa lykils og kallaðu aftur.');
+        exit('Correct the value of this key and call again.');
+    end;
+
+    local procedure MissingNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Sendu lykilinn í data og kallaðu aftur.');
+        exit('Send the key in data and call again.');
+    end;
+
+    local procedure NotTextMessage(KeyName: Text; LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit(KeyName + ' verður að vera textagildi.');
+        exit(KeyName + ' must be a text value.');
+    end;
+
+    local procedure AssertRefusal(Response: JsonObject; ExpectedCode: Text; ExpectedParameter: Text; ExpectedNextStep: Text)
+    begin
+        Assert.AreEqual('Error', TextOf(Response, 'status'), Format(Response));
+        Assert.AreEqual(ExpectedCode, TextOf(Response, 'code'), Format(Response));
+        Assert.AreEqual(ExpectedParameter, TextOf(Response, 'parameter'), Format(Response));
+        Assert.AreEqual(ExpectedNextStep, TextOf(Response, 'nextStep'), Format(Response));
+    end;
+
+    local procedure ExpectedString(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Strengur');
+        exit('A string');
+    end;
+
+    local procedure TextOf(Response: JsonObject; KeyName: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        if Response.Get(KeyName, Token) then
+            exit(Token.AsValue().AsText());
+    end;
+
+    local procedure RunInLanguage(RequestText: Text; LanguageId: Integer) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseText: Text;
+        ResponseContentType: Text[100];
+        ResponseTime: Duration;
+        PreviousLanguage: Integer;
+        TaskId: Guid;
+        MessageId: Guid;
+    begin
+        // The handler runs in Codeunit.Run, so the fixture must be committed first.
+        Commit();
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        RequestContent.AddText(RequestText);
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Subcontracting.Worksheet.Calculate", Enum::"Message Version ori"::"1.0", '', 'test', 'text/json', RequestContent, TaskId, LanguageId, MessageId, ResponseBlob, ResponseContentType, ResponseTime, false);
+        GlobalLanguage(PreviousLanguage);
+        ResponseBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
     end;
 }

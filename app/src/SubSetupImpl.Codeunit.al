@@ -18,6 +18,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         ContractMgt: Codeunit "Msg Contract Mgt ori";
         MissingKeyErr: Label 'Provide %1.', Comment = '%1 = request key||is-IS=Tilgreindu %1.';
         TooLongErr: Label '%1 is longer than the %2 characters Business Central allows.', Comment = '%1 = request key, %2 = max length||is-IS=%1 er lengra en þeir %2 stafir sem Business Central leyfir.';
+        NotTextErr: Label '%1 must be a text value.', Comment = '%1 = request key||is-IS=%1 verður að vera textagildi.';
         UnknownKeyErr: Label 'Unknown request key %1.', Comment = '%1 = request key||is-IS=Óþekktur beiðnilykill %1.';
         InvalidBooleanErr: Label '%1 must be true or false.', Comment = '%1 = request key||is-IS=%1 verður að vera true eða false.';
         InvalidCostErr: Label '%1 must be Standard or Prod. Order Component.', Comment = '%1 = request key||is-IS=%1 verður að vera Standard eða Prod. Order Component.';
@@ -33,11 +34,13 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         PermissionExpectedTxt: Label 'write permission on Manufacturing Setup', Comment = 'is-IS=skrifheimild á framleiðsluuppsetningu';
         AtMostTxt: Label 'At most %1 characters', Comment = '%1 = max length||is-IS=Mest %1 stafir';
         NextStepProvideTxt: Label 'Send the key in data and call again.', Comment = 'is-IS=Sendu lykilinn í data og kallaðu aftur.';
+        NextStepCorrectTxt: Label 'Correct the value of this key and call again.', Comment = 'is-IS=Leiðréttu gildi þessa lykils og kallaðu aftur.';
         NextStepTemplateTxt: Label 'Send the name of a subcontracting worksheet template and its batch.', Comment = 'is-IS=Sendu nafn undirverktakasniðmáts og hóps þess.';
         NextStepBooleanTxt: Label 'Send true or false.', Comment = 'is-IS=Sendu true eða false.';
         NextStepCostTxt: Label 'Send Standard or Prod. Order Component.', Comment = 'is-IS=Sendu Standard eða Prod. Order Component.';
         NextStepLocationTxt: Label 'Send Purchase, Company or Manufacturing.', Comment = 'is-IS=Sendu Purchase, Company eða Manufacturing.';
         NextStepFormulaTxt: Label 'Send a date formula such as 2D.', Comment = 'is-IS=Sendu dagsetningarformúlu eins og 2D.';
+        ExpectedStringTxt: Label 'A string', Comment = 'is-IS=Strengur';
         CompanyLocationErr: Label 'Location Code is blank in Company Information, so defaultComponentLocation Company cannot be saved.', Comment = 'is-IS=Reiturinn Kóði birgðageymslu í Stofngögnum er auður, því er ekki hægt að vista defaultComponentLocation með gildinu Company.';
         CompanyLocationExpectedTxt: Label 'Location Code in Company Information', Comment = 'is-IS=Kóði birgðageymslu í Stofngögnum';
         NextStepCompanyLocationTxt: Label 'Fill in Location Code in Company Information, or send another value.', Comment = 'is-IS=Fylltu út reitinn Kóði birgðageymslu í Stofngögnum eða sendu annað gildi.';
@@ -178,7 +181,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'worksheetTemplateName or journalBatchName is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, or a boolean, cost, location or date formula is not valid.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or a boolean, cost, location or date formula is not valid.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Manufacturing Setup, the worksheet template or the batch does not exist.', 'Check the company setup and the template and batch names.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet.', 'Choose a subcontracting template.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'defaultComponentLocation is Company and Location Code in Company Information is blank, or it is Manufacturing and Components at Location in Manufacturing Setup is blank, while Legacy Subcontracting is off.', 'Fill in the named field or send another value. Manufacturing Setup is unchanged.'));
@@ -519,8 +522,12 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         Token: JsonToken;
         Value: Text;
     begin
-        if not RequestJson.Get(KeyName, Token) or not Token.IsValue() then begin
+        if not RequestJson.Get(KeyName, Token) then begin
             Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A non-empty string', NextStepProvideTxt);
+            exit(false);
+        end;
+        if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
             exit(false);
         end;
         Value := Token.AsValue().AsText();
@@ -529,7 +536,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
             exit(false);
         end;
         if StrLen(Value) > MaxLength then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepCorrectTxt);
             exit(false);
         end;
         Result := Value;
@@ -562,10 +569,10 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         Value: Text;
     begin
         HasValue := false;
-        if not RequestJson.Contains(KeyName) then
+        if not RequestJson.Get(KeyName, Token) then
             exit(true);
-        if not RequestJson.Get(KeyName, Token) or not Token.IsValue() then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A non-empty string', NextStepProvideTxt);
+        if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
             exit(false);
         end;
         Value := Token.AsValue().AsText();
@@ -574,7 +581,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
             exit(false);
         end;
         if StrLen(Value) > MaxLength then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepProvideTxt);
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(TooLongErr, KeyName, MaxLength), KeyName, CopyStr(Value, 1, 80), StrSubstNo(AtMostTxt, MaxLength), NextStepCorrectTxt);
             exit(false);
         end;
         HasValue := true;

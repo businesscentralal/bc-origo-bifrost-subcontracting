@@ -403,6 +403,20 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         Assert.AreEqual(LinesBefore, RequisitionLine.Count(), 'A permission refusal must not change the batch.');
     end;
 
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in English.</summary>
+    [Test]
+    procedure CarryOut_WrongJsonType_Refused_English()
+    begin
+        CheckCarryOutJsonTypes(1033);
+    end;
+
+    /// <summary>A text key sent as an object or an array is refused as malformed, an absent key as missing, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure CarryOut_WrongJsonType_Refused_Icelandic()
+    begin
+        CheckCarryOutJsonTypes(1039);
+    end;
+
     /// <summary>Issue #73 AC1: a missing integer line points to existing worksheet lines in both languages.</summary>
     [Test]
     procedure Scenario_AC01_MissingLine_OffersExistingLine()
@@ -712,5 +726,90 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
     begin
         if Response.Get('status', Token) then
             exit(Token.AsValue().AsText());
+    end;
+
+    local procedure CheckCarryOutJsonTypes(LanguageId: Integer)
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+    begin
+        // [GIVEN] One accepted worksheet line.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 3);
+        // [WHEN] A name is an object or an array. [THEN] The value is refused as malformed.
+        AssertNotText(StrSubstNo('{"worksheetTemplateName":{"invalidShape":true},"journalBatchName":"%1"}', BatchName), 'worksheetTemplateName', LanguageId);
+        AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+        AssertNotText(StrSubstNo('{"worksheetTemplateName":["%1"],"journalBatchName":"%1"}', BatchName), 'worksheetTemplateName', LanguageId);
+        AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+        AssertNotText(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":{}}', TemplateName), 'journalBatchName', LanguageId);
+        AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+        // [WHEN] The template name is absent or empty. [THEN] It is still a missing key.
+        AssertRefusal(RunInLanguage(StrSubstNo('{"journalBatchName":"%1"}', BatchName), LanguageId), 'MissingParameter', 'worksheetTemplateName', MissingNextStep(LanguageId));
+        AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+        AssertRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"","journalBatchName":"%1"}', BatchName), LanguageId), 'MissingParameter', 'worksheetTemplateName', MissingNextStep(LanguageId));
+        // [WHEN] A value is too long. [THEN] The next step asks for a correction.
+        AssertRefusal(RunInLanguage(StrSubstNo('{"worksheetTemplateName":"12345678901","journalBatchName":"%1"}', BatchName), LanguageId), 'InvalidParameterFormat', 'worksheetTemplateName', CorrectNextStep(LanguageId));
+        // [WHEN] The template name is a number. [THEN] It is read as text, as before.
+        Assert.AreEqual('RecordNotFound', TextOf(RunInLanguage(StrSubstNo('{"worksheetTemplateName":987654321,"journalBatchName":"%1"}', BatchName), LanguageId), 'code'), 'A number is read as its text.');
+        AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+    end;
+
+    local procedure AssertCarryOutUnchanged(ProdOrderNo: Code[20]; VendorNo: Code[20])
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+    begin
+        AssertLineUnchanged(ProdOrderNo, VendorNo, 3);
+        PurchaseHeader.SetRange("Buy-from Vendor No.", VendorNo);
+        Assert.IsTrue(PurchaseHeader.IsEmpty(), 'No purchase header is created for the vendor.');
+        PurchaseLine.SetRange("Buy-from Vendor No.", VendorNo);
+        Assert.IsTrue(PurchaseLine.IsEmpty(), 'No purchase line is created for the vendor.');
+    end;
+
+    local procedure AssertNotText(RequestText: Text; KeyName: Text; LanguageId: Integer)
+    var
+        Response: JsonObject;
+    begin
+        Response := RunInLanguage(RequestText, LanguageId);
+        AssertRefusal(Response, 'InvalidParameterFormat', KeyName, CorrectNextStep(LanguageId));
+        Assert.AreEqual(NotTextMessage(KeyName, LanguageId), TextOf(Response, 'error'), 'The message names the wrong type.');
+        Assert.AreEqual(ExpectedString(LanguageId), TextOf(Response, 'expected'), 'The refusal says what is expected.');
+    end;
+
+    local procedure CorrectNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Leiðréttu gildi þessa lykils og kallaðu aftur.');
+        exit('Correct the value of this key and call again.');
+    end;
+
+    local procedure MissingNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Sendu lykilinn í data og kallaðu aftur.');
+        exit('Send the key in data and call again.');
+    end;
+
+    local procedure NotTextMessage(KeyName: Text; LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit(KeyName + ' verður að vera textagildi.');
+        exit(KeyName + ' must be a text value.');
+    end;
+
+    local procedure AssertRefusal(Response: JsonObject; ExpectedCode: Text; ExpectedParameter: Text; ExpectedNextStep: Text)
+    begin
+        Assert.AreEqual('Error', TextOf(Response, 'status'), Format(Response));
+        Assert.AreEqual(ExpectedCode, TextOf(Response, 'code'), Format(Response));
+        Assert.AreEqual(ExpectedParameter, TextOf(Response, 'parameter'), Format(Response));
+        Assert.AreEqual(ExpectedNextStep, TextOf(Response, 'nextStep'), Format(Response));
+    end;
+
+    local procedure ExpectedString(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Strengur');
+        exit('A string');
     end;
 }
