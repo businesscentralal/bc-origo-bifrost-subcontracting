@@ -13,6 +13,8 @@ Bifröst message types, so an agent can operate it end to end. It is built on th
 
 **Scope:** Foundation registration, permission roles, `Subcontracting.SubcontractorPrice.Apply`, `Subcontracting.Worksheet.Calculate`, `Subcontracting.Worksheet.CarryOut`, `Subcontracting.Setup.Configure`, `Subcontracting.WIPLedger.Reopen`, `Subcontracting.Worksheet.ShowCard` and `Subcontracting.DispatchList.Get`.
 
+If `Subcontracting.Worksheet.CarryOut` returns `RecordNotFound` for `lineNo`, read Requisition Line with `Data.Records.Get`, filter by the worksheet template and batch, and send an existing line number. A malformed line number instead returns `InvalidParameterFormat` and asks for a whole number.
+
 | Message type | Effect | What it does |
 | --- | --- | --- |
 | `Subcontracting.DispatchList.Get` | read (one staging row) | Returns the subcontractor dispatch list of one subcontracting purchase order as a PDF in Bifröst staging. Nothing is archived, logged or printed. |
