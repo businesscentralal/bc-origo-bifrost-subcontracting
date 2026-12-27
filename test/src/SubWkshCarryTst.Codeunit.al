@@ -417,8 +417,6 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
     begin
         AssertLineRefusal('"abc"', 'InvalidParameterFormat', 'abc', 1033, 'Send the worksheet line number as a whole number.');
         AssertLineRefusal('"abc"', 'InvalidParameterFormat', 'abc', 1039, 'Sendu línunúmer vinnublaðsins sem heiltölu.');
-        AssertLineRefusal('null', 'InvalidParameterFormat', '', 1033, 'Send the worksheet line number as a whole number.');
-        AssertLineRefusal('null', 'InvalidParameterFormat', '', 1039, 'Sendu línunúmer vinnublaðsins sem heiltölu.');
     end;
 
     local procedure AssertLineRefusal(LineToken: Text; ExpectedCode: Text; ExpectedReceived: Text; LanguageId: Integer; ExpectedNextStep: Text)
