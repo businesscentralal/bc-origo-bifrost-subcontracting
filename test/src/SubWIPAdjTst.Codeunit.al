@@ -303,17 +303,21 @@ codeunit 97316 "Sub WIP Adj Tst ori"
         CheckAdjustNullKeys(1039);
     end;
 
-    /// <summary>Issue #82: empty optional text keys still mean no filter and the default document number.</summary>
+    /// <summary>Issue #82: an empty document number stays a missing value, and an empty operation still selects a blank operation.</summary>
     [Test]
-    procedure Adjust_EmptyOptionalText_AcceptedAsBefore()
+    procedure Adjust_EmptyOptionalText_BehavesAsBefore()
     var
         ProductionOrder: Record "Production Order";
+        Response: JsonObject;
     begin
-        // [GIVEN] A released production order of 10 with 6 in WIP.
+        // [GIVEN] A released production order of 10 with 6 in WIP on operation 10.
         CreateOrderWithWIP(ProductionOrder, 10, 6);
-        // [WHEN] The optional text keys are empty. [THEN] The adjustment is made.
-        Assert.AreEqual('Success', TextOf(RunInLanguage(StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":4,"operationNo":"","locationCode":"","documentNo":""}', ProductionOrder."No."), 1033), 'status'), 'Empty optional keys are accepted.');
-        Assert.AreEqual(4, CurrentQuantity(ProductionOrder), 'The WIP quantity should be the new quantity.');
+        // [WHEN] The document number is empty. [THEN] It is refused as missing.
+        AssertAdjustRefused(ProductionOrder, StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":4,"documentNo":""}', ProductionOrder."No."), 'MissingParameter', 'documentNo', MissingNextStep(1033), 1033);
+        // [WHEN] The operation is empty. [THEN] No WIP entry has a blank operation, so nothing is adjusted.
+        Response := RunInLanguage(StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":4,"operationNo":""}', ProductionOrder."No."), 1033);
+        Assert.AreEqual('PreconditionFailed', TextOf(Response, 'code'), Format(Response));
+        Assert.AreEqual(6, CurrentQuantity(ProductionOrder), 'The WIP quantity should not change.');
     end;
 
     local procedure CompareWithPage(CurrentQty: Decimal; TargetQty: Decimal)
