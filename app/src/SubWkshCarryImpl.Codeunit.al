@@ -578,6 +578,10 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotIntegerErr, KeyName), KeyName, '', ExpectedWholeNumberTxt, NextStepLineTxt);
             exit(false);
         end;
+        if Token.AsValue().IsNull() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotIntegerErr, KeyName), KeyName, '', ExpectedPositiveWholeTxt, NextStepLineTxt);
+            exit(false);
+        end;
         Value := Token.AsValue().AsText();
         if (Value = '') or (not Evaluate(Result, Value, 9)) or (Result <= 0) then begin
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotIntegerErr, KeyName), KeyName, CopyStr(Value, 1, 80), ExpectedPositiveWholeTxt, NextStepLineTxt);
