@@ -433,6 +433,35 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         AssertLineRefusal('"abc"', 'InvalidParameterFormat', 'abc', 1039, 'Sendu línunúmer vinnublaðsins sem heiltölu.');
     end;
 
+    /// <summary>Issue #80: a null line number is refused as malformed and carries nothing out, in English.</summary>
+    [Test]
+    procedure CarryOut_NullLineNo_Refused_English()
+    begin
+        AssertLineRefusal('null', 'InvalidParameterFormat', '', 1033, 'Send the worksheet line number as a whole number.');
+        AssertNullLineTexts(1033, 'lineNo must be a whole number.', 'A positive whole number.');
+    end;
+
+    /// <summary>Issue #80: a null line number is refused as malformed and carries nothing out, in Icelandic.</summary>
+    [Test]
+    procedure CarryOut_NullLineNo_Refused_Icelandic()
+    begin
+        AssertLineRefusal('null', 'InvalidParameterFormat', '', 1039, 'Sendu línunúmer vinnublaðsins sem heiltölu.');
+        AssertNullLineTexts(1039, 'lineNo verður að vera heiltala.', 'Jákvæð heiltala.');
+    end;
+
+    local procedure AssertNullLineTexts(LanguageId: Integer; ExpectedMessage: Text; ExpectedValue: Text)
+    var
+        Response: JsonObject;
+    begin
+        // [GIVEN] An existing template and batch.
+        Initialize();
+        // [WHEN] The public dispatcher receives lineNo null.
+        Response := RunInLanguage(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","lineNo":null}', TemplateName, BatchName), LanguageId);
+        // [THEN] The message and the expected value are exact in the request language.
+        Assert.AreEqual(ExpectedMessage, TextOf(Response, 'error'), 'The message names lineNo in the request language.');
+        Assert.AreEqual(ExpectedValue, TextOf(Response, 'expected'), 'The expected value is stated in the request language.');
+    end;
+
     local procedure AssertLineRefusal(LineToken: Text; ExpectedCode: Text; ExpectedReceived: Text; LanguageId: Integer; ExpectedNextStep: Text)
     var
         ProductionOrder: Record "Production Order";
