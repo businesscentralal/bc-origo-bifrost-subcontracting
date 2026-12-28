@@ -246,6 +246,40 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         CheckCalculateJsonTypes(1039);
     end;
 
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in English.</summary>
+    [Test]
+    procedure Calculate_NullKey_Refused_English()
+    begin
+        CheckCalculateNullKeys(1033);
+    end;
+
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure Calculate_NullKey_Refused_Icelandic()
+    begin
+        CheckCalculateNullKeys(1039);
+    end;
+
+    /// <summary>Issue #82: an empty optional filter still means no filter.</summary>
+    [Test]
+    procedure Calculate_EmptySubcontractor_MeansNoFilter()
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        Request: JsonObject;
+        RequestText: Text;
+    begin
+        // [GIVEN] One released production order and an empty subcontractor filter.
+        Initialize();
+        CreateScenario(ProductionOrder, Vendor, 6);
+        Request.ReadFrom(BatchRequest());
+        Request.Add('subcontractorNo', '');
+        Request.WriteTo(RequestText);
+        // [WHEN] The worksheet is calculated. [THEN] The line of the order is proposed.
+        Assert.AreEqual('Success', TextOf(RunInLanguage(RequestText, 1033), 'status'), 'An empty filter is accepted.');
+        Assert.IsTrue(BatchSnapshot().Contains(ProductionOrder."No."), 'The line of the order should be proposed.');
+    end;
+
     local procedure BatchRequest(): Text
     begin
         exit(StrSubstNo('{"worksheetTemplateName":"%1","journalBatchName":"%2","prodOrderNo":"%3","workCenterNo":"%4"}', TemplateName, BatchName, ScenarioProductionOrderNo, ScenarioWorkCenterNo));
@@ -361,6 +395,65 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         Response := AssertCalculateRefused(RequestText, 'InvalidParameterFormat', KeyName, CorrectNextStep(LanguageId), LanguageId);
         Assert.AreEqual(NotTextMessage(KeyName, LanguageId), TextOf(Response, 'error'), 'The message names the wrong type.');
         Assert.AreEqual(ExpectedString(LanguageId), TextOf(Response, 'expected'), 'The refusal says what is expected.');
+    end;
+
+    local procedure CheckCalculateNullKeys(LanguageId: Integer)
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        BatchBefore: Text;
+        KeyName: Text;
+    begin
+        // [GIVEN] A batch that holds the proposed line of one released production order.
+        Initialize();
+        CreateScenario(ProductionOrder, Vendor, 6);
+        Assert.AreEqual('Success', TextOf(RunInLanguage(BatchRequest(), LanguageId), 'status'), 'The fixture batch should be calculated.');
+        BatchBefore := BatchSnapshot();
+        Assert.AreNotEqual('', BatchBefore, 'The fixture batch should hold a line.');
+        // [WHEN] One key is null in an otherwise valid request. [THEN] It is refused, never read as no filter.
+        foreach KeyName in 'worksheetTemplateName,journalBatchName,workCenterNo,subcontractorNo,prodOrderNo'.Split(',') do begin
+            AssertNullTexts(RunInLanguage(NullRequest(BatchRequest(), KeyName), LanguageId), KeyName, NotTextMessage(KeyName, LanguageId), ExpectedString(LanguageId), CorrectNextStep(LanguageId));
+            Assert.AreEqual(BatchBefore, BatchSnapshot(), 'A refusal must not change the batch.');
+        end;
+        AssertNullTexts(RunInLanguage(NullRequest(BatchRequest(), 'startingDate'), LanguageId), 'startingDate', DateMessage('startingDate', LanguageId), 'yyyy-mm-dd', DateNextStep(LanguageId));
+        Assert.AreEqual(BatchBefore, BatchSnapshot(), 'A refusal must not change the batch.');
+    end;
+
+    local procedure NullRequest(RequestText: Text; KeyName: Text) NullText: Text
+    var
+        RequestJson: JsonObject;
+        NullValue: JsonValue;
+    begin
+        // An otherwise valid request with one key set to null.
+        RequestJson.ReadFrom(RequestText);
+        NullValue.SetValueToNull();
+        if RequestJson.Contains(KeyName) then
+            RequestJson.Replace(KeyName, NullValue)
+        else
+            RequestJson.Add(KeyName, NullValue);
+        RequestJson.WriteTo(NullText);
+    end;
+
+    local procedure AssertNullTexts(Response: JsonObject; KeyName: Text; ExpectedMessage: Text; ExpectedValue: Text; ExpectedNextStep: Text)
+    begin
+        AssertRefusal(Response, 'InvalidParameterFormat', KeyName, ExpectedNextStep);
+        Assert.AreEqual(ExpectedMessage, TextOf(Response, 'error'), 'The message names the key and what it must be.');
+        Assert.AreEqual(ExpectedValue, TextOf(Response, 'expected'), 'The refusal says what is expected.');
+        Assert.AreEqual('', TextOf(Response, 'received'), 'Null has no received value.');
+    end;
+
+    local procedure DateMessage(KeyName: Text; LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit(KeyName + ' verður að vera dagsetning á forminu yyyy-mm-dd.');
+        exit(KeyName + ' must be a date in yyyy-mm-dd form.');
+    end;
+
+    local procedure DateNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Sendu dagsetninguna sem yyyy-mm-dd.');
+        exit('Send the date as yyyy-mm-dd.');
     end;
 
     local procedure AssertCalculateRefused(RequestText: Text; ExpectedCode: Text; KeyName: Text; ExpectedNextStep: Text; LanguageId: Integer) Response: JsonObject
