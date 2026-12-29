@@ -158,7 +158,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller does not have BIFROST Subc ori.', 'Assign BIFROST Subc ori. Nothing is changed.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'worksheetTemplateName or journalBatchName is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or lineNo is not a whole number.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is null or too long, a text key is an object or an array, or lineNo is not a whole number.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The worksheet template, batch or line does not exist.', 'Read the subcontracting worksheet lines with Data.Records.Get on Requisition Line and send an existing line.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet, the batch has lines but none are accepted, or a vendor on an accepted line that creates a new order (or its pay-to vendor) has Blocked = All or Privacy Blocked. The error lists every blocked vendor.', 'Choose a subcontracting template, accept the lines, or unblock the listed vendors, then send the same request again. Nothing is changed.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the carry-out, for example because a posting group is missing.', 'Fix the condition Business Central named. Purchase orders finished before the error can remain, so check the worksheet and the purchase orders before you call again.'));
@@ -553,6 +553,10 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
             exit(not Required);
         end;
         if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
+        end;
+        if Token.AsValue().IsNull() then begin
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
             exit(false);
         end;

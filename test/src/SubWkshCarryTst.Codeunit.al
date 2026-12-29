@@ -449,6 +449,20 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         AssertNullLineTexts(1039, 'lineNo verður að vera heiltala.', 'Jákvæð heiltala.');
     end;
 
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in English.</summary>
+    [Test]
+    procedure CarryOut_NullKey_Refused_English()
+    begin
+        CheckCarryOutNullKeys(1033);
+    end;
+
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure CarryOut_NullKey_Refused_Icelandic()
+    begin
+        CheckCarryOutNullKeys(1039);
+    end;
+
     local procedure AssertNullLineTexts(LanguageId: Integer; ExpectedMessage: Text; ExpectedValue: Text)
     var
         Response: JsonObject;
@@ -782,6 +796,46 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         // [WHEN] The template name is a number. [THEN] It is read as text, as before.
         Assert.AreEqual('RecordNotFound', TextOf(RunInLanguage(StrSubstNo('{"worksheetTemplateName":987654321,"journalBatchName":"%1"}', BatchName), LanguageId), 'code'), 'A number is read as its text.');
         AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+    end;
+
+    local procedure CheckCarryOutNullKeys(LanguageId: Integer)
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        KeyName: Text;
+    begin
+        // [GIVEN] One accepted worksheet line.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 3);
+        // [WHEN] One key is null in an otherwise valid request. [THEN] It is refused and nothing is carried out.
+        foreach KeyName in 'worksheetTemplateName,journalBatchName'.Split(',') do begin
+            AssertNullTexts(RunInLanguage(NullRequest(BatchRequest(), KeyName), LanguageId), KeyName, NotTextMessage(KeyName, LanguageId), ExpectedString(LanguageId), CorrectNextStep(LanguageId));
+            AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+        end;
+    end;
+
+    local procedure NullRequest(RequestText: Text; KeyName: Text) NullText: Text
+    var
+        RequestJson: JsonObject;
+        NullValue: JsonValue;
+    begin
+        // An otherwise valid request with one key set to null.
+        RequestJson.ReadFrom(RequestText);
+        NullValue.SetValueToNull();
+        if RequestJson.Contains(KeyName) then
+            RequestJson.Replace(KeyName, NullValue)
+        else
+            RequestJson.Add(KeyName, NullValue);
+        RequestJson.WriteTo(NullText);
+    end;
+
+    local procedure AssertNullTexts(Response: JsonObject; KeyName: Text; ExpectedMessage: Text; ExpectedValue: Text; ExpectedNextStep: Text)
+    begin
+        AssertRefusal(Response, 'InvalidParameterFormat', KeyName, ExpectedNextStep);
+        Assert.AreEqual(ExpectedMessage, TextOf(Response, 'error'), 'The message names the key and what it must be.');
+        Assert.AreEqual(ExpectedValue, TextOf(Response, 'expected'), 'The refusal says what is expected.');
+        Assert.AreEqual('', TextOf(Response, 'received'), 'Null has no received value.');
     end;
 
     local procedure AssertCarryOutUnchanged(ProdOrderNo: Code[20]; VendorNo: Code[20])

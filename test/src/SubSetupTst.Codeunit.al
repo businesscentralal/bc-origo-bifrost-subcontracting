@@ -436,6 +436,60 @@ codeunit 97334 "Sub Setup Tst ori"
         RestoreCompany();
     end;
 
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in English.</summary>
+    [Test]
+    procedure Configure_NullKey_Refused_English()
+    begin
+        CheckConfigureNullKeys(1033);
+    end;
+
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure Configure_NullKey_Refused_Icelandic()
+    begin
+        CheckConfigureNullKeys(1039);
+    end;
+
+    /// <summary>Issue #82: a caller who cannot change Manufacturing Setup gets the same null refusal.</summary>
+    [Test]
+    procedure Configure_NullKey_LowerPermissions_Refused()
+    var
+        Runner: Codeunit "Sub Setup Run ori";
+        SetupBefore: Text;
+        Ran: Boolean;
+    begin
+        // [GIVEN] Read access and BIFROST Subc ori only.
+        Initialize();
+        SetupBefore := SetupSnapshot();
+        Runner.SetRequest(NullRequest(FullRequest(), 'componentTransferLeadTime'));
+        LibraryLowerPermissions.SetExactPermissionSet('D365 Read');
+        LibraryLowerPermissions.AddPermissionSet('BIFROST Subc ori');
+        LibraryLowerPermissions.AddPermissionSet('Subc Tst Run ori');
+        // [WHEN] An optional key is null.
+        Ran := Runner.Run();
+        LibraryLowerPermissions.SetOutsideO365Scope();
+        // [THEN] The value is refused as malformed and setup is unchanged.
+        Assert.IsTrue(Ran, 'The refusal must come back as a response: ' + GetLastErrorText());
+        Assert.IsTrue(Runner.GetResponse().Contains('InvalidParameterFormat'), Runner.GetResponse());
+        Assert.AreEqual(SetupBefore, SetupSnapshot(), 'A refusal must not change Manufacturing Setup.');
+        RestoreCompany();
+    end;
+
+    /// <summary>Issue #82: an empty optional key keeps its own refusal, which asks for a non-empty string.</summary>
+    [Test]
+    procedure Configure_EmptyOptionalKey_RefusedAsBefore()
+    var
+        Response: JsonObject;
+        KeyName: Text;
+    begin
+        Initialize();
+        foreach KeyName in 'componentDirectUnitCost,componentTransferLeadTime,defaultComponentLocation'.Split(',') do begin
+            Response := AssertConfigureRefused(StrSubstNo('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","%1":""}', KeyName), 'InvalidParameterFormat', KeyName, MissingNextStep(1033), 1033);
+            Assert.AreEqual('A non-empty string', TextOf(Response, 'expected'), 'An empty value keeps its own refusal.');
+        end;
+        RestoreCompany();
+    end;
+
     local procedure FullRequest(): Text
     begin
         exit('{"worksheetTemplateName":"S17CFG","journalBatchName":"S17CFG","createProdOrderInfoLine":true,"componentDirectUnitCost":"Prod. Order Component","componentTransferLeadTime":"2D","defaultComponentLocation":"Purchase"}');
@@ -678,6 +732,45 @@ codeunit 97334 "Sub Setup Tst ori"
         Response := AssertConfigureRefused(RequestText, 'InvalidParameterFormat', KeyName, CorrectNextStep(LanguageId), LanguageId);
         Assert.AreEqual(NotTextMessage(KeyName, LanguageId), TextOf(Response, 'error'), 'The message names the wrong type.');
         Assert.AreEqual(ExpectedString(LanguageId), TextOf(Response, 'expected'), 'The refusal says what is expected.');
+    end;
+
+    local procedure CheckConfigureNullKeys(LanguageId: Integer)
+    var
+        SetupBefore: Text;
+        KeyName: Text;
+    begin
+        // [GIVEN] A subcontracting worksheet template and batch, and the company's current setup.
+        Initialize();
+        SetupBefore := SetupSnapshot();
+        // [WHEN] One key is null in an otherwise valid request. [THEN] It is refused with the text guidance and nothing is saved.
+        foreach KeyName in 'worksheetTemplateName,journalBatchName,componentDirectUnitCost,componentTransferLeadTime,defaultComponentLocation'.Split(',') do begin
+            AssertNullTexts(ConfigureInLanguage(NullRequest(FullRequest(), KeyName), LanguageId), KeyName, NotTextMessage(KeyName, LanguageId), ExpectedString(LanguageId), CorrectNextStep(LanguageId));
+            Assert.AreEqual(SetupBefore, SetupSnapshot(), 'A refusal must not change Manufacturing Setup or the assisted setup.');
+        end;
+        RestoreCompany();
+    end;
+
+    local procedure NullRequest(RequestText: Text; KeyName: Text) NullText: Text
+    var
+        RequestJson: JsonObject;
+        NullValue: JsonValue;
+    begin
+        // An otherwise valid request with one key set to null.
+        RequestJson.ReadFrom(RequestText);
+        NullValue.SetValueToNull();
+        if RequestJson.Contains(KeyName) then
+            RequestJson.Replace(KeyName, NullValue)
+        else
+            RequestJson.Add(KeyName, NullValue);
+        RequestJson.WriteTo(NullText);
+    end;
+
+    local procedure AssertNullTexts(Response: JsonObject; KeyName: Text; ExpectedMessage: Text; ExpectedValue: Text; ExpectedNextStep: Text)
+    begin
+        AssertRefusal(Response, 'InvalidParameterFormat', KeyName, ExpectedNextStep);
+        Assert.AreEqual(ExpectedMessage, TextOf(Response, 'error'), 'The message names the key and what it must be.');
+        Assert.AreEqual(ExpectedValue, TextOf(Response, 'expected'), 'The refusal says what is expected.');
+        Assert.AreEqual('', TextOf(Response, 'received'), 'Null has no received value.');
     end;
 
     local procedure AssertConfigureRefused(RequestText: Text; ExpectedCode: Text; KeyName: Text; ExpectedNextStep: Text; LanguageId: Integer) Response: JsonObject

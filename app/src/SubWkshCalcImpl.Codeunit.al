@@ -141,7 +141,7 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'worksheetTemplateName or journalBatchName is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or startingDate is not yyyy-mm-dd.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is null or too long, a text key is an object or an array, or startingDate is not yyyy-mm-dd.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The worksheet template or batch does not exist.', 'Check the template and batch names.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet.', 'Choose a subcontracting template.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller cannot write requisition lines or read production routing lines.', 'Ask an administrator for a permission set that edits requisition lines and reads production routing lines, in addition to BIFROST Subc ori.'));
@@ -415,6 +415,10 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
             exit(false);
         end;
+        if Token.AsValue().IsNull() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
+        end;
         Value := Token.AsValue().AsText();
         if (Value = '') and Required then begin
             Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A non-empty string', NextStepProvideTxt);
@@ -433,8 +437,9 @@ codeunit 10036894 "Sub Wksh Calc Impl ori" implements "Msg Interface ori", "Msg 
         Token: JsonToken;
     begin
         if RequestJson.Get(KeyName, Token) and Token.IsValue() then
-            if Evaluate(Result, Token.AsValue().AsText(), 9) then
-                exit(true);
+            if not Token.AsValue().IsNull() then
+                if Evaluate(Result, Token.AsValue().AsText(), 9) then
+                    exit(true);
         Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(InvalidDateErr, KeyName), KeyName, '', 'yyyy-mm-dd', NextStepDateTxt);
         exit(false);
     end;
