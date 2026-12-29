@@ -52,7 +52,7 @@ codeunit 97334 "Sub Setup Tst ori"
             Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":true'), 'Assisted setup should be completed: ' + ResponseText);
             Assert.IsFalse(ResponseText.Contains('AssistedSetupNotAvailable'), 'No warning is expected when the wizard exists: ' + ResponseText);
         end else begin
-            // 28.5 path: no wizard, so the flag is false and a low-severity warning is returned; template and batch are still saved below.
+            // Wizard not registered: the flag is false and a low-severity warning is returned; template and batch are still saved below.
             Assert.IsTrue(ResponseText.Contains('"assistedSetupCompleted":false'), 'Without the wizard the flag should be false: ' + ResponseText);
             Assert.IsTrue(ResponseText.Contains('"code":"AssistedSetupNotAvailable"'), 'Without the wizard a warning is expected: ' + ResponseText);
             Assert.IsTrue(ResponseText.Contains('"severity":"low"'), 'The warning should be low severity: ' + ResponseText);
@@ -75,6 +75,54 @@ codeunit 97334 "Sub Setup Tst ori"
         if WizardRegistered() then
             Assert.IsTrue(AssistedSetupCompleted(), 'Assisted setup should stay completed.');
         RestoreCompany();
+    end;
+
+    /// <summary>Where the wizard is not registered, the defaults are saved, the flag is false and a low-severity warning says why, in English and Icelandic.</summary>
+    [Test]
+    procedure Configure_WizardNotRegistered_SavedWithWarning()
+    var
+        GuidedExperienceMgt: Codeunit "Guided Experience";
+    begin
+        Initialize();
+        GuidedExperienceMgt.Remove(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, WizardPageId());
+        Commit();
+        Assert.IsFalse(WizardRegistered(), 'The wizard should not be registered for this test.');
+        AssertNotRegisteredWarning(1033, 'The Subcontracting setup wizard is not registered in this company yet, so it was not marked as completed. The template and batch were saved. Open Assisted Setup in Business Central once and send the request again.');
+        AssertNotRegisteredWarning(1039, 'Uppsetningarhjálp undirverktaka er ekki enn skráð í þessu fyrirtæki og var því ekki merkt sem lokið. Sniðmátið og hópurinn voru vistuð. Opnaðu Uppsetningu með hjálp í Business Central einu sinni og sendu beiðnina aftur.');
+        RegisterWizard();
+        RestoreCompany();
+    end;
+
+    local procedure AssertNotRegisteredWarning(LanguageId: Integer; ExpectedMessage: Text)
+    var
+        ManufacturingSetup: Record "Manufacturing Setup";
+        Response: JsonObject;
+        Token: JsonToken;
+        Warning: JsonObject;
+        ResponseText: Text;
+    begin
+        ResponseText := RunInLanguage(FullRequest(), LanguageId);
+        Assert.IsTrue(Response.ReadFrom(ResponseText), ResponseText);
+        Assert.AreEqual('Success', StatusOf(Response), ResponseText);
+        Assert.AreEqual('false', TextOf(Response, 'assistedSetupCompleted'), ResponseText);
+        Assert.IsTrue(Response.Get('warnings', Token), ResponseText);
+        Assert.AreEqual(1, Token.AsArray().Count(), ResponseText);
+        Token.AsArray().Get(0, Token);
+        Warning := Token.AsObject();
+        Assert.AreEqual('AssistedSetupNotAvailable', TextOf(Warning, 'code'), ResponseText);
+        Assert.AreEqual('low', TextOf(Warning, 'severity'), ResponseText);
+        Assert.AreEqual(ExpectedMessage, TextOf(Warning, 'message'), ResponseText);
+        ManufacturingSetup.Get();
+        Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Template Name", 'The worksheet template should be saved.');
+        Assert.AreEqual('S17CFG', ManufacturingSetup."Subcontracting Batch Name", 'The worksheet batch should be saved.');
+    end;
+
+    local procedure RegisterWizard()
+    var
+        AssistedSetup: TestPage "Assisted Setup";
+    begin
+        AssistedSetup.OpenView();
+        AssistedSetup.Close();
     end;
 
     /// <summary>A missing template key is refused and Manufacturing Setup is unchanged.</summary>
@@ -548,6 +596,8 @@ codeunit 97334 "Sub Setup Tst ori"
     var
         GuidedExperienceMgt: Codeunit "Guided Experience";
     begin
+        if not WizardRegistered() then
+            RegisterWizard();
         if not WizardRegistered() then
             exit;
         if OriginalAssistedCompleted then

@@ -128,7 +128,50 @@ codeunit 10036911 "Sub Price Apply Impl ori" implements "Msg Interface ori", "Ms
     begin
         Response.Add('contentType', 'text/json');
         Response.Add('description', Help10Lbl);
+        Response.Add('fields', ResponseFields());
         exit(true);
+    end;
+
+    local procedure ResponseFields() Fields: JsonArray
+    var
+        Lines: JsonObject;
+        LineFields: JsonArray;
+        StatusLbl: Label 'Success when the prices were applied.', Locked = true;
+        UpdatedCountLbl: Label 'Number of selected subcontracting routing lines, equal to expectedCount. Includes lines without a price; excludes skipped lines.', Locked = true;
+        LinesLbl: Label 'One entry per selected routing line.', Locked = true;
+        LineNoLbl: Label 'Routing reference number of the routing line.', Locked = true;
+        RoutingNoLbl: Label 'Routing number.', Locked = true;
+        OperationNoLbl: Label 'Operation number.', Locked = true;
+        WorkCenterNoLbl: Label 'Number of the work center or machine center on the routing line.', Locked = true;
+        SkippedLbl: Label 'True when the operation is not subcontracted. Its costs are not changed.', Locked = true;
+        PriceFoundLbl: Label 'True when a subcontractor price matched. When false, directUnitCost and unitCost are unchanged.', Locked = true;
+        DirectUnitCostLbl: Label 'Direct unit cost of the routing line after the call.', Locked = true;
+        UnitCostLbl: Label 'Unit Cost per of the routing line after the call.', Locked = true;
+        UnitOfMeasureLbl: Label 'Unit of measure code of the production order line, or blank when there is none.', Locked = true;
+        CurrencyLbl: Label 'Always blank, because the costs are in local currency.', Locked = true;
+    begin
+        Fields.Add(ResponseField('status', 'string', StatusLbl));
+        Fields.Add(ResponseField('updatedCount', 'integer', UpdatedCountLbl));
+        LineFields.Add(ResponseField('lineNo', 'integer', LineNoLbl));
+        LineFields.Add(ResponseField('routingNo', 'string', RoutingNoLbl));
+        LineFields.Add(ResponseField('operationNo', 'string', OperationNoLbl));
+        LineFields.Add(ResponseField('workCenterNo', 'string', WorkCenterNoLbl));
+        LineFields.Add(ResponseField('skipped', 'boolean', SkippedLbl));
+        LineFields.Add(ResponseField('priceFound', 'boolean', PriceFoundLbl));
+        LineFields.Add(ResponseField('directUnitCost', 'decimal', DirectUnitCostLbl));
+        LineFields.Add(ResponseField('unitCost', 'decimal', UnitCostLbl));
+        LineFields.Add(ResponseField('unitOfMeasure', 'string', UnitOfMeasureLbl));
+        LineFields.Add(ResponseField('currency', 'string', CurrencyLbl));
+        Lines := ResponseField('lines', 'array', LinesLbl);
+        Lines.Add('children', LineFields);
+        Fields.Add(Lines);
+    end;
+
+    local procedure ResponseField(Name: Text; FieldType: Text; Description: Text) Result: JsonObject
+    begin
+        Result.Add('name', Name);
+        Result.Add('type', FieldType);
+        Result.Add('description', Description);
     end;
 
     /// <summary>Documents preflight and Microsoft pricing refusals.</summary>
@@ -186,11 +229,29 @@ codeunit 10036911 "Sub Price Apply Impl ori" implements "Msg Interface ori", "Ms
     var
         Example: JsonObject;
         Request: JsonObject;
+        Response: JsonObject;
+        Line: JsonObject;
+        Lines: JsonArray;
     begin
         Request.Add('prodOrderStatus', 'released');
         Request.Add('prodOrderNo', 'XPROD001');
         Request.Add('expectedCount', 1);
+        Line.Add('lineNo', 10000);
+        Line.Add('routingNo', 'XPROD001');
+        Line.Add('operationNo', '10');
+        Line.Add('workCenterNo', 'XWORK001');
+        Line.Add('skipped', false);
+        Line.Add('priceFound', true);
+        Line.Add('directUnitCost', 12);
+        Line.Add('unitCost', 12);
+        Line.Add('unitOfMeasure', 'PCS');
+        Line.Add('currency', '');
+        Lines.Add(Line);
+        Response.Add('status', 'Success');
+        Response.Add('updatedCount', 1);
+        Response.Add('lines', Lines);
         Example.Add('data', Request);
+        Example.Add('response', Response);
         Examples.Add(Example);
         exit(true);
     end;
@@ -205,7 +266,7 @@ codeunit 10036911 "Sub Price Apply Impl ori" implements "Msg Interface ori", "Ms
     /// <summary>Explains effects, idempotency and the related refresh operation.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     var
-        NotesLbl: Label 'Write: updates production routing costs through Microsoft pricing. Idempotent for unchanged prices, quantities, exchange rates and work date. No match preserves existing costs. Every line is rolled back if pricing fails. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/en-us/manufacturing/) also applies prices during a full refresh. Requires Microsoft Subcontracting on BC 28.5 or later.', Comment = 'is-IS=Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting í BC 28.5 eða nýrra.';
+        NotesLbl: Label 'Write: updates production routing costs through Microsoft pricing. Idempotent for unchanged prices, quantities, exchange rates and work date. No match preserves existing costs. Every line is rolled back if pricing fails. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/en-us/manufacturing/) also applies prices during a full refresh. Requires Microsoft Subcontracting.', Comment = 'is-IS=Skrif: uppfærir kostnað framleiðsluleiðar með verðútreikningi Microsoft. Sama niðurstaða fæst ef verð, magn, gengi og vinnudagsetning eru óbreytt. Ef ekkert verð finnst helst fyrri kostnaður. Öllum línum er bakfært ef verðútreikningur mistekst. [Manufacturing.ProductionOrder.Refresh](https://docs.bifrost.origo.is/is-is/manufacturing/) beitir einnig verðum við fulla endurnýjun. Krefst Microsoft Subcontracting.';
     begin
         Notes := NotesLbl;
         exit(true);

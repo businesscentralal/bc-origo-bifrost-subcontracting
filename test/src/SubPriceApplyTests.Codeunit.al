@@ -417,6 +417,65 @@ codeunit 97330 "Sub Price Apply Tests ori"
         Assert.IsFalse(Order.Get(Order.Status::Released, 'XREGINNPRICE9'), 'MCP fixture order is gone.');
     end;
 
+    /// <summary>Every key of a real answer is declared in the help at the same level, and the example carries the same keys.</summary>
+    [Test]
+    procedure Help_ResponseFields_MatchRealAnswer()
+    var
+        Answer: JsonObject;
+        Help: JsonObject;
+        Line: JsonToken;
+        Fields: JsonToken;
+        Field: JsonToken;
+        Children: JsonToken;
+        Lines: JsonToken;
+        AnswerText: Text;
+        HelpText: Text;
+    begin
+        // Issue #72
+        Seed();
+        AddPrice(0, 12);
+        AnswerText := Call(Request());
+        AssertSuccess(AnswerText);
+        Answer.ReadFrom(AnswerText);
+        Help := ImplementationHelp(HelpText);
+        Assert.IsTrue(Help.SelectToken('$..response.fields', Fields), HelpText);
+        AssertKeysDeclared(Fields.AsArray(), Answer);
+        Answer.Get('lines', Lines);
+        Lines.AsArray().Get(0, Line);
+        foreach Field in Fields.AsArray() do
+            if Field.AsObject().Get('children', Children) then
+                AssertKeysDeclared(Children.AsArray(), Line.AsObject());
+        Assert.IsTrue(Help.SelectToken('$..response.updatedCount', Field), 'The example has a success answer: ' + HelpText);
+    end;
+
+    local procedure ImplementationHelp(var HelpText: Text) Help: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ContentType: Text[100];
+    begin
+        RequestContent.AddText('{"detail":"full"}');
+        Dispatcher.Execute(Enum::"Message Type ori"::"Help.Implementation.Get", Enum::"Message Version ori"::"1.0", 'Subcontracting.SubcontractorPrice.Apply', 'test', 'text/json', RequestContent, ResponseContent, ContentType, true);
+        ResponseContent.GetSubText(HelpText, 1);
+        Assert.IsTrue(Help.ReadFrom(HelpText), HelpText);
+    end;
+
+    local procedure AssertKeysDeclared(Fields: JsonArray; Answer: JsonObject)
+    var
+        Field: JsonToken;
+        Name: JsonToken;
+        Declared: List of [Text];
+        AnswerKey: Text;
+    begin
+        foreach Field in Fields do begin
+            Field.AsObject().Get('name', Name);
+            Declared.Add(Name.AsValue().AsText());
+        end;
+        foreach AnswerKey in Answer.Keys() do
+            Assert.IsTrue(Declared.Contains(AnswerKey), 'The help does not declare ' + AnswerKey);
+    end;
+
     local procedure Seed()
     var
         BaseUOM: Record "Unit of Measure";
