@@ -289,6 +289,37 @@ codeunit 97316 "Sub WIP Adj Tst ori"
         CheckAdjustJsonTypes(1039);
     end;
 
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in English.</summary>
+    [Test]
+    procedure Adjust_NullKey_Refused_English()
+    begin
+        CheckAdjustNullKeys(1033);
+    end;
+
+    /// <summary>Issue #82: null in any key is refused with the texts of that key, and nothing changes, in Icelandic.</summary>
+    [Test]
+    procedure Adjust_NullKey_Refused_Icelandic()
+    begin
+        CheckAdjustNullKeys(1039);
+    end;
+
+    /// <summary>Issue #82: an empty document number stays a missing value, and an empty operation still selects a blank operation.</summary>
+    [Test]
+    procedure Adjust_EmptyOptionalText_BehavesAsBefore()
+    var
+        ProductionOrder: Record "Production Order";
+        Response: JsonObject;
+    begin
+        // [GIVEN] A released production order of 10 with 6 in WIP on operation 10.
+        CreateOrderWithWIP(ProductionOrder, 10, 6);
+        // [WHEN] The document number is empty. [THEN] It is refused as missing.
+        AssertAdjustRefused(ProductionOrder, StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":4,"documentNo":""}', ProductionOrder."No."), 'MissingParameter', 'documentNo', MissingNextStep(1033), 1033);
+        // [WHEN] The operation is empty. [THEN] No WIP entry has a blank operation, so nothing is adjusted.
+        Response := RunInLanguage(StrSubstNo('{"prodOrderNo":"%1","newQuantityBase":4,"operationNo":""}', ProductionOrder."No."), 1033);
+        Assert.AreEqual('PreconditionFailed', TextOf(Response, 'code'), Format(Response));
+        Assert.AreEqual(6, CurrentQuantity(ProductionOrder), 'The WIP quantity should not change.');
+    end;
+
     local procedure CompareWithPage(CurrentQty: Decimal; TargetQty: Decimal)
     var
         PageOrder: Record "Production Order";
@@ -519,6 +550,72 @@ codeunit 97316 "Sub WIP Adj Tst ori"
         end;
         Response := AssertAdjustRefused(ProductionOrder, RequestText, 'InvalidParameterFormat', KeyName, ExpectedNextStep, LanguageId);
         Assert.AreEqual(ExpectedMessage, TextOf(Response, 'error'), 'The message names the wrong type.');
+    end;
+
+    local procedure CheckAdjustNullKeys(LanguageId: Integer)
+    var
+        ProductionOrder: Record "Production Order";
+        KeyName: Text;
+    begin
+        // [GIVEN] A released production order of 10 with 6 in WIP.
+        CreateOrderWithWIP(ProductionOrder, 10, 6);
+        // [WHEN] One key is null in an otherwise valid request. [THEN] It is refused with the guidance of its type.
+        foreach KeyName in 'prodOrderNo,operationNo,locationCode,documentNo'.Split(',') do
+            AssertNullRefused(ProductionOrder, KeyName, NotTextMessage(KeyName, LanguageId), ExpectedString(LanguageId), CorrectNextStep(LanguageId), LanguageId);
+        foreach KeyName in 'newQuantityBase,prodOrderLineNo'.Split(',') do
+            if LanguageId = 1039 then
+                AssertNullRefused(ProductionOrder, KeyName, KeyName + ' verður að vera tala.', 'A number', 'Sendu tölu, til dæmis 3 eða 2.5.', LanguageId)
+            else
+                AssertNullRefused(ProductionOrder, KeyName, KeyName + ' must be a number.', 'A number', 'Send a number, for example 3 or 2.5.', LanguageId);
+        if LanguageId = 1039 then
+            AssertNullRefused(ProductionOrder, 'inTransit', 'inTransit verður að vera true eða false.', 'true or false', 'Sendu true eða false.', LanguageId)
+        else
+            AssertNullRefused(ProductionOrder, 'inTransit', 'inTransit must be true or false.', 'true or false', 'Send true or false.', LanguageId);
+        AssertNullRefused(ProductionOrder, 'postingDate', DateMessage('postingDate', LanguageId), 'yyyy-mm-dd', DateNextStep(LanguageId), LanguageId);
+    end;
+
+    local procedure AssertNullRefused(ProductionOrder: Record "Production Order"; KeyName: Text; ExpectedMessage: Text; ExpectedValue: Text; ExpectedNextStep: Text; LanguageId: Integer)
+    begin
+        AssertNullTexts(RunInLanguage(NullRequest(RequestFor(ProductionOrder, 4), KeyName), LanguageId), KeyName, ExpectedMessage, ExpectedValue, ExpectedNextStep);
+        Assert.AreEqual(1, EntryCount(ProductionOrder), 'A refusal must not insert WIP entries.');
+        Assert.AreEqual(6, CurrentQuantity(ProductionOrder), 'A refusal must not change the WIP quantity.');
+    end;
+
+    local procedure NullRequest(RequestText: Text; KeyName: Text) NullText: Text
+    var
+        RequestJson: JsonObject;
+        NullValue: JsonValue;
+    begin
+        // An otherwise valid request with one key set to null.
+        RequestJson.ReadFrom(RequestText);
+        NullValue.SetValueToNull();
+        if RequestJson.Contains(KeyName) then
+            RequestJson.Replace(KeyName, NullValue)
+        else
+            RequestJson.Add(KeyName, NullValue);
+        RequestJson.WriteTo(NullText);
+    end;
+
+    local procedure AssertNullTexts(Response: JsonObject; KeyName: Text; ExpectedMessage: Text; ExpectedValue: Text; ExpectedNextStep: Text)
+    begin
+        AssertRefusal(Response, 'InvalidParameterFormat', KeyName, ExpectedNextStep);
+        Assert.AreEqual(ExpectedMessage, TextOf(Response, 'error'), 'The message names the key and what it must be.');
+        Assert.AreEqual(ExpectedValue, TextOf(Response, 'expected'), 'The refusal says what is expected.');
+        Assert.AreEqual('', TextOf(Response, 'received'), 'Null has no received value.');
+    end;
+
+    local procedure DateMessage(KeyName: Text; LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit(KeyName + ' verður að vera dagsetning á forminu yyyy-mm-dd.');
+        exit(KeyName + ' must be a date in yyyy-mm-dd form.');
+    end;
+
+    local procedure DateNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Sendu dagsetninguna sem yyyy-mm-dd.');
+        exit('Send the date as yyyy-mm-dd.');
     end;
 
     local procedure AssertAdjustRefused(ProductionOrder: Record "Production Order"; RequestText: Text; ExpectedCode: Text; KeyName: Text; ExpectedNextStep: Text; LanguageId: Integer) Response: JsonObject

@@ -181,7 +181,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'worksheetTemplateName or journalBatchName is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, or a boolean, cost, location or date formula is not valid.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is null or too long, a text key is an object or an array, or a boolean, cost, location or date formula is not valid.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Manufacturing Setup, the worksheet template or the batch does not exist.', 'Check the company setup and the template and batch names.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The template is not a subcontracting worksheet.', 'Choose a subcontracting template.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'defaultComponentLocation is Company and Location Code in Company Information is blank, or it is Manufacturing and Components at Location in Manufacturing Setup is blank, while Legacy Subcontracting is off.', 'Fill in the named field or send another value. Manufacturing Setup is unchanged.'));
@@ -530,6 +530,10 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
             exit(false);
         end;
+        if Token.AsValue().IsNull() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
+        end;
         Value := Token.AsValue().AsText();
         if Value = '' then begin
             Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A non-empty string', NextStepProvideTxt);
@@ -572,6 +576,10 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
         if not RequestJson.Get(KeyName, Token) then
             exit(true);
         if not Token.IsValue() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
+        end;
+        if Token.AsValue().IsNull() then begin
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
             exit(false);
         end;

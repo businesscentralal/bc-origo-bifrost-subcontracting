@@ -137,7 +137,7 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'prodOrderNo or newQuantityBase is missing.', 'Send both keys.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request contains a key this type does not accept.', 'Remove the key.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is too long, a text key is an object or an array, a number, boolean or date is malformed, or newQuantityBase is negative.', 'Send valid values.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A key is null or too long, a text key is an object or an array, a number, boolean or date is malformed, or newQuantityBase is negative.', 'Send valid values.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The released production order does not exist.', 'Check the production order number.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'There are no WIP ledger entries for the source, the request matches more than one WIP quantity, or newQuantityBase exceeds the production order line quantity (base).', 'Narrow the request or send a quantity within the line quantity.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller cannot read production orders and lines or cannot read and insert Subcontractor WIP Ledger Entries.', 'Ask an administrator for a permission set that grants them, for example Subcontract. - Edit, in addition to BIFROST Subc ori.'));
@@ -473,6 +473,10 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
             exit(false);
         end;
+        if Token.AsValue().IsNull() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotTextErr, KeyName), KeyName, '', ExpectedStringTxt, NextStepCorrectTxt);
+            exit(false);
+        end;
         Value := Token.AsValue().AsText();
         if (Value = '') and Required then begin
             Argument.RespondWithError("Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingKeyErr, KeyName), KeyName, '', 'A non-empty string', NextStepProvideTxt);
@@ -499,6 +503,10 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
             Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(InvalidNumberErr, KeyName), KeyName, '', 'A number', NextStepNumberTxt);
             exit(false);
         end;
+        if Token.AsValue().IsNull() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(InvalidNumberErr, KeyName), KeyName, '', 'A number', NextStepNumberTxt);
+            exit(false);
+        end;
         if Evaluate(Result, Token.AsValue().AsText(), 9) then
             exit(true);
         Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(InvalidNumberErr, KeyName), KeyName, CopyStr(Token.AsValue().AsText(), 1, 80), 'A number', NextStepNumberTxt);
@@ -510,8 +518,9 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
         Token: JsonToken;
     begin
         if RequestJson.Get(KeyName, Token) and Token.IsValue() then
-            if Evaluate(Result, Token.AsValue().AsText(), 9) then
-                exit(true);
+            if not Token.AsValue().IsNull() then
+                if Evaluate(Result, Token.AsValue().AsText(), 9) then
+                    exit(true);
         Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(InvalidBooleanErr, KeyName), KeyName, '', 'true or false', NextStepBooleanTxt);
         exit(false);
     end;
@@ -521,8 +530,9 @@ codeunit 10036900 "Sub WIP Adj Impl ori" implements "Msg Interface ori", "Msg Di
         Token: JsonToken;
     begin
         if RequestJson.Get(KeyName, Token) and Token.IsValue() then
-            if Evaluate(Result, Token.AsValue().AsText(), 9) then
-                exit(true);
+            if not Token.AsValue().IsNull() then
+                if Evaluate(Result, Token.AsValue().AsText(), 9) then
+                    exit(true);
         Argument.RespondWithError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(InvalidDateErr, KeyName), KeyName, '', 'yyyy-mm-dd', NextStepDateTxt);
         exit(false);
     end;
