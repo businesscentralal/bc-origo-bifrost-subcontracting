@@ -137,9 +137,9 @@ codeunit 10036911 "Sub Price Apply Impl ori" implements "Msg Interface ori", "Ms
         Lines: JsonObject;
         LineFields: JsonArray;
         StatusLbl: Label 'Success when the prices were applied.', Locked = true;
-        UpdatedCountLbl: Label 'Number of routing lines the call selected, equal to expectedCount. It includes skipped lines and lines without a price.', Locked = true;
+        UpdatedCountLbl: Label 'Number of selected subcontracting routing lines, equal to expectedCount. Includes lines without a price; excludes skipped lines.', Locked = true;
         LinesLbl: Label 'One entry per selected routing line.', Locked = true;
-        LineNoLbl: Label 'Routing reference number, the line number of the production order line.', Locked = true;
+        LineNoLbl: Label 'Routing reference number of the routing line.', Locked = true;
         RoutingNoLbl: Label 'Routing number.', Locked = true;
         OperationNoLbl: Label 'Operation number.', Locked = true;
         WorkCenterNoLbl: Label 'Number of the work center or machine center on the routing line.', Locked = true;

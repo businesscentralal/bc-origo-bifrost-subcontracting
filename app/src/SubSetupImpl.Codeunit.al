@@ -129,7 +129,7 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     begin
         ResponseField.Add('name', 'status');
         ResponseField.Add('type', 'string');
-        ResponseField.Add('description', 'Success when Manufacturing Setup was saved. When the setup wizard is not registered in this company, it is not marked as completed and warnings says so.');
+        ResponseField.Add('description', 'Success when Manufacturing Setup was saved. When the setup wizard is not registered in this company, it is not marked as completed and the warnings field says so.');
         Fields.Add(ResponseField);
         Clear(ResponseField);
         ResponseField.Add('name', 'worksheetTemplateName');
