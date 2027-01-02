@@ -296,16 +296,20 @@ codeunit 10036931 "Sub Wksh Card Impl ori" implements "Msg Interface ori", "Msg 
     /// <summary>Executes this message type through Bifrost Foundation.</summary>
     /// <param name="Argument">The message argument and response record.</param>
     procedure ExecuteBifrostTask(var Argument: Record "Message Argument ori")
+    var
+        BusinessCentralNextStepTxt: Label 'Correct the standard Business Central error before retrying.', Comment = 'is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.';
     begin
         Argument.AssertVersion1();
         Argument.AssertIsLicensed();
-        if Argument."Omit Commit" then begin
-            PerformShowCard(Argument);
-            exit;
-        end;
-
-        if not Codeunit.Run(Codeunit::"Sub Wksh Card Impl ori", Argument) then
-            Argument.RespondWithLastError();
+        Argument.SetErrorContext('', '', BusinessCentralNextStepTxt);
+        if Argument."Omit Commit" then
+            PerformShowCard(Argument)
+        else
+            if not Codeunit.Run(Codeunit::"Sub Wksh Card Impl ori", Argument) then begin
+                Argument.RespondWithLastError();
+                exit;
+            end;
+        Argument.ClearErrorContext();
     end;
 
     local procedure PerformShowCard(var Argument: Record "Message Argument ori")

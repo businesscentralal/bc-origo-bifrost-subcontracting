@@ -149,6 +149,7 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         RequisitionLine: Record "Requisition Line";
         Runner: Codeunit "Sub Wksh Calc Run ori";
         LinesBefore: Integer;
+        PreviousLanguage: Integer;
     begin
         // [GIVEN] A released subcontracted order whose item is blocked.
         Initialize();
@@ -161,8 +162,13 @@ codeunit 97310 "Sub Wksh Calc Tst ori"
         LinesBefore := RequisitionLine.Count();
         Runner.SetRequest(BatchRequest());
         Commit();
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(1033);
         // [WHEN] The standard report is asked to calculate that order on the committing dispatch path.
         Assert.IsTrue(Runner.Run(), 'A Business Central error must come back as a refusal.');
+        GlobalLanguage(PreviousLanguage);
+        // Issue #87: the refusal says what to do next.
+        Assert.IsTrue(Runner.GetResponse().Contains('"nextStep":"Correct the standard Business Central error before retrying."'), 'Expected a next step: ' + Runner.GetResponse());
         Assert.IsTrue(Runner.GetResponse().Contains('"status":"Error"'), 'Expected an error response: ' + Runner.GetResponse());
         Assert.IsTrue(Runner.GetResponse().Contains('BusinessCentralError'), 'The refusal code should be BusinessCentralError: ' + Runner.GetResponse());
         // [THEN] The refusal leaves the batch as it was.

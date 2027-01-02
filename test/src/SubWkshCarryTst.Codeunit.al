@@ -1,5 +1,6 @@
 namespace Origo.Bifrost.Subcontracting.Test;
 
+using Microsoft.Finance.VAT.Setup;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Requisition;
 using Microsoft.Manufacturing.Document;
@@ -58,6 +59,43 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         PurchaseLine.SetRange("Prod. Order No.", ProductionOrder."No.");
         Assert.IsTrue(PurchaseLine.FindFirst(), 'A subcontracting purchase line should exist.');
         Assert.AreEqual(Vendor."No.", PurchaseLine."Buy-from Vendor No.", 'The purchase line should name the subcontractor.');
+    end;
+
+    /// <summary>A work center without a product posting group gives a next step that names it (issue #87).</summary>
+    [Test]
+    procedure CarryOut_NoGenProdPostingGroup_NextStepNamesWorkCenter()
+    var
+        ProductionOrder: Record "Production Order";
+        Vendor: Record Vendor;
+        WorkCenter: Record "Work Center";
+        RequisitionLine: Record "Requisition Line";
+        VATBusinessPostingGroup: Record "VAT Business Posting Group";
+        LibraryERM: Codeunit "Library - ERM";
+        Response: JsonObject;
+    begin
+        // [GIVEN] An accepted line whose work center has no Gen. Prod. Posting Group.
+        Initialize();
+        ClearBatch();
+        CreateAcceptedLine(ProductionOrder, Vendor, 3);
+        FindLine(RequisitionLine, ProductionOrder."No.");
+        WorkCenter.Get(RequisitionLine."Work Center No.");
+        WorkCenter."Gen. Prod. Posting Group" := '';
+        WorkCenter.Modify();
+        // and a vendor whose VAT business posting group has no VAT posting setup.
+        LibraryERM.CreateVATBusinessPostingGroup(VATBusinessPostingGroup);
+        Vendor.Find();
+        Vendor."VAT Bus. Posting Group" := VATBusinessPostingGroup.Code;
+        Vendor.Modify();
+        // [WHEN] The batch is carried out in Icelandic and then in English.
+        Response := RunInLanguage(BatchRequest(), 1039);
+        // [THEN] Business Central refuses, and the next step names the work center.
+        Assert.AreEqual('BusinessCentralError', TextOf(Response, 'code'), ResponseJsonText(Response));
+        Assert.IsTrue(TextOf(Response, 'nextStep').StartsWith(StrSubstNo('Settu alm. vörubókunarflokk á vinnustöð(var) %1 ', WorkCenter."No.")), TextOf(Response, 'nextStep'));
+        Response := RunInLanguage(BatchRequest(), 1033);
+        Assert.AreEqual('BusinessCentralError', TextOf(Response, 'code'), 'Stable error code.');
+        Assert.IsTrue(TextOf(Response, 'nextStep').StartsWith(StrSubstNo('Set Gen. Prod. Posting Group on work center(s) %1 and check', WorkCenter."No.")), TextOf(Response, 'nextStep'));
+        AssertCarryOutUnchanged(ProductionOrder."No.", Vendor."No.");
+        ClearBatch();
     end;
 
     /// <summary>A missing batch key is refused and the worksheet is unchanged.</summary>
@@ -753,6 +791,11 @@ codeunit 97314 "Sub Wksh Carry Tst ori"
         ResponseContent.Read(ResponseStream);
         ResponseContent.GetSubText(ResponseText, 1);
         Assert.IsTrue(Response.ReadFrom(ResponseText), 'The dispatcher returns JSON: ' + ResponseText);
+    end;
+
+    local procedure ResponseJsonText(Response: JsonObject) Result: Text
+    begin
+        Response.WriteTo(Result);
     end;
 
     local procedure TextOf(Response: JsonObject; KeyName: Text): Text

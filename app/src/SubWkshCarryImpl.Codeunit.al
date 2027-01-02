@@ -1,6 +1,7 @@
 namespace Origo.Bifrost.Subcontracting;
 
 using Microsoft.Inventory.Requisition;
+using Microsoft.Manufacturing.WorkCenter;
 using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Vendor;
 using Origo.Bifrost;
@@ -253,16 +254,20 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
     /// <summary>Executes this message type through Bifrost Foundation.</summary>
     /// <param name="Argument">The message argument and response record.</param>
     procedure ExecuteBifrostTask(var Argument: Record "Message Argument ori")
+    var
+        BusinessCentralNextStepTxt: Label 'Correct the standard Business Central error, then check the worksheet and the purchase orders before calling again. Purchase orders finished before the error can remain.', Comment = 'is-IS=Leiðréttu stöðluðu Business Central villuna og athugaðu síðan vinnublaðið og innkaupapantanirnar áður en þú kallar aftur. Innkaupapantanir sem kláruðust fyrir villuna geta staðið eftir.';
     begin
         Argument.AssertVersion1();
         Argument.AssertIsLicensed();
-        if Argument."Omit Commit" then begin
-            PerformCarryOut(Argument);
-            exit;
-        end;
-
-        if not Codeunit.Run(Codeunit::"Sub Wksh Carry Impl ori", Argument) then
-            Argument.RespondWithLastError();
+        Argument.SetErrorContext('', '', BusinessCentralNextStepTxt);
+        if Argument."Omit Commit" then
+            PerformCarryOut(Argument)
+        else
+            if not Codeunit.Run(Codeunit::"Sub Wksh Carry Impl ori", Argument) then begin
+                Argument.RespondWithLastError();
+                exit;
+            end;
+        Argument.ClearErrorContext();
     end;
 
     local procedure HasCarryPermission(): Boolean
@@ -342,6 +347,7 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
 
         CollectProdOrderNos(TemplateName, BatchName, HasLineNo, LineNo, ProdOrderNos);
         OrdersBefore := CountPurchaseOrders(ProdOrderNos);
+        SetMissingPostingGroupNextStep(Argument, TemplateName, BatchName, HasLineNo, LineNo);
         RunCarryOut(TemplateName, BatchName, HasLineNo, LineNo);
         LinesCarriedOut := AcceptedBefore - CountAccepted(TemplateName, BatchName, HasLineNo, LineNo);
         OrdersCreated := CountPurchaseOrders(ProdOrderNos) - OrdersBefore;
@@ -391,6 +397,33 @@ codeunit 10036897 "Sub Wksh Carry Impl ori" implements "Msg Interface ori", "Msg
         RequestJson.Get(ParameterName, ReceivedToken);
         Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(BlockedVendorErr, BlockedVendors), ParameterName, ReceivedToken.AsValue().AsText(), ExpectedNotBlockedTxt, StrSubstNo(NextStepUnblockTxt, BlockedVendorNos));
         exit(false);
+    end;
+
+    // A work center without a product posting group is a known cause of a missing VAT posting setup (issue #87).
+    local procedure SetMissingPostingGroupNextStep(var Argument: Record "Message Argument ori"; TemplateName: Code[10]; BatchName: Code[10]; HasLineNo: Boolean; LineNo: Integer)
+    var
+        RequisitionLine: Record "Requisition Line";
+        WorkCenter: Record "Work Center";
+        WorkCenterNos: List of [Code[20]];
+        MissingNos: Text;
+        MissingPostingGroupNextStepTxt: Label 'Set Gen. Prod. Posting Group on work center(s) %1 and check that VAT Posting Setup has the combination the error names. Then check the worksheet and the purchase orders before calling again. Purchase orders finished before the error can remain.', Comment = '%1 = work center numbers; is-IS=Settu alm. vörubókunarflokk á vinnustöð(var) %1 og athugaðu að VSK-bókunargrunnur hafi samsetninguna sem villan nefnir. Athugaðu síðan vinnublaðið og innkaupapantanirnar áður en þú kallar aftur. Innkaupapantanir sem kláruðust fyrir villuna geta staðið eftir.';
+    begin
+        FilterBatch(RequisitionLine, TemplateName, BatchName, HasLineNo, LineNo);
+        RequisitionLine.SetRange("Accept Action Message", true);
+        RequisitionLine.SetFilter("Work Center No.", '<>%1', '');
+        RequisitionLine.SetLoadFields("Work Center No.");
+        WorkCenter.SetLoadFields("Gen. Prod. Posting Group");
+        if RequisitionLine.FindSet() then
+            repeat
+                if not WorkCenterNos.Contains(RequisitionLine."Work Center No.") then begin
+                    WorkCenterNos.Add(RequisitionLine."Work Center No.");
+                    if WorkCenter.Get(RequisitionLine."Work Center No.") then
+                        if WorkCenter."Gen. Prod. Posting Group" = '' then
+                            AppendToList(MissingNos, WorkCenter."No.");
+                end;
+            until RequisitionLine.Next() = 0;
+        if MissingNos <> '' then
+            Argument.SetErrorContext('', '', StrSubstNo(MissingPostingGroupNextStepTxt, MissingNos));
     end;
 
     // Applies the same conditions as Vendor.CheckBlockedVendOnDocs and returns the vendor's pay-to vendor.

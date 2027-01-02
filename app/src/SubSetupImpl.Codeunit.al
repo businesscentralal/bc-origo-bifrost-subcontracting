@@ -292,16 +292,20 @@ codeunit 10036921 "Sub Setup Impl ori" implements "Msg Interface ori", "Msg Disc
     /// <summary>Executes this message type through Bifrost Foundation.</summary>
     /// <param name="Argument">The message argument and response record.</param>
     procedure ExecuteBifrostTask(var Argument: Record "Message Argument ori")
+    var
+        BusinessCentralNextStepTxt: Label 'Correct the standard Business Central error before retrying.', Comment = 'is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.';
     begin
         Argument.AssertVersion1();
         Argument.AssertIsLicensed();
-        if Argument."Omit Commit" then begin
-            PerformConfigure(Argument);
-            exit;
-        end;
-
-        if not Codeunit.Run(Codeunit::"Sub Setup Impl ori", Argument) then
-            Argument.RespondWithLastError();
+        Argument.SetErrorContext('', '', BusinessCentralNextStepTxt);
+        if Argument."Omit Commit" then
+            PerformConfigure(Argument)
+        else
+            if not Codeunit.Run(Codeunit::"Sub Setup Impl ori", Argument) then begin
+                Argument.RespondWithLastError();
+                exit;
+            end;
+        Argument.ClearErrorContext();
     end;
 
     local procedure PerformConfigure(var Argument: Record "Message Argument ori")

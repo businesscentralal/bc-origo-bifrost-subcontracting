@@ -285,6 +285,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2041970528 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error before retrying.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Disp List Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2041970528 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, dispatch list, subcontractor, purchase order, pdf, print, report</source>
           <target>undirverktaka, afhendingarlisti, undirverktaki, innkaupapöntun, pdf, prenta, skýrsla</target>
@@ -531,6 +537,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - NamedType UnknownErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4158643659 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error before retrying.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Price Apply Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4158643659 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontractor, price, cost, production order, routing</source>
           <target>undirverktaki, verð, kostnaður, framleiðslupöntun, leið</target>
@@ -735,6 +747,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1304386825 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error before retrying.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Setup Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1304386825 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, setup, assisted setup, worksheet template, manufacturing setup, guided experience</source>
           <target>undirverktaka, uppsetning, aðstoðuð uppsetning, vinnublaðssniðmát, framleiðsluuppsetning, leiðsögn</target>
@@ -903,6 +921,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 710848307 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error before retrying.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Adj Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 710848307 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, WIP, work in progress, adjustment, ledger entry, production order, operation</source>
           <target>undirverktaka, WIP, vinna í gangi, leiðrétting, færsla, framleiðslupöntun, aðgerð</target>
@@ -957,6 +981,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Staðlaða áskriftin fyrir undirverktaka opnaði ekki allar færslur verks í vinnslu aftur. Athugaðu hvort Microsoft Subcontracting sé virkt. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - NamedType WIPNotReopenedLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 410476159 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error before retrying.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 410476159 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reopens the WIP entries of one finished production order by moving the order back to Released through standard Business Central. No ledger entries are posted.</source>
           <target>Opnar aftur verk í vinnslu á einni lokinni framleiðslupöntun með því að færa pöntunina aftur í útgefna stöðu með staðlaðri virkni Business Central. Engar fjárhagsfærslur eru bókaðar.</target>
@@ -968,6 +998,12 @@
           <target>undirverktakar, verk í vinnslu, opna aftur, lokin framleiðslupöntun, útgefin</target>
           <note from="Developer" annotates="general" priority="2">is-IS=undirverktakar, verk í vinnslu, opna aftur, lokin framleiðslupöntun, útgefin</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 410476159 - Method 94965264 - NamedType 2604646962" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No output is posted on line(s) %2 of production order %1. Business Central reopens only an order with output on every line, so do not send this order again; create a new released production order for what remains.</source>
+          <target>Engin framleiðsla er bókuð á línu(r) %2 í framleiðslupöntun %1. Business Central opnar aðeins aftur pöntun með framleiðslu á öllum línum, svo ekki senda þessa pöntun aftur; stofnaðu nýja útgefna framleiðslupöntun fyrir það sem eftir er.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = production order number, %2 = line numbers; is-IS=Engin framleiðsla er bókuð á línu(r) %2 í framleiðslupöntun %1. Business Central opnar aðeins aftur pöntun með framleiðslu á öllum línum, svo ekki senda þessa pöntun aftur; stofnaðu nýja útgefna framleiðslupöntun fyrir það sem eftir er.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub WIP Reopen Impl ori - Method SetMissingOutputNextStep - NamedType MissingOutputNextStepTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1096157958 - NamedType 138314172" size-unit="char" translate="yes" xml:space="preserve">
           <source>At most %1 characters</source>
@@ -1076,6 +1112,12 @@
           <target>Óþekktur beiðnilykill %1.</target>
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - NamedType UnknownKeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1096157958 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error before retrying.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Calc Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1096157958 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, worksheet, calculate subcontracts, requisition line, work center, production order</source>
@@ -1299,6 +1341,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = section name||is-IS=include inniheldur óþekkta hlutann %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - NamedType UnknownSectionErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1507249917 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error before retrying.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Card Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1507249917 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, worksheet, card, item, work center, routing line, show card</source>
           <target>undirverktaka, vinnublað, spjald, vara, vinnustöð, leiðarlína, sýna spjald</target>
@@ -1521,6 +1569,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = request key||is-IS=Óþekktur beiðnilykill %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - NamedType UnknownKeyErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 452890848 - Method 3571782927 - NamedType 3322212700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the standard Business Central error, then check the worksheet and the purchase orders before calling again. Purchase orders finished before the error can remain.</source>
+          <target>Leiðréttu stöðluðu Business Central villuna og athugaðu síðan vinnublaðið og innkaupapantanirnar áður en þú kallar aftur. Innkaupapantanir sem kláruðust fyrir villuna geta staðið eftir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðluðu Business Central villuna og athugaðu síðan vinnublaðið og innkaupapantanirnar áður en þú kallar aftur. Innkaupapantanir sem kláruðust fyrir villuna geta staðið eftir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - Method ExecuteBifrostTask - NamedType BusinessCentralNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 452890848 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>subcontracting, worksheet, carry out action message, purchase order, requisition line, production order</source>
           <target>undirverktaka, vinnublað, framkvæma aðgerðaskilaboð, innkaupapöntun, beiðnalína, framleiðslupöntun</target>
@@ -1532,6 +1586,12 @@
           <target>Býr til innkaupapantanir undirverktaka úr samþykktum línum eins hóps og fjarlægir þær línur. Línur sem ekki eru samþykktar verða eftir á vinnublaðinu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Býr til innkaupapantanir undirverktaka úr samþykktum línum eins hóps og fjarlægir þær línur. Línur sem ekki eru samþykktar verða eftir á vinnublaðinu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 452890848 - Method 1765114856 - NamedType 456069690" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set Gen. Prod. Posting Group on work center(s) %1 and check that VAT Posting Setup has the combination the error names. Then check the worksheet and the purchase orders before calling again. Purchase orders finished before the error can remain.</source>
+          <target>Settu alm. vörubókunarflokk á vinnustöð(var) %1 og athugaðu að VSK-bókunargrunnur hafi samsetninguna sem villan nefnir. Athugaðu síðan vinnublaðið og innkaupapantanirnar áður en þú kallar aftur. Innkaupapantanir sem kláruðust fyrir villuna geta staðið eftir.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = work center numbers; is-IS=Settu alm. vörubókunarflokk á vinnustöð(var) %1 og athugaðu að VSK-bókunargrunnur hafi samsetninguna sem villan nefnir. Athugaðu síðan vinnublaðið og innkaupapantanirnar áður en þú kallar aftur. Innkaupapantanir sem kláruðust fyrir villuna geta staðið eftir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Wksh Carry Impl ori - Method SetMissingPostingGroupNextStep - NamedType MissingPostingGroupNextStepTxt</note>
         </trans-unit>
         <trans-unit id="PermissionSet 2062066724 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Subcontracting Full</source>
