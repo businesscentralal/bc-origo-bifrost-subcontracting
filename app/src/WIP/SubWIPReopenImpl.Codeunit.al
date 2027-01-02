@@ -68,6 +68,8 @@ codeunit 10036961 "Sub WIP Reopen Impl ori" implements "Msg Interface ori", "Msg
 
     /// <summary>Validates the caller and runs the native move inside a rollback boundary.</summary>
     procedure ExecuteBifrostTask(var Argument: Record "Message Argument ori")
+    var
+        BusinessCentralNextStepTxt: Label 'Correct the standard Business Central error before retrying.', Comment = 'is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.';
     begin
         Argument.AssertVersion1();
         Argument.AssertIsLicensed();
@@ -75,11 +77,15 @@ codeunit 10036961 "Sub WIP Reopen Impl ori" implements "Msg Interface ori", "Msg
             Argument.RespondWithError("Bifrost Error Code ori"::PermissionDenied, PermissionLbl, '', '', '', PermissionNextLbl);
             exit;
         end;
+        Argument.SetErrorContext('', '', BusinessCentralNextStepTxt);
         if Argument."Omit Commit" then
             Apply(Argument)
         else
-            if not Codeunit.Run(Codeunit::"Sub WIP Reopen Impl ori", Argument) then
+            if not Codeunit.Run(Codeunit::"Sub WIP Reopen Impl ori", Argument) then begin
                 Argument.RespondWithLastError();
+                exit;
+            end;
+        Argument.ClearErrorContext();
     end;
 
     local procedure Apply(var Argument: Record "Message Argument ori")
@@ -129,6 +135,7 @@ codeunit 10036961 "Sub WIP Reopen Impl ori" implements "Msg Interface ori", "Msg
         WIPEntry.SetCurrentKey("Prod. Order No.", "Prod. Order Status", "Prod. Order Line No.", "Routing Reference No.", "Routing No.", "Operation No.", "Location Code");
         WIPEntry.SetRange("Prod. Order No.", OrderNo);
         WIPCount := WIPEntry.Count();
+        SetMissingOutputNextStep(Argument, OrderNo);
         Events.SetOrder(ProductionOrder);
         BindSubscription(Events);
         // The public wrapper preserves the native once-only and output checks. Its subscriber
@@ -147,6 +154,27 @@ codeunit 10036961 "Sub WIP Reopen Impl ori" implements "Msg Interface ori", "Msg
         Response.Add('wipEntryCount', WIPCount);
         Argument.SetResponseJson(Response);
         Argument."Content Type" := Argument.GetContentTypeJson();
+    end;
+
+    // Business Central says that output is missing but not where, so the next step names the lines.
+    local procedure SetMissingOutputNextStep(var Argument: Record "Message Argument ori"; OrderNo: Code[20])
+    var
+        ProdOrderLine: Record "Prod. Order Line";
+        LineNos: Text;
+        MissingOutputNextStepTxt: Label 'No output is posted on line(s) %2 of production order %1. Business Central reopens only an order with output on every line, so do not send this order again; create a new released production order for what remains.', Comment = '%1 = production order number, %2 = line numbers; is-IS=Engin framleiðsla er bókuð á línu(r) %2 í framleiðslupöntun %1. Business Central opnar aðeins aftur pöntun með framleiðslu á öllum línum, svo ekki senda þessa pöntun aftur; stofnaðu nýja útgefna framleiðslupöntun fyrir það sem eftir er.';
+    begin
+        ProdOrderLine.SetRange(Status, ProdOrderLine.Status::Finished);
+        ProdOrderLine.SetRange("Prod. Order No.", OrderNo);
+        ProdOrderLine.SetRange("Finished Quantity", 0);
+        ProdOrderLine.SetLoadFields("Line No.");
+        if not ProdOrderLine.FindSet() then
+            exit;
+        repeat
+            if LineNos <> '' then
+                LineNos += ', ';
+            LineNos += Format(ProdOrderLine."Line No.", 0, 9);
+        until ProdOrderLine.Next() = 0;
+        Argument.SetErrorContext('', '', StrSubstNo(MissingOutputNextStepTxt, OrderNo, LineNos));
     end;
 
     local procedure InvalidNo(var Argument: Record "Message Argument ori")

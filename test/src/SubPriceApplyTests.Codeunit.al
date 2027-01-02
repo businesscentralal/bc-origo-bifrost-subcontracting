@@ -448,6 +448,21 @@ codeunit 97330 "Sub Price Apply Tests ori"
         Assert.IsTrue(Help.SelectToken('$..response.updatedCount', Field), 'The example has a success answer: ' + HelpText);
     end;
 
+    /// <summary>The help example has a title and a request with the message type and the data (issue #86).</summary>
+    [Test]
+    procedure Help_Example_HasTitleAndRequest()
+    var
+        Help: JsonObject;
+        Token: JsonToken;
+        HelpText: Text;
+    begin
+        Help := ImplementationHelp(HelpText);
+        Assert.IsTrue(Help.SelectToken('$..request.type', Token), HelpText);
+        Assert.AreEqual('Subcontracting.SubcontractorPrice.Apply', Token.AsValue().AsText(), HelpText);
+        Assert.IsTrue(Help.SelectToken('$..request.data.prodOrderNo', Token), HelpText);
+        Assert.IsTrue(HelpText.Contains('Apply subcontractor prices to a released production order'), HelpText);
+    end;
+
     local procedure ImplementationHelp(var HelpText: Text) Help: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";

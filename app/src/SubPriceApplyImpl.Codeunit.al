@@ -228,6 +228,7 @@ codeunit 10036911 "Sub Price Apply Impl ori" implements "Msg Interface ori", "Ms
     procedure GetExamples(var Examples: JsonArray): Boolean
     var
         Example: JsonObject;
+        RequestEnvelope: JsonObject;
         Request: JsonObject;
         Response: JsonObject;
         Line: JsonObject;
@@ -250,7 +251,10 @@ codeunit 10036911 "Sub Price Apply Impl ori" implements "Msg Interface ori", "Ms
         Response.Add('status', 'Success');
         Response.Add('updatedCount', 1);
         Response.Add('lines', Lines);
-        Example.Add('data', Request);
+        RequestEnvelope.Add('type', 'Subcontracting.SubcontractorPrice.Apply');
+        RequestEnvelope.Add('data', Request);
+        Example.Add('title', 'Apply subcontractor prices to a released production order');
+        Example.Add('request', RequestEnvelope);
         Example.Add('response', Response);
         Examples.Add(Example);
         exit(true);
@@ -286,16 +290,20 @@ codeunit 10036911 "Sub Price Apply Impl ori" implements "Msg Interface ori", "Ms
     /// <summary>Applies prices through the licensed Foundation dispatcher.</summary>
     /// <param name="Argument">The message argument and response record.</param>
     procedure ExecuteBifrostTask(var Argument: Record "Message Argument ori")
+    var
+        BusinessCentralNextStepTxt: Label 'Correct the standard Business Central error before retrying.', Comment = 'is-IS=Leiðréttu stöðluðu Business Central villuna áður en þú reynir aftur.';
     begin
         Argument.AssertVersion1();
         Argument.AssertIsLicensed();
-        if Argument."Omit Commit" then begin
-            PerformApply(Argument);
-            exit;
-        end;
-
-        if not Codeunit.Run(Codeunit::"Sub Price Apply Impl ori", Argument) then
-            Argument.RespondWithLastError();
+        Argument.SetErrorContext('', '', BusinessCentralNextStepTxt);
+        if Argument."Omit Commit" then
+            PerformApply(Argument)
+        else
+            if not Codeunit.Run(Codeunit::"Sub Price Apply Impl ori", Argument) then begin
+                Argument.RespondWithLastError();
+                exit;
+            end;
+        Argument.ClearErrorContext();
     end;
 
     [CommitBehavior(CommitBehavior::Error)]
